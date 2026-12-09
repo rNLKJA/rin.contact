@@ -78,6 +78,8 @@ const CORE = [
   // Concept demos on synthetic data for employer, startup and client work.
   { path: "/projects/order-system-sandbox", priority: 0.6, freq: "monthly" },
   { path: "/projects/professional-standards-reporting", priority: 0.7, freq: "monthly" },
+  // English-only case study, so it stays out of ZH_COVERED.
+  { path: "/projects/epsb-data-leadership", priority: 0.7, freq: "monthly" },
   { path: "/projects/map-first-discovery", priority: 0.7, freq: "monthly" },
   { path: "/projects/regulatory-analytics-map", priority: 0.7, freq: "monthly" },
   { path: "/projects/hex-micro-course", priority: 0.6, freq: "monthly" },

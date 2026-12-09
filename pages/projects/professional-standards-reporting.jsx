@@ -257,6 +257,14 @@ export default function ProfessionalStandardsReportingPage() {
             {L(COPY.role.title)}
           </SectionTitle>
           <Paragraphs items={COPY.role.body} L={L} />
+          <p className={`${BODY} max-w-[680px] mt-6`}>
+            <Link
+              href="/projects/epsb-data-leadership"
+              className="underline underline-offset-4 decoration-[#BDBDBD] hover:decoration-current text-[#1A1A1A] dark:text-[#EEEEEE]"
+            >
+              {L(COPY.leadershipLink)} →
+            </Link>
+          </p>
         </section>
 
         {/* 06 Demo: a generic concept illustration on synthetic data */}
