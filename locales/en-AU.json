@@ -1118,7 +1118,6 @@
     "changedLabel": "What changed",
     "thinkingLabel": "What I was thinking",
     "stackLabel": "Built with",
-    "source": "{version} source",
     "viewArchived": "View archived · {date}",
     "hideArchived": "Hide archived view",
     "closeArchive": "Close the archived view",

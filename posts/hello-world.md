@@ -34,7 +34,7 @@ Each cycle deepens the understanding of every prior cycle. The blog is the feedb
 ## What to expect
 
 - Data science explainers with interactive widgets
-- Architecture deep-dives (this site is fully open-source)
+- Architecture deep-dives
 - Occasional philosophy on government analytics, intelligence frameworks, and evidence-based policy
 - Flow diagrams wherever a picture saves a thousand words
 
