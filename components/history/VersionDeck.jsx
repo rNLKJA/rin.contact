@@ -296,9 +296,14 @@ export default function VersionDeck({ versions }) {
         </div>
       </div>
 
+      {/* Nothing inside a slide takes focus, so browsers make the strip itself a
+          tab stop. It needs a name, as components/ui/ScrollRegion.jsx gives. */}
       <div
         ref={trackRef}
-        className="relative flex items-start gap-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="group"
+        tabIndex={0}
+        aria-label={fill(t("common.scrollsSideways"), { label: t("infoHistory.deckLabel") })}
+        className={`relative flex items-start gap-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${FOCUS_RING}`}
         style={height ? { height } : undefined}
       >
         {versions.map((v, i) => (
