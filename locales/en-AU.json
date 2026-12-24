@@ -55,8 +55,7 @@
     "tools": "Tools",
     "manifest": "Manifest",
     "references": "References",
-    "thankYou": "Thank you",
-    "epsbLeadership": "Leading without authority (case study)"
+    "thankYou": "Thank you"
   },
   "search": {
     "open": "Search the site",
@@ -1119,7 +1118,6 @@
     "changedLabel": "What changed",
     "thinkingLabel": "What I was thinking",
     "stackLabel": "Built with",
-    "source": "{version} source",
     "viewArchived": "View archived · {date}",
     "hideArchived": "Hide archived view",
     "closeArchive": "Close the archived view",

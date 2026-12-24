@@ -55,8 +55,7 @@
     "tools": "工具",
     "manifest": "宣言",
     "references": "推荐人",
-    "thankYou": "致谢",
-    "epsbLeadership": "无行政权的领导力（案例，英文）"
+    "thankYou": "致谢"
   },
   "search": {
     "open": "搜索全站",
@@ -1114,7 +1113,6 @@
     "changedLabel": "改了什么",
     "thinkingLabel": "当时的想法",
     "stackLabel": "技术栈",
-    "source": "{version} 源码",
     "viewArchived": "查看存档 · {date}",
     "hideArchived": "收起存档",
     "closeArchive": "关闭存档页面",

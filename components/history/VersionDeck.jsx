@@ -153,31 +153,25 @@ function Slide({ v, i, total, lang, locale, t, archiveOpen, onToggleArchive, sli
             </dd>
           </div>
         </dl>
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-          <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
-            {fill(t("infoHistory.source"), { version: v.version })}
-            <span aria-hidden="true">&nbsp;↗</span>
-          </a>
-          {v.archive && (
-            <>
-              <button
-                type="button"
-                onClick={onToggleArchive}
-                aria-expanded={archiveOpen}
-                aria-controls={archiveOpen ? frameId : undefined}
-                className={LINK}
-              >
-                {fill(t(archiveOpen ? "infoHistory.hideArchived" : "infoHistory.viewArchived"), {
-                  date: formatDate(tsToIso(v.archive.ts), locale),
-                })}
-              </button>
-              <a href={v.archive.url} target="_blank" rel="noopener noreferrer" className={LINK}>
-                {t("infoHistory.openNewTab")}
-                <span aria-hidden="true">&nbsp;↗</span>
-              </a>
-            </>
-          )}
-        </div>
+        {v.archive && (
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+            <button
+              type="button"
+              onClick={onToggleArchive}
+              aria-expanded={archiveOpen}
+              aria-controls={archiveOpen ? frameId : undefined}
+              className={LINK}
+            >
+              {fill(t(archiveOpen ? "infoHistory.hideArchived" : "infoHistory.viewArchived"), {
+                date: formatDate(tsToIso(v.archive.ts), locale),
+              })}
+            </button>
+            <a href={v.archive.url} target="_blank" rel="noopener noreferrer" className={LINK}>
+              {t("infoHistory.openNewTab")}
+              <span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          </div>
+        )}
         {v.archive && archiveOpen && (
           <ArchiveFrame
             id={frameId}

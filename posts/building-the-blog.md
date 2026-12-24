@@ -79,4 +79,4 @@ Which is, I suppose, the most honest way to introduce a blog that was written pa
 
 ---
 
-_The blog infrastructure described in this post was built by Claude Opus 4.8 (Anthropic), directed by Rin Huang, over a single work session spanning 14 Linear tasks. The code is open-source at [github.com/rNLKJA/rin.contact](https://github.com/rNLKJA/rin.contact)._
+_The blog infrastructure described in this post was built by Claude Opus 4.8 (Anthropic), directed by Rin Huang, over a single work session spanning 14 Linear tasks._
