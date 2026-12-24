@@ -1,4 +1,5 @@
-import { CERTS, ROLES } from "@/lib/career-data";
+import { buildV6 } from "@/components/home/v6/content";
+import { getSiteCounts } from "@/lib/site-counts";
 import pkg from "../../package.json";
 
 /**
@@ -6,6 +7,9 @@ import pkg from "../../package.json";
  *
  * Serves a creative ANSI terminal profile when someone runs:
  *   curl rin.contact
+ *
+ * The career, Signal and the numbers come from the homepage's own content
+ * (components/home/v6/content.js), so the two always agree.
  *
  * Creative elements:
  *   · Vertical timeline with ─●─ / ─○─ connectors and │ linking lines
@@ -33,26 +37,38 @@ const H = (t) => `  ${RED}▸${X}  ${W}${t}${X}`;
 
 // ── Timeline entry ────────────────────────────────────────────────────────────
 //  Visual format:
-//    2026  ─●─  Role Title                    Org Name
-//          │    Team · Sub-team
-//          │    Location  ·  Period
+//    2026  ─●─  Role Title
+//          │    Org Name  ·  Period
 //          │                                  ← omitted for last entry
 //
-function tEntry(year, active, title, org, team, period, loc, isLast = false) {
+function tEntry({ year, current, title, org, period }, isLast) {
   const PIPE = `${D}│${X}`;
   const HDASH = `${D}─${X}`;
-  const dot = active ? `${RED}●${X}` : `${S}○${X}`;
+  const dot = current ? `${RED}●${X}` : `${S}○${X}`;
   // year column is always 6 visible chars ("  2026" or "      ")
-  const ycol = year ? (active ? `  ${RED}${year}${X}` : `  ${S}${year}${X}`) : "      ";
-  const cont = `        ${PIPE}    `; // 8 spaces + │ + 4 spaces
-
+  const ycol = year ? `  ${current ? RED : S}${year}${X}` : "      ";
   const rows = [
-    `${ycol}  ${HDASH}${dot}${HDASH}  ${W}${title}${X}    ${G}${org}${X}`,
-    `${cont}${M}${team}${X}`,
-    `${cont}${S}${loc}  ·  ${period}${X}`,
+    `${ycol}  ${HDASH}${dot}${HDASH}  ${W}${title}${X}`,
+    `        ${isLast ? " " : PIPE}    ${G}${org}${X}  ${S}·  ${period}${X}`,
   ];
   if (!isLast) rows.push(`        ${PIPE}`);
   return rows.join("\n");
+}
+
+/** The stops, newest first. Each year shows once, beside its newest job. */
+function timeline(stops) {
+  const newest = [...stops].reverse();
+  const yearOf = (stop) => stop.period.match(/\d{4}/)[0];
+  return newest.map((stop, i) =>
+    tEntry(
+      {
+        ...stop,
+        current: stop.period.endsWith("now"),
+        year: i === 0 || yearOf(stop) !== yearOf(newest[i - 1]) ? yearOf(stop) : null,
+      },
+      i === newest.length - 1
+    )
+  );
 }
 
 // ── Skill group — label column + plain list, no self-rated levels ────────────
@@ -60,17 +76,19 @@ function skillGroup(label, items) {
   return `  ${G}${label.padEnd(10)}${X}  ${W}${items.join("  ·  ")}${X}`;
 }
 
+// ── Explore — somewhere to go next, with the arrows in one column ─────────────
+function explore(name, where, what) {
+  return `  ${G}${name.padEnd(7)}${X}  ${W}${where.padEnd(30)}${X}  ${S}→ ${what}${X}`;
+}
+
 // ── Stat bar — proportional █ chart ──────────────────────────────────────────
-function statBar(n, label, desc) {
-  const MAX = 23;
-  const w = Math.max(1, Math.round((n / MAX) * 20));
-  const num = String(n).padStart(2);
-  const lbl = label.padEnd(14);
-  return `  ${RED}${num}${X}  ${RED}${"█".repeat(w)}${X}  ${G}${lbl}${X}  ${M}${desc}${X}`;
+function statBar({ n, what, more }, max) {
+  const bar = "█".repeat(Math.max(1, Math.round((n / max) * 20)));
+  return `  ${RED}${String(n).padStart(3)}${X}  ${RED}${bar}${X}  ${G}${what}${X}  ${M}${more}${X}`;
 }
 
 // ── Content ───────────────────────────────────────────────────────────────────
-const lines = [
+const lines = ({ stops, score, signal, email, linkedin, github }) => [
   "",
 
   // System header bar
@@ -81,7 +99,7 @@ const lines = [
 
   // Identity
   `  ${W}Rin Huang${X}  ${RED}·${X}  ${M}黄孙创宇  ·  Sunchuangyu Huang${X}`,
-  `  ${M}Senior Data Analyst  ·  Adelaide & Melbourne, Australia  ·  he/him${X}`,
+  `  ${M}Senior Data Analyst  ·  Adelaide, Australia  ·  he/him${X}`,
   "",
   `  ${D}"${X}${M}I work where data, strategy, and engineering meet.${X}`,
   `   ${M}Generalist by nature, specialist by discipline.${X}${D}"${X}`,
@@ -92,97 +110,20 @@ const lines = [
   // Career
   H("CAREER TIMELINE"),
   "",
-  tEntry(
-    "2026",
-    true,
-    "Senior Data Analyst",
-    "South Australia Police",
-    "ASO7  ·  Intelligence & Probity Unit  ·  EPSB",
-    "2026 → present",
-    "Adelaide, SA"
-  ),
+  ...timeline(stops),
+  "",
+  RULE,
+  "",
 
-  tEntry(
-    "2025",
-    false,
-    "Co-Founder & Dev Lead",
-    "Mapiva",
-    "Startup  ·  Engineering  ·  Alpha test build",
-    "2025 – 2026",
-    "Melbourne, VIC (remote)"
-  ),
-
-  tEntry(
-    null,
-    false,
-    "Intelligence & Coordination Officer",
-    "Attorney-General's Dept SA",
-    "ASO4  ·  CBS  ·  Prevention  ·  Compliance & Enforcement",
-    "2025 – 2026",
-    "Adelaide, SA"
-  ),
-
-  tEntry(
-    "2024",
-    false,
-    "Cloud Engineer",
-    "Psyckitchen",
-    "Azure web services  ·  Freelance",
-    "2024",
-    "Melbourne, VIC (remote)"
-  ),
-
-  tEntry(
-    null,
-    false,
-    "Research Assistant (RA.1)",
-    "University of Melbourne",
-    "Digital mental health  ·  Psychiatry Department",
-    "2024 – 2026",
-    "Parkville, VIC"
-  ),
-
-  tEntry(
-    null,
-    false,
-    "Operating Officer & Organisational Development Lead",
-    "Psyckitchen",
-    "Team of 20  ·  Tools and training",
-    "2024",
-    "Melbourne, VIC (hybrid)"
-  ),
-
-  tEntry(
-    null,
-    false,
-    "AI Product and LLM Prompt Specialist",
-    "Psyckitchen",
-    "Product ideas and prompts  ·  Echo prototype",
-    "2024",
-    "Melbourne, VIC (hybrid)"
-  ),
-
-  tEntry(
-    null,
-    false,
-    "Research Software Engineer",
-    "WEHI",
-    "Bioinformatics",
-    "2024",
-    "Parkville, VIC"
-  ),
-
-  tEntry(
-    "2023",
-    false,
-    "Data Science Industrial Consultant",
-    "CSIRO",
-    "Climate science",
-    "2023",
-    "Melbourne, VIC",
-    true
-  ),
-
+  // Signal
+  H("ONE OF MY OWN"),
+  "",
+  `  ${W}Signal${X}  ${M}An AI governance layer for government data. Ask it about a${X}`,
+  `          ${M}crime trend and it checks every figure in the AI's answer.${X}`,
+  "",
+  `  ${G}about ${X}  ${W}https://rin.contact${signal.page}${X}`,
+  `  ${G}demo  ${X}  ${signal.demo}`,
+  `  ${G}code  ${X}  ${signal.code}`,
   "",
   RULE,
   "",
@@ -201,12 +142,7 @@ const lines = [
   // Stats
   H("BY THE NUMBERS"),
   "",
-  statBar(ROLES.length, "roles", "across gov, research & startup"),
-  // Keep in step with PROJECTS in lib/projects-data.js (not imported here, to
-  // keep this route small).
-  statBar(35, "projects", "built and delivered"),
-  statBar(2, "degrees", "University of Melbourne"),
-  statBar(CERTS.length, "certifications", "cloud · analytics · agile · language"),
+  ...score.map((row) => statBar(row, Math.max(...score.map(({ n }) => n)))),
   "",
   RULE,
   "",
@@ -224,9 +160,9 @@ const lines = [
   H("CONNECT"),
   "",
   `  ${G}web   ${X}  ${W}https://rin.contact${X}`,
-  `  ${G}github${X}  https://github.com/rNLKJA`,
-  `  ${G}linked${X}  https://linkedin.com/in/sunchuangyuhuang`,
-  `  ${G}email ${X}  huang@rin.contact`,
+  `  ${G}github${X}  ${github}`,
+  `  ${G}linked${X}  ${linkedin}`,
+  `  ${G}email ${X}  ${email}`,
   "",
   DOTS,
   "",
@@ -234,25 +170,29 @@ const lines = [
   // Easter eggs
   H("EXPLORE"),
   "",
-  `  ${G}card   ${X}  ${W}https://rin.contact/tools/card${X}    ${S}→ digital business card + .vcf${X}`,
-  `  ${G}map    ${X}  ${W}https://rin.contact/#career-map${X} ${S}→ career as a metro map${X}`,
-  `  ${G}ping   ${X}  ${W}curl rin.contact/api/ping${X}   ${S}→ pong${X}`,
-  `  ${G}hire   ${X}  ${W}https://rin.contact/hire-me${X} ${S}→ the honest pitch${X}`,
-  `  ${G}secret ${X}  ${W}https://rin.contact/fun/secret${X}  ${S}→ take a look${X}`,
+  explore("card", "https://rin.contact/tools/card", "digital business card + .vcf"),
+  explore("text", "https://rin.contact/llms.txt", "the plain facts, for an AI assistant"),
+  explore("map", "https://rin.contact/career/", "career as a metro map"),
+  explore("ping", "curl -L rin.contact/api/ping", "pong"),
+  explore("hire", "https://rin.contact/hire-me", "the honest pitch"),
+  explore("secret", "https://rin.contact/fun/secret", "take a look"),
   "",
   // Morse code hint — the answer is hidden on the homepage
   `  ${DIM}.... . .-.. .-.. ---${X}`,
   `  ${S}↑ decode this at${X} ${W}https://rin.contact/fun/secret${X}`,
   "",
   DOTS,
-  `  ${S}$ curl rin.contact${X}`,
+  `  ${S}$ curl -L rin.contact${X}`,
   "",
 ];
 
 // ── Handler ───────────────────────────────────────────────────────────────────
-export default function handler(req, res) {
+let text;
+
+export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).end("Method Not Allowed");
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
-  res.status(200).send(lines.join("\n"));
+  text ??= lines(buildV6(await getSiteCounts())).join("\n");
+  res.status(200).send(text);
 }
