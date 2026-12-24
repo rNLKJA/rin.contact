@@ -291,7 +291,7 @@ function Modal({ onClose }) {
               </p>
             </div>
             <p className="text-[10px] tracking-widest uppercase text-[#6B6B6B] dark:text-[#9A9A9A]">
-              v5.5.0
+              v6.0.0
             </p>
           </section>
         </div>

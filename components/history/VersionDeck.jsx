@@ -36,11 +36,15 @@ const CAPTION_KEY = {
   production: "production",
 };
 
+/** A live-site screenshot of a version that has since been replaced says so. */
+const captionKey = ({ image, to }) =>
+  image.source === "production" && to ? "wasLive" : CAPTION_KEY[image.source];
+
 function Slide({ v, i, total, lang, locale, t, slideRef }) {
   const copy = v[lang];
   const img = v.image;
   const caption = img
-    ? fill(t(`infoHistory.captions.${CAPTION_KEY[img.source]}`), {
+    ? fill(t(`infoHistory.captions.${captionKey(v)}`), {
         date: formatDate(img.capturedAt, locale),
         version: v.version,
       })
@@ -246,7 +250,10 @@ export default function VersionDeck({ versions }) {
       aria-label={t("infoHistory.deckLabel")}
       onKeyDown={onKeyDown}
     >
-      <div className="flex items-center justify-between gap-2 mb-4" data-guide="deck-controls">
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 mb-4"
+        data-guide="deck-controls"
+      >
         <div
           role="group"
           aria-label={t("infoHistory.pickLabel")}
@@ -270,7 +277,7 @@ export default function VersionDeck({ versions }) {
             </button>
           ))}
         </div>
-        <div className="flex shrink-0">
+        <div className="flex shrink-0 ml-auto">
           <button
             type="button"
             onClick={() => goTo(active - 1)}

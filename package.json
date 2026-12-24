@@ -1,6 +1,6 @@
 {
   "name": "rin-contact",
-  "version": "5.27.0",
+  "version": "6.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",

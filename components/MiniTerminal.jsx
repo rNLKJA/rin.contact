@@ -45,7 +45,7 @@ const PROJECT_COUNT = 39;
 
 const BANNER = [
   D("┌─────────────────────────────────────────────────┐"),
-  D("│   rin.contact  ·  interactive terminal  v5.10  │"),
+  D("│   rin.contact  ·  interactive terminal  v6     │"),
   D("└─────────────────────────────────────────────────┘"),
   D('Type "help" for available commands.'),
   BR(),
@@ -85,19 +85,28 @@ const WHOAMI = [
   BR(),
 ];
 
-const LS = [
-  R("▸  SECTIONS"),
-  BR(),
-  W("  #hero        Profile & introduction"),
-  W("  #timeline    Career history  (2023 → present)"),
-  W(`  #projects    ${PROJECT_COUNT} selected projects`),
-  W(`  #skills      7 expertise domains  ·  ${CERTS.length} certifications`),
-  W("  #faq         Frequently asked questions"),
-  W("  #contact     Get in touch"),
-  BR(),
-  D('  Tip: type "cd #timeline" to navigate there.'),
-  BR(),
+// The two homepages have different sections: `ls` lists the ones on this page.
+const SECTIONS = [
+  ["hero", "Profile & introduction"],
+  ["career", "Career since 2023, as a small game"],
+  ["signal", "Signal, my AI governance product"],
+  ["people", "What people say about my work"],
+  ["featured", "Signal, my AI governance product"],
+  ["explore", "Ways into the rest of the site"],
+  ["testimonials", "What people say about my work"],
+  ["contact", "Get in touch"],
 ];
+const listSections = () => {
+  const here = SECTIONS.filter(([id]) => document.getElementById(id));
+  return [
+    R("▸  SECTIONS"),
+    BR(),
+    ...here.map(([id, what]) => W(`  #${id.padEnd(12)}${what}`)),
+    BR(),
+    D(`  Tip: type "cd #${here[1]?.[0]}" to navigate there.`),
+    BR(),
+  ];
+};
 
 const SKILLS = [
   R("▸  SKILL DOMAINS"),
@@ -142,7 +151,7 @@ const PROJECTS = [
   R(`▸  SELECTED PROJECTS  (${PROJECT_COUNT} total)`),
   BR(),
   ...FEATURED_PROJECT_LINES,
-  D(`  ○ ...and ${PROJECT_COUNT - LISTED_PROJECTS} more at #projects`),
+  D(`  ○ ...and ${PROJECT_COUNT - LISTED_PROJECTS} more at rin.contact/projects`),
   BR(),
 ];
 
@@ -203,7 +212,7 @@ const NEOFETCH = [
   BR(),
   W("  rin@contact"),
   D("  ─────────────────────────────────"),
-  D("  OS         rin.contact v5.10.1"),
+  D("  OS         rin.contact v6"),
   D("  Host       Vercel Edge Network"),
   D("  Kernel     Next.js 16.2.7"),
   D("  Shell      React 19 + Tailwind"),
@@ -253,13 +262,13 @@ const EASTER_EGGS = {
     D("total 48"),
     W("drwxr-xr-x  rin  contact  pages/"),
     W("drwxr-xr-x  rin  contact  components/"),
-    N("-rw-r--r--  rin  contact  package.json  (v5.10.1)"),
+    N("-rw-r--r--  rin  contact  package.json  (v6)"),
     D("-rw-r--r--  rin  contact  .env          [classified]"),
     R("-rw-------  rin  contact  .hidden       (try: cat .hidden)"),
     BR(),
   ],
   pwd: [D("/home/rin/contact"), BR()],
-  "uname -a": [D("RinOS rin.contact v5.10.1 Next.js #1 SMP Vercel x86_64"), BR()],
+  "uname -a": [D("RinOS rin.contact v6 Next.js #1 SMP Vercel x86_64"), BR()],
   "ping rin.contact": [
     D("PING rin.contact — 56 data bytes"),
     G("64 bytes from rin.contact: icmp_seq=0 time=0.042 ms"),
@@ -310,7 +319,9 @@ function resolve(raw, inputHistory) {
     case "whoami":
       return WHOAMI;
     case "ls":
-      return cmd === "ls" ? LS : (EASTER_EGGS[cmd] ?? [E(`Unknown flag for ls.`), BR()]);
+      return cmd === "ls"
+        ? listSections()
+        : (EASTER_EGGS[cmd] ?? [E(`Unknown flag for ls.`), BR()]);
     case "skills":
       return SKILLS;
     case "projects":
@@ -335,6 +346,8 @@ function resolve(raw, inputHistory) {
     case "cd": {
       const target = raw.trim().split(" ")[1];
       if (!target) return [E("Usage: cd #section"), BR()];
+      if (!document.getElementById(target.replace(/^#/, "")))
+        return [E(`No such section: ${target}`), D('Type "ls" to see them.'), BR()];
       return [G(`Navigating to ${target}…`), BR(), L("__navigate__", target)];
     }
     case "clear":
@@ -397,8 +410,15 @@ export default function MiniTerminal({ onClose }) {
     if (output.some((l) => l.c === "__navigate__")) {
       const target = output.find((l) => l.c === "__navigate__")?.t;
       if (target) {
-        const el = document.querySelector(target);
-        el?.scrollIntoView({ behavior: "smooth" });
+        const id = target.replace(/^#/, "");
+        // On V6 the career is a level that scrolling plays, so the page's own link goes there.
+        // Pressed as if by a mouse (detail 1), it leaves the focus here.
+        const level = id === "career" && document.querySelector('.bar a[href="#level"]');
+        if (level)
+          level.dispatchEvent(
+            new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 })
+          );
+        else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
       }
       setLines((prev) => [...prev, cmdLine, G(`Navigated to ${target}`), BR()]);
       return;
