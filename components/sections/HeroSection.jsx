@@ -214,6 +214,7 @@ export default function HeroSection() {
           <h1
             className="hero-name font-display text-5xl sm:text-6xl lg:text-7xl xl:text-[80px] font-semibold leading-none tracking-tight whitespace-nowrap m-0 md:animate-fade-up text-black dark:text-white"
             itemProp="name"
+            data-guide="home-title"
           >
             Rin Huang
             <span className="sr-only">{t("hero.srName")}</span>
