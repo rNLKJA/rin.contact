@@ -90,11 +90,17 @@ export async function getStaticProps({ locale = "en-AU" }) {
   // Total published posts
   const totalPosts = posts.length;
 
+  // Projects with a live demo: the card's own, or the coursework lab it grew out of
+  const demos = PROJECTS.filter(
+    (p) => p.demo || COURSEWORK.some((c) => c.slug === p.coursework && c.liveUrl)
+  ).length;
+
   return {
     props: {
       glyphStats: {
         roles: ROLES.length,
         projects: PROJECTS.length,
+        demos,
         coursework: COURSEWORK.length,
         skills: atlas.stats.skills,
       },

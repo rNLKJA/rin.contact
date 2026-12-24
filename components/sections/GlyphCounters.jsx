@@ -15,6 +15,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { SectionHeader, SHELL, BAND } from "@/components/home/SectionHeader";
+import { fill } from "@/lib/fill";
 
 const HeroDotField = dynamic(() => import("@/components/ui/HeroDotField"), { ssr: false });
 
@@ -29,7 +30,7 @@ const COPY = {
     note: "Counted from the site's own records at build time.",
     items: {
       roles: ["Roles", "government, research and startups"],
-      projects: ["Projects", "each with a live demo"],
+      projects: ["Projects", "{demos} with a live demo"],
       coursework: ["Coursework revived", "rebuilt and re-checked"],
       skills: ["Evidenced skills", "every one linked to proof"],
     },
@@ -39,7 +40,7 @@ const COPY = {
     note: "构建时从网站自己的记录里统计。",
     items: {
       roles: ["工作角色", "政府、科研与创业"],
-      projects: ["项目", "每个都有在线演示"],
+      projects: ["项目", "其中 {demos} 个有在线演示"],
       coursework: ["复活的课程项目", "重建并复核"],
       skills: ["有据可查的技能", "每一项都附证据"],
     },
@@ -83,7 +84,7 @@ function useCountUp(target, started, reduce) {
   return reduce ? target : value;
 }
 
-function Counter({ id, target, started, reduce, index, copy }) {
+function Counter({ id, target, started, reduce, index, copy, stats }) {
   const value = useCountUp(target, started, reduce);
   const [label, sub] = copy.items[id];
   const lit = target > 0 ? Math.round((value / target) * SEGMENTS) : 0;
@@ -130,7 +131,9 @@ function Counter({ id, target, started, reduce, index, copy }) {
       <span className="text-sm font-medium tracking-wide uppercase text-black dark:text-white">
         {label}
       </span>
-      <span className="text-xs font-light text-[#5A5A5A] dark:text-[#9A9A9A] -mt-2">{sub}</span>
+      <span className="text-xs font-light text-[#5A5A5A] dark:text-[#9A9A9A] -mt-2">
+        {fill(sub, stats)}
+      </span>
     </Link>
   );
 }
@@ -183,6 +186,7 @@ export default function GlyphCounters({ stats }) {
               started={started}
               reduce={reduce}
               copy={copy}
+              stats={stats}
             />
           ))}
         </div>
