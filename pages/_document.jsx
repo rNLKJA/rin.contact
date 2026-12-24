@@ -42,7 +42,7 @@ class MyDocument extends Document {
           {/* Pixel display face: needed by the first-load boot intro and the hero name. */}
           <link
             rel="preload"
-            href="/fonts/BitcountPropDouble-VariableFont.woff2"
+            href="/fonts/bitcount-prop-double-latin.woff2"
             as="font"
             type="font/woff2"
             crossOrigin="anonymous"

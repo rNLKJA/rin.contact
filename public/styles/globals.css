@@ -8,7 +8,7 @@
    Defined here as plain variables so they never depend on next/font's hashed classes. */
 @font-face {
   font-family: "Bitcount Prop Double";
-  src: url("/fonts/BitcountPropDouble-VariableFont.woff2") format("woff2");
+  src: url("/fonts/bitcount-prop-double-latin.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
