@@ -104,7 +104,7 @@ A live, in-product summary is available via the **Design System** link in the si
 
 Deployed on **Vercel**, served from the custom domain [rin.contact](https://rin.contact).
 
-- **Production branch:** `v5`
+- **Production branch:** `v6`
 - **Build:** `next build --webpack`
 - **Config:** see `vercel.json`
 
