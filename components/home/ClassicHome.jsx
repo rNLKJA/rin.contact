@@ -1,7 +1,9 @@
 /**
  * The homepage as it has been since V5: the hero, then one section per topic.
  */
+import { useEffect } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/router";
 import GlyphCounters from "@/components/sections/GlyphCounters";
 // Hero is above the fold — load immediately
 import HeroSection from "@/components/sections/HeroSection";
@@ -53,7 +55,57 @@ const ContactSection = dynamic(() => import("@/components/sections/ContactSectio
   loading: () => <div className="bg-[#1A1A1A] min-h-[1200px]" aria-hidden="true" />,
 });
 
+/** At most once in ten seconds, so that the page can never load itself in a circle. */
+function mayReload() {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem("rin_home_again")) < 10000) return false;
+    sessionStorage.setItem("rin_home_again", String(Date.now()));
+    return true;
+  } catch {
+    return false; // no storage, so no way to count
+  }
+}
+
+/**
+ * This design is only for Chinese, but Next.js can leave it up at the English homepage's address:
+ * it ignores Back between the two languages of a page it has just loaded, and a Back pressed while
+ * another page loads opens the homepage without its data. Loading the address again puts both right.
+ */
+function useChineseAddress() {
+  const router = useRouter();
+  useEffect(() => {
+    let timer;
+    let moving = false; // Next.js is on its way to another page, however slowly
+    const look = () => {
+      const english = /^\/(en-AU\/?)?$/i.test(window.location.pathname);
+      if (english && !moving && mayReload()) window.location.reload();
+    };
+    const later = () => {
+      clearTimeout(timer);
+      timer = setTimeout(look, 1000);
+    };
+    const start = () => (moving = true);
+    const end = () => {
+      moving = false;
+      later();
+    };
+    look();
+    window.addEventListener("popstate", later);
+    router.events.on("routeChangeStart", start);
+    router.events.on("routeChangeComplete", end);
+    router.events.on("routeChangeError", end);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("popstate", later);
+      router.events.off("routeChangeStart", start);
+      router.events.off("routeChangeComplete", end);
+      router.events.off("routeChangeError", end);
+    };
+  }, [router.events]);
+}
+
 export default function ClassicHome({ glyphStats, explorerData = {} }) {
+  useChineseAddress();
   return (
     <>
       <SectionProgress />

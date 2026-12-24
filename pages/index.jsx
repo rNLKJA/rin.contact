@@ -1,23 +1,25 @@
+import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 import { ROLES, EDUCATION } from "@/lib/career-data";
-import { PROJECTS } from "@/lib/projects-data";
-import { COURSEWORK } from "@/lib/coursework-data";
 import { getAllPosts } from "@/lib/posts";
-import { buildSkillsAtlas } from "@/lib/skills-atlas";
-import en from "@/locales/en-AU.json";
-import zh from "@/locales/zh-Hans.json";
+import { getSiteCounts } from "@/lib/site-counts";
 import { assertProfilePage } from "@/lib/structured-data-check";
 import HomeHead, { PROFILE_PAGE_SCHEMA } from "@/components/home/HomeHead";
 import HomeExtras from "@/components/home/HomeExtras";
-import ClassicHome from "@/components/home/ClassicHome";
+import { buildV6 } from "@/components/home/v6/content";
 
-export default function Home(props) {
+// English opens V6. Chinese keeps the classic homepage until V6 is translated.
+// Each is its own chunk, so a visitor only loads the one they see.
+const V6Home = dynamic(() => import("@/components/home/v6/V6Home"));
+const ClassicHome = dynamic(() => import("@/components/home/ClassicHome"));
+
+export default function Home({ v6, ...classic }) {
   const { locale = "en-AU" } = useRouter();
   return (
     <>
-      <HomeExtras />
+      <HomeExtras launcher={!v6} />
       <HomeHead locale={locale} />
-      <ClassicHome {...props} />
+      {v6 ? <V6Home {...v6} /> : <ClassicHome {...classic} />}
     </>
   );
 }
@@ -29,14 +31,10 @@ export async function getStaticProps({ locale = "en-AU" }) {
   // Fails the build if the ProfilePage loses its Person name or a valid date.
   assertProfilePage(PROFILE_PAGE_SCHEMA, "/");
 
-  const posts = (await getAllPosts()).map(({ slug, title, date, tags }) => ({
-    slug,
-    title,
-    date: date ?? null,
-    tags: tags ?? [],
-  }));
-  const dict = locale === "zh-Hans" ? zh : en;
-  const atlas = buildSkillsAtlas(locale, { dict, posts });
+  const counts = await getSiteCounts(locale);
+  if (locale !== "zh-Hans") return { props: { v6: buildV6(counts), ownShell: true } };
+
+  const posts = await getAllPosts();
 
   // Compute postsByMonth for the explorer (last 6 months)
   const postsByMonth = [];
@@ -90,25 +88,20 @@ export async function getStaticProps({ locale = "en-AU" }) {
   // Total published posts
   const totalPosts = posts.length;
 
-  // Projects with a live demo: the card's own, or the coursework lab it grew out of
-  const demos = PROJECTS.filter(
-    (p) => p.demo || COURSEWORK.some((c) => c.slug === p.coursework && c.liveUrl)
-  ).length;
-
   return {
     props: {
       glyphStats: {
         roles: ROLES.length,
-        projects: PROJECTS.length,
-        demos,
-        coursework: COURSEWORK.length,
-        skills: atlas.stats.skills,
+        projects: counts.projects,
+        demos: counts.demos,
+        coursework: counts.coursework,
+        skills: counts.skills,
       },
       explorerData: {
         postsByMonth,
         totalPosts,
         careerMonths,
-        projectCount: PROJECTS.length,
+        projectCount: counts.projects,
         roleCount: ROLES.length,
         resumeYears,
         resumeCount,

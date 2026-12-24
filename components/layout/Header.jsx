@@ -11,6 +11,7 @@ import { useDialog } from "@/hooks/useDialog";
 import {
   OPEN_SEARCH_EVENT,
   isSearchShortcut,
+  otherModalOpen,
   useSearchShortcutLabel,
 } from "@/hooks/useSearchShortcut";
 import {
@@ -37,17 +38,6 @@ const preloadPalette = () => {
   // Same module, same chunk. A failed preload just tries again on open.
   import("@/components/search/CommandPalette").catch(() => {});
 };
-
-// Another modal (the quest log, the design notes, the terminal) is on screen.
-// The palette then stays shut, so two dialogs never trap focus and answer
-// Escape at once. The mobile menu is the exception: the palette replaces it.
-function otherModalOpen(except) {
-  return [...document.querySelectorAll('[aria-modal="true"]')].some((el) => {
-    if (el === except) return false;
-    const cs = getComputedStyle(el);
-    return el.getClientRects().length > 0 && cs.visibility !== "hidden" && cs.opacity !== "0";
-  });
-}
 
 // ── Logo with double-click glitch easter egg ──────────────────────────────────
 const GLITCH_ALTS = ["rNLKJA", "r̷N̸L̵K̶J̷A̸", "404", "Rin?", "¯\\_(ツ)_/¯", "rNLKJA"];

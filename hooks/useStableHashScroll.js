@@ -18,6 +18,9 @@
  * If the target is not in the page yet (its section is still loading), it
  * waits up to WAIT_MS for it to appear. Handles plain `<a href="#id">` clicks, Next links to `/#id` (same page or
  * another page), and arriving on a URL that already has a hash.
+ *
+ * A page that does its own scrolling marks itself with `data-own-scroll` (V6, the
+ * English homepage), and this hook leaves it alone.
  */
 import { useEffect } from "react";
 import { useRouter } from "next/router";
@@ -27,9 +30,12 @@ const STILL_FRAMES = 6;
 
 const WAIT_MS = 3000;
 
+const ownsScroll = () => document.querySelector("[data-own-scroll]") !== null;
+
 /** The target may be in a section that is still loading (e.g. arriving from
  * another page), so wait for it to appear before jumping. */
 function stableScrollTo(id, waited = 0) {
+  if (ownsScroll()) return;
   const el = id && document.getElementById(decodeURIComponent(id));
   if (!el) {
     if (id && waited < WAIT_MS) setTimeout(() => stableScrollTo(id, waited + 100), 100);
@@ -83,6 +89,7 @@ export default function useStableHashScroll() {
   useEffect(() => {
     // Plain same-page hash links, e.g. the hero's <a href="#contact">.
     const onClick = (e) => {
+      if (ownsScroll()) return;
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
         return;
       const a = e.target.closest && e.target.closest("a[href]");

@@ -14,6 +14,9 @@
  * The box lives in _app, so it stays open across route changes. While a tour is
  * running, landing on a stop's page marks that stop as visited, even with the
  * box closed.
+ *
+ * V6, the English homepage, fills the screen and has a cat of its own, so there
+ * the launcher stays away (`launcher`). A tour that is already open carries on.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
@@ -44,7 +47,7 @@ function focusMain() {
   main.focus({ preventScroll: true });
 }
 
-export default function GuideRoot() {
+export default function GuideRoot({ launcher = true }) {
   const router = useRouter();
   const { t, locale = "en-AU" } = useI18n();
   const [state, update] = useGuideProgress();
@@ -119,7 +122,7 @@ export default function GuideRoot() {
   // Stop the launcher at the footer's top edge rather than letting it sit on it.
   const footerClearance = useFooterClearance([path]);
 
-  if (state.hidden || blocked || !ready) return null;
+  if (state.hidden || blocked || !ready || (state.minimised && !launcher)) return null;
 
   const total = STOPS.length;
   const visited = STOPS.filter((s) => state.done.includes(s.id)).length;

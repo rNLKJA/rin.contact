@@ -1,0 +1,1893 @@
+/* V6: three flat colours, two typefaces, one red dot. */
+
+/* The same file as "Bitcount Prop Double" in globals.css, under a shorter name.
+   DM Sans comes from the site's own font package (see pages/_app.jsx). */
+@font-face {
+  font-family: Bitcount;
+  src: url("/fonts/bitcount-prop-double-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Until DM Sans arrives, its words are set in a font the visitor already has, scaled so
+   that the first screen's lines break in the same places and it doesn't jump on the swap.
+   The scale is V6's own text measured in both fonts, regular and bold: Arial for Windows,
+   Mac and iPhone, Roboto for Android. The site's "DM Sans Fallback" is one size for both. */
+@font-face {
+  font-family: "V6 Arial";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  size-adjust: 104.1%;
+  ascent-override: 95.29%;
+  descent-override: 29.78%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "V6 Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 700;
+  size-adjust: 101%;
+  ascent-override: 98.22%;
+  descent-override: 30.69%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "V6 Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400;
+  size-adjust: 104.1%;
+  ascent-override: 95.29%;
+  descent-override: 29.78%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "V6 Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 700;
+  size-adjust: 107.7%;
+  ascent-override: 92.11%;
+  descent-override: 28.78%;
+  line-gap-override: 0%;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #0b0b0c;
+  --paper: #f6f1e7;
+  --red: #ff3c3c;
+  --band: var(--ink);
+  --band-fg: var(--paper);
+  --quiet: #b9b1a2; /* secondary text on ink */
+  --sky: #f6f1e7;
+  --fg: #0b0b0c;
+  --fg-quiet: #57524a;
+  --tone: #eadfca;
+  --off: #d3c5a8;
+  --bar: 3.5rem;
+  /* The side margin. Held sideways, a phone with a notch needs more. */
+  --edge: max(20px, 4vw, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --foot: 5.4rem; /* the footer's height, which the last screen leaves free */
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --sky: #1d1b19;
+  --fg: #f6f1e7;
+  --fg-quiet: #b9b1a2;
+  --tone: #2a2724;
+  --off: #46413a;
+  color-scheme: dark;
+}
+
+/* The base. Everything V6 relies on is set here and not left to the browser, so that it
+   looks the same under globals.css, which comes before it. */
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: auto;
+  min-height: auto;
+}
+/* Text grows with large screens; every size below is in rem or vw. */
+html {
+  font-size: clamp(100%, 0.42vw + 10px, 150%);
+  scroll-behavior: auto;
+  scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font:
+    400 1.125rem/1.5 "DM Sans Variable",
+    "V6 Arial",
+    "V6 Roboto",
+    system-ui,
+    sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: auto;
+  color: var(--fg);
+  background: var(--sky);
+  transition: none;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3 {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+nav,
+label,
+button,
+input {
+  font: inherit;
+}
+/* Only V6's own links: the search box and the site guide open over this page. */
+:where([data-own-scroll]) a {
+  color: inherit;
+  text-decoration: underline;
+}
+button,
+input {
+  color: inherit;
+  border-radius: 0;
+}
+button {
+  cursor: pointer;
+}
+ol,
+ul {
+  list-style: none;
+}
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.sr,
+.js .name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wrap {
+  margin-inline: var(--edge);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--paper);
+}
+.btn.ghost {
+  color: var(--paper);
+  background: transparent;
+  border-color: #6f6a60;
+}
+@media (hover: hover) {
+  .btn:hover,
+  .btn.ghost:hover {
+    color: var(--ink);
+    background: var(--red);
+    border-color: var(--red);
+  }
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  padding: 14px 20px;
+  color: var(--ink);
+  background: var(--paper);
+  translate: 0 -110%;
+}
+.skip:focus {
+  translate: 0 0;
+}
+
+/* ── Bar ─────────────────────────────────────────────────────────────────── */
+.bar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 var(--edge);
+  color: var(--band-fg);
+  background: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bar a {
+  text-decoration: none;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.face svg {
+  display: block;
+  width: 32px;
+  height: auto;
+}
+.bar nav a {
+  padding: 10px 12px;
+}
+.menu-tools {
+  display: none;
+}
+/* In em, so that a large text size gets the Menu button too. */
+@media (min-width: 54em) and (min-height: 30em) {
+  /* On a wide screen the menu is simply part of the bar. */
+  .bar nav {
+    display: flex;
+    gap: 4px;
+    position: static;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    border: 0;
+    color: inherit;
+    background: none;
+  }
+  .menu {
+    display: none;
+  }
+}
+.tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tools button,
+.lang,
+.hire {
+  min-height: 2.5rem;
+  padding: 0 14px;
+  background: none;
+  border: 2px solid #6f6a60;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bar button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.lang,
+.hire {
+  display: grid;
+  place-items: center;
+}
+.hire {
+  color: var(--ink);
+  background: var(--red);
+  border-color: var(--red);
+}
+@media (hover: hover) {
+  .bar nav a:hover,
+  .brand:hover {
+    color: var(--red);
+  }
+  .tools button:hover,
+  .lang:hover {
+    border-color: var(--paper);
+  }
+  .hire:hover {
+    background: var(--paper);
+    border-color: var(--paper);
+  }
+}
+@media (min-width: 54em) and (max-width: 69.99em) {
+  /* a small laptop, or half a large screen */
+  .bar {
+    gap: 10px;
+  }
+  .bar nav {
+    gap: 0;
+  }
+  .bar nav a {
+    padding-inline: 8px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools button,
+  .lang,
+  .hire {
+    padding-inline: 10px;
+  }
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 53.99em), (max-height: 29.99em) {
+  /* phones, upright or sideways */
+  .bar {
+    gap: 12px;
+    font-size: min(1rem, 4.5vw);
+  }
+  .wide {
+    display: none;
+  }
+  .bar nav {
+    inset: var(--bar) 0 0;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border: 0;
+    padding: 12px var(--edge) 32px;
+    color: var(--paper);
+    background: var(--ink);
+  }
+  .bar nav a {
+    display: block;
+    padding: 8px 0;
+    font:
+      400 clamp(52px, 17vw, 92px)/0.95 Bitcount,
+      monospace;
+  }
+  .menu-tools {
+    display: flex;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .menu-tools button,
+  .menu-tools .lang {
+    min-height: 48px;
+    padding: 0 20px;
+    background: none;
+    border: 2px solid #6f6a60;
+    font: inherit;
+    font-weight: 600;
+  }
+  .menu-tools .lang {
+    display: grid;
+  }
+  @supports not selector(:popover-open) {
+    /* iOS 16 and older */
+    .bar nav {
+      position: fixed;
+      display: none;
+    }
+    .bar nav.open {
+      display: block;
+    }
+  }
+}
+/* A swipe over the open menu must not scroll the page behind it. */
+@media (hover: none) {
+  html:has(#menu:popover-open) {
+    overflow: hidden;
+  }
+}
+@media (max-width: 479px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 359px) {
+  :root {
+    --edge: 14px;
+  }
+  .bar .tools > * {
+    padding: 0 8px;
+  }
+}
+
+/* ── Opening and career level ────────────────────────────────────────────── */
+.stage {
+  position: relative;
+  background: var(--red);
+  color: var(--band-fg);
+}
+.name {
+  font:
+    400 clamp(88px, 27vw, 380px)/0.8 Bitcount,
+    monospace;
+  color: var(--ink);
+  padding: calc(var(--bar) + 24px) var(--edge) 24px;
+}
+.title-text {
+  background: var(--band);
+  padding: 26px var(--edge) 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 48px;
+}
+.who {
+  flex: 1 1 28em;
+  max-width: 47em;
+} /* 28em is the narrowest that still sits beside the buttons */
+.run .who {
+  max-width: 60em;
+} /* one line for the job, on any wide screen */
+.role {
+  font-size: clamp(1.3rem, 2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+@media (min-width: 720px) {
+  .role {
+    text-wrap: balance;
+  }
+  .role span {
+    white-space: nowrap;
+  }
+} /* if it takes two lines, the employer starts the second */
+.does {
+  margin-top: 6px;
+  color: var(--quiet);
+  max-width: 38em;
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+/* A row of its own under the buttons, without making their column any wider: that
+   would push the buttons under the words and make the name smaller. */
+.aim {
+  flex: none;
+  width: 0;
+  min-width: 100%;
+  color: var(--quiet);
+}
+
+.js .run {
+  height: 750vh;
+  height: 750svh;
+}
+/* The stage is as tall as a phone's window with its bars showing. When they fold
+   away the window grows, and this is the colour that shows below the stage. */
+.js:not(.still) .run,
+.js .end {
+  background: var(--ink);
+}
+/* iPhone Safari 26 fills the strip behind its own bar with the background colour of
+   whatever is pinned there, even where a canvas covers it, so that colour is ink.
+   The red is an image: it shows only until the canvas has drawn. */
+.js .stage {
+  background: var(--ink) linear-gradient(var(--red), var(--red)) 0 0 / 100% 75% no-repeat;
+}
+.js .stage {
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+}
+.js .run .stage {
+  position: sticky;
+  top: 0;
+}
+.js .stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.js:not(.still, .paused) .stage canvas {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.js .stage .title-text {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 22%;
+}
+
+.level-text {
+  background: var(--band);
+  padding: 18px var(--edge) 28px;
+  scroll-margin-top: var(--bar);
+}
+.js .run .level-text {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 36%;
+  background: none;
+}
+.js:not(.still) :is(.title-text, .level-text) {
+  transition: opacity 0.16s linear;
+}
+.js:not(.still) .run [data-scene]:not([data-scene="title"]) .title-text,
+.js:not(.still) .run [data-scene]:not([data-scene="level"]) .level-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 44px;
+}
+.date {
+  font:
+    500 1.875rem/1 Bitcount,
+    monospace;
+  min-width: 4.6em;
+}
+.map {
+  flex: 0 1 432px;
+  height: 24px;
+}
+.count {
+  font-size: 1rem;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hud-tools {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.hud-tools > :is(button, a) {
+  min-height: 44px;
+  padding: 0 12px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.hud-tools .next {
+  padding: 0 24px;
+  margin-left: 8px;
+  color: var(--ink);
+  background: var(--red);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+@media (hover: hover) {
+  .hud-tools .next:hover {
+    background: var(--paper);
+  }
+}
+/* Clicking the scene is the pounce. This is the same thing for a keyboard: it
+   shows above its neighbours while it has focus, and never moves them. */
+.hud-tools,
+.go {
+  position: relative;
+}
+.stage .pounce {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--paper);
+  background: var(--ink);
+  border: 2px solid var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.stage .pounce:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.end .pounce:focus-visible {
+  outline-color: var(--paper);
+}
+.still .pounce {
+  display: none;
+}
+html:not(.js) .hud {
+  display: none;
+}
+
+.stop {
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px clamp(28px, 3.3vw, 64px);
+  align-content: start;
+}
+/* The longest line of any question is 7.2em wide, which these sizes keep inside its
+   column, so the text beside it starts at the same place at every stop. */
+.chapter {
+  font:
+    400 clamp(46px, min(7.3vw, 12.6svh), 168px)/0.84 Bitcount,
+    monospace;
+}
+.chapter span {
+  display: block;
+  white-space: nowrap;
+}
+.what {
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  line-height: 1.3;
+}
+.what > span {
+  display: block;
+  font-weight: 400;
+  color: var(--quiet);
+}
+.when {
+  white-space: nowrap;
+}
+.line {
+  margin-top: 8px;
+  max-width: 34em;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.line b {
+  color: var(--band-fg);
+}
+/* 860px, in em, so that very large text keeps one column. */
+@media (min-width: 53.75em) {
+  .stop {
+    grid-template-columns: minmax(max-content, 1.45fr) 1fr;
+    align-items: start;
+  }
+  .job {
+    padding-top: 10px;
+  }
+}
+.js:not(.still) .stops {
+  display: grid;
+}
+/* The old words go at once and only the new ones fade in, so they never overlap.
+   The stops lie on top of each other, so only the one that shows can be selected. */
+.js:not(.still) .stop {
+  grid-area: 1 / 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.js:not(.still) .stop.on {
+  opacity: 1;
+  pointer-events: inherit;
+  transition: opacity 0.16s linear;
+}
+
+/* ── Signal ──────────────────────────────────────────────────────────────── */
+.signal {
+  color: var(--paper);
+  background: var(--ink);
+  padding: 14svh 0 120px;
+}
+/* Its first lines rise over the end of the level, so the dot can fall onto them. */
+.js:not(.still) .signal {
+  position: relative;
+  margin-top: -80svh;
+  scroll-margin-top: -8svh;
+  background: linear-gradient(transparent 80svh, var(--ink) 80svh);
+}
+.signal .chapter {
+  margin-bottom: 0.36em;
+  color: var(--quiet);
+}
+.signal .chapter span {
+  white-space: normal;
+  color: var(--paper);
+}
+.word {
+  outline-offset: 12px;
+}
+.word svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.word path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.94;
+  stroke-linecap: round;
+}
+.word circle {
+  fill: var(--red);
+}
+/* Further down, the dot ends the headings: a real full stop, drawn as the dot. */
+.dot {
+  position: relative;
+  display: inline-block;
+  width: 0.36em;
+  color: transparent;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  left: 0.07em;
+  bottom: 0.25em;
+  width: 0.27em;
+  height: 0.27em;
+  border-radius: 50%;
+  background: var(--red);
+}
+.round .dot::after {
+  bottom: 0.14em;
+}
+.dot.ask {
+  width: auto;
+  color: inherit;
+} /* under a question mark it takes the place of the mark's own dot */
+.dot.ask::after {
+  left: 0.0925em;
+  bottom: 0.217em;
+  width: 0.22em;
+  height: 0.22em;
+}
+.js:not(.still) .dot:not(.in)::after {
+  opacity: 0;
+}
+.js:not(.still) .dot.in::after {
+  animation: drop 0.7s cubic-bezier(0.5, 0, 0.9, 0.6);
+}
+@keyframes drop {
+  0% {
+    translate: 0 -5em;
+  }
+  45% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  66% {
+    translate: 0 -0.8em;
+    animation-timing-function: ease-in;
+  }
+  84% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  92% {
+    translate: 0 -0.2em;
+    animation-timing-function: ease-in;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+.intro {
+  display: grid;
+  gap: 20px 48px;
+  margin-top: 36px;
+}
+.lead {
+  font-size: clamp(1.65rem, 3.1vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.intro p + p {
+  font-size: 1.25rem;
+  color: var(--quiet);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+@media (min-width: 860px) {
+  .intro {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+  }
+}
+
+.round {
+  margin-top: 128px;
+  scroll-margin-top: 28px;
+}
+.round h3 {
+  font:
+    400 clamp(40px, 6.4vw, 150px)/0.92 Bitcount,
+    monospace;
+  text-wrap: balance;
+}
+.table {
+  display: grid;
+  gap: 40px 56px;
+  margin-top: 44px;
+}
+.draft {
+  font-size: clamp(1.75rem, 3.7vw, 5rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+}
+.draft button {
+  padding: 0 0.24em;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  line-height: 1.2;
+  color: var(--ink);
+  background: var(--paper);
+  font-weight: 700;
+}
+.draft button.right {
+  color: var(--quiet);
+  background: #2c2a27;
+}
+.draft button.wrong {
+  background: var(--red);
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+/* Red means made up, so it never shows on a number nobody has picked yet. */
+@media (hover: hover) {
+  .round:not(.caught) .draft button:not(.right):hover {
+    color: var(--paper);
+    background: transparent;
+    box-shadow: inset 0 0 0 3px var(--paper);
+  }
+}
+.caught .draft button {
+  cursor: default;
+}
+.chart ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0 clamp(10px, 1.6vw, 22px);
+  align-items: end;
+}
+.chart li {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  fill: var(--paper);
+}
+/* Plain type, as in the sentence: these get compared, and a small dotted 18 looks like 16. */
+.chart b {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.chart span {
+  font-size: 1rem;
+  color: var(--quiet);
+}
+.chart figcaption {
+  margin-top: 18px;
+  font-size: 1rem;
+  color: var(--quiet);
+}
+.chart .hit svg {
+  fill: var(--red);
+}
+.chart .hit b {
+  color: var(--red);
+}
+@media (min-width: 860px) {
+  .table {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+  }
+}
+.round .say {
+  margin-top: 36px;
+  min-height: 5.2em;
+  scroll-margin-bottom: 16px;
+}
+.big {
+  font:
+    400 clamp(84px, 17vw, 250px)/0.8 Bitcount,
+    monospace;
+  color: var(--red);
+  margin-bottom: 24px;
+}
+.why {
+  max-width: 38em;
+  color: var(--quiet);
+  font-size: 1.25rem;
+  text-wrap: pretty;
+}
+.caught .why {
+  color: var(--paper);
+}
+
+.how {
+  margin-top: 24px;
+  max-width: 38em;
+  font-size: 1.25rem;
+  color: var(--quiet);
+}
+.log {
+  position: relative;
+  margin-top: 120px;
+}
+.guard {
+  position: absolute;
+  bottom: 100%;
+  left: calc(25% + 30px);
+  width: 84px;
+}
+.guard svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.js:not(.still) .guard.hop {
+  animation: hop 0.5s cubic-bezier(0.3, 0, 0.7, 1);
+}
+@keyframes hop {
+  40% {
+    translate: 0 -28px;
+  }
+}
+.chain {
+  display: grid;
+  gap: 26px;
+}
+.chain li {
+  position: relative;
+  padding: 18px 20px 20px;
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-margin: 16px;
+}
+.chain label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.chain input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 4px 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+}
+.chain input:focus-visible {
+  outline-color: var(--ink);
+}
+.chain code {
+  font:
+    700 1.5rem/1.25 "DM Sans Variable",
+    "V6 Arial",
+    "V6 Roboto",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  min-height: 1.25em;
+}
+.chain em {
+  font-style: normal;
+  font-size: 1rem;
+  min-height: 1.5em;
+}
+.chain li + li::before {
+  content: "";
+  position: absolute;
+  background: var(--paper);
+  left: 34px;
+  top: -26px;
+  width: 12px;
+  height: 26px;
+}
+.chain .bad {
+  background: var(--red);
+}
+.chain .bad + .bad::before,
+.chain .bad::before {
+  background: repeating-linear-gradient(0deg, var(--red) 0 5px, transparent 5px 10px);
+}
+@media (min-width: 1000px) {
+  .chain {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .chain li + li::before {
+    left: -26px;
+    top: 34px;
+    width: 26px;
+    height: 12px;
+  }
+  .chain .bad + .bad::before,
+  .chain .bad::before {
+    background: repeating-linear-gradient(90deg, var(--red) 0 5px, transparent 5px 10px);
+  }
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+}
+.verdict {
+  font-size: 1.25rem;
+  font-weight: 600;
+  flex: 1 1 18em;
+}
+.note {
+  margin-top: 24px;
+  font-size: 1rem;
+  color: var(--quiet);
+}
+.more {
+  margin-top: 112px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── People ──────────────────────────────────────────────────────────────── */
+.people {
+  padding: 120px 0;
+}
+.people h2,
+.score h2 {
+  font-size: clamp(1.65rem, 3.1vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.quotes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 40px;
+}
+.quotes blockquote {
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+.quotes .lead-in {
+  display: block;
+  margin-bottom: 14px;
+  font:
+    400 1.4rem/1.4 "DM Sans Variable",
+    "V6 Arial",
+    "V6 Roboto",
+    sans-serif;
+}
+.quotes figure:first-child blockquote {
+  font:
+    400 clamp(40px, 6.6vw, 160px)/0.94 Bitcount,
+    monospace;
+}
+.quotes figcaption {
+  margin-top: 16px;
+  font-size: 1rem;
+  color: var(--fg-quiet);
+}
+.quotes strong {
+  color: var(--fg);
+}
+@media (min-width: 860px) {
+  .quotes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quotes figure:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Score: a player card, then four counters ────────────────────────────── */
+.score {
+  padding: 40px 0 140px;
+}
+.yours {
+  margin-top: 12px;
+  font:
+    400 clamp(1.7rem, 3.1vw, 4rem)/1.05 Bitcount,
+    monospace;
+}
+.card {
+  display: grid;
+  margin-top: 36px;
+  border: 3px solid var(--fg);
+}
+.portrait {
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  padding: 28px 28px 0;
+  background: var(--red);
+}
+.portrait svg {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+.card dl {
+  display: grid;
+}
+.card dl > div {
+  padding: 14px 20px 18px;
+  border-top: 3px solid var(--fg);
+}
+.card dt {
+  font:
+    500 1.4rem/1.1 Bitcount,
+    monospace;
+  color: var(--fg-quiet);
+}
+.card dd {
+  margin-top: 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+@media (min-width: 45em) {
+  /* in em, so that very large text keeps one column */
+  .card {
+    grid-template-columns: minmax(200px, 26%) 1fr;
+  }
+  .portrait svg {
+    max-width: 420px;
+  }
+  .card dl {
+    grid-template-columns: 1fr 1fr;
+    border-left: 3px solid var(--fg);
+  }
+  .card dl > div {
+    padding: 18px 24px 24px;
+  }
+  .card dl > div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .card dl > div:nth-child(even) {
+    border-left: 3px solid var(--fg);
+  }
+}
+.score ul {
+  margin-top: 56px;
+  border-bottom: 3px solid var(--fg);
+}
+.score li a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 clamp(20px, 2.6vw, 44px);
+  height: 100%;
+  padding: 10px 0 14px;
+  border-top: 3px solid var(--fg);
+  text-decoration: none;
+}
+.score .n {
+  font:
+    400 min(23vw, 92px)/0.8 Bitcount,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.score .n::before {
+  content: attr(data-zeros);
+  content: attr(data-zeros) / "";
+  color: var(--off);
+}
+.score li strong {
+  display: block;
+  font-size: clamp(1.5rem, 2.3vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.score small {
+  font-size: clamp(1rem, 1.15vw, 1.4rem);
+  color: var(--fg-quiet);
+}
+.score .note {
+  color: var(--fg-quiet);
+}
+@media (min-width: 45em) {
+  .score ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+  }
+  .score .n {
+    font-size: clamp(92px, 12.4vw, 300px);
+  }
+}
+@media (hover: hover) {
+  .score li a:hover {
+    color: var(--ink);
+    background: var(--red);
+  }
+  .score li a:hover :is(.n::before, small) {
+    color: var(--ink);
+  }
+  .score li a:hover .n::before {
+    color: var(--ink);
+  }
+}
+
+/* ── End, AI view, footer ────────────────────────────────────────────────── */
+.js .end {
+  height: 170vh;
+  height: 170svh;
+}
+.js .end .stage {
+  position: sticky;
+  top: 0;
+}
+.js:not(.still) .end .stage {
+  height: calc(100vh - var(--foot));
+  height: calc(100svh - var(--foot));
+  min-height: 0;
+}
+.js.still .end {
+  height: auto;
+  scroll-margin-top: calc(-1 * var(--bar)); /* "Hire me" goes far enough to show both buttons */
+}
+
+.ai {
+  color: var(--paper);
+  background: var(--ink);
+  padding: calc(var(--bar) + 56px) 0 96px;
+  min-height: 100vh;
+}
+.ai h1 {
+  font:
+    400 clamp(56px, 11vw, 168px)/0.84 Bitcount,
+    monospace;
+  outline: 0;
+}
+.ai .lead {
+  margin-top: 28px;
+  max-width: 26em;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.ai pre {
+  margin-top: 40px;
+  padding: 28px;
+  font:
+    400 1rem/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  white-space: pre-wrap;
+  color: var(--ink);
+  background: var(--paper);
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: space-between;
+  gap: 0 4px;
+  min-height: var(--foot);
+  padding: 8px var(--edge);
+  font-size: 1rem;
+  color: var(--quiet);
+  background: var(--ink);
+}
+.foot a {
+  display: inline-block;
+  padding: 10px 0;
+  margin-left: 20px;
+}
+.foot p {
+  align-self: center;
+}
+/* The name on the left; "All pages" joins the other links, or ends its own row on a phone. */
+.foot p:first-child {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.foot p:first-child a {
+  margin-block: -10px; /* as easy to press as the others, without making the row taller */
+}
+/* HELLO in Morse code, which /fun/secret tells people to look for down here. */
+.foot {
+  position: relative;
+}
+.foot .morse {
+  position: absolute;
+  left: var(--edge);
+  bottom: 7px;
+  max-width: calc(100% - 2 * var(--edge)); /* with large text it gets narrower, not cut off */
+}
+.nap svg {
+  display: inline-block;
+  width: 42px;
+  height: auto;
+  margin-right: 12px;
+  vertical-align: -5px;
+}
+
+/* ── Phones ──────────────────────────────────────────────────────────────── */
+@media (max-width: 719px) {
+  body {
+    font-size: 1.06rem;
+  }
+  .title-text {
+    padding: 20px var(--edge) 22px;
+    gap: 16px;
+  }
+  .js .stage .title-text {
+    min-height: 28%;
+  }
+  .go {
+    width: 100%;
+  }
+  .go .btn {
+    flex: 1 1 auto;
+    padding-inline: 14px;
+  }
+  .end .go .btn {
+    padding-inline: 6px;
+    font-size: 1rem;
+  } /* both on one row */
+  :root {
+    --foot: 5.75rem;
+  }
+  .foot {
+    gap: 0;
+  }
+  .foot p {
+    width: 100%;
+  }
+  .foot p + p {
+    display: flex;
+    justify-content: space-between;
+  }
+  .foot a {
+    margin-left: 0;
+  }
+  .level-text {
+    padding: 10px var(--edge) 20px;
+  }
+  .hud {
+    gap: 8px 12px;
+    flex-wrap: wrap;
+  }
+  .date {
+    font-size: 1.6rem;
+    min-width: 4.3em;
+  }
+  .map {
+    order: 3;
+    flex: 1 1 60%;
+    height: 18px;
+  }
+  .count {
+    order: 4;
+  }
+  .hud-tools {
+    gap: 0;
+  }
+  .hud-tools > :is(button, a) {
+    padding: 0 8px;
+  }
+  .hud-tools .next {
+    padding: 0 18px;
+    margin-left: 6px;
+  }
+  .skip-on .far {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .stop {
+    padding-top: 12px;
+    gap: 8px;
+  }
+  .stop .chapter {
+    font-size: min(12.3vw, 54px);
+  }
+  .js .run .level-text {
+    min-height: 44%;
+  }
+  .round {
+    margin-top: 96px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools button,
+  .hire {
+    padding: 0 11px;
+  }
+  .run .aim {
+    display: none;
+  } /* the hint under the cat says it here */
+  .roomy {
+    display: none;
+  } /* stop 5 says it; here the name needs the height */
+  /* Two rows to a record, so that an edit and all it breaks fit on one screen. */
+  .log {
+    margin-top: 76px;
+  }
+  .guard {
+    left: auto;
+    right: 16px;
+    width: 60px;
+  }
+  .chain {
+    gap: 14px;
+  }
+  .chain li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 2px 16px 10px;
+  }
+  .chain input {
+    flex: 1 1 60%;
+    width: 0;
+    min-height: 44px;
+    font-size: 1.0625rem;
+  }
+  .chain code {
+    margin-top: 6px;
+    font-size: 1.25rem;
+  }
+  .chain em {
+    margin-left: auto;
+  }
+  .chain li + li::before {
+    top: -14px;
+    height: 14px;
+  }
+  .acts {
+    gap: 12px 28px;
+    margin-top: 20px;
+  }
+  .verdict {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  /* The facts as a table, and the counters two to a row. */
+  .portrait {
+    padding: 20px 20px 0;
+  }
+  .portrait svg {
+    max-width: 108px;
+  }
+  .card dl > div {
+    display: grid;
+    grid-template-columns: 6.8rem 1fr;
+    gap: 0 10px;
+    align-items: baseline;
+    padding: 9px 14px 11px;
+  }
+  .card dt {
+    font-size: 1.25rem;
+  }
+  .card dd {
+    margin-top: 0;
+    font-size: 1.0625rem;
+  }
+  .score ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    margin-top: 40px;
+  }
+  .score li a {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 12px;
+    padding: 16px 0 18px;
+  }
+  .score .n {
+    font-size: min(21vw, 88px);
+  }
+  .score li strong {
+    font-size: 1.3rem;
+  }
+}
+
+/* The narrowest phones, and very large text: one thing to a row. */
+@media (max-width: 20em) {
+  .btn,
+  .when {
+    white-space: normal;
+  }
+  .chart b {
+    font-size: min(1.625rem, 8vw);
+  }
+  .chart span {
+    font-size: min(1rem, 5vw);
+  }
+  .card dl > div,
+  .score ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foot p + p {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 719px) {
+  .signal .chapter {
+    font-size: min(8.6vw, 54px);
+    line-height: 0.95;
+  }
+}
+@media (max-width: 389px) {
+  .go .btn {
+    padding-inline: 6px;
+    font-size: 1rem;
+  }
+  .date {
+    font-size: 1.4rem;
+    min-width: 4.2em;
+  }
+  .hud {
+    column-gap: 6px;
+  }
+  .hud-tools > :is(button, a) {
+    padding: 0 6px;
+  }
+  .hud-tools .next {
+    padding: 0 14px;
+    margin-left: 4px;
+  }
+}
+@media (max-width: 369px) {
+  .end .go {
+    gap: 8px;
+  }
+  .end .go .btn {
+    font-size: 0.9375rem;
+  }
+} /* still both on one row */
+
+/* A phone with its browser bars showing: about 660px tall, so words tighten. */
+@media (max-width: 719px) and (max-height: 759px) {
+  .js:not(.still) .level-text {
+    padding: 6px var(--edge) 14px;
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+  .js:not(.still) .stop {
+    padding-top: 8px;
+    gap: 6px;
+  }
+  .js:not(.still) .stop .chapter {
+    font-size: 6.35vw;
+    line-height: 1;
+    white-space: nowrap;
+  } /* one line, so the level keeps its height */
+  .js:not(.still) .stop .chapter span {
+    display: inline;
+  }
+  .js:not(.still) .what {
+    font-size: 1rem;
+  }
+  .js:not(.still) .line {
+    margin-top: 5px;
+  }
+  .js:not(.still) .run .level-text {
+    min-height: 0;
+  }
+  .js:not(.still) .map {
+    height: 12px;
+  }
+  .js:not(.still) .count {
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+  .js:not(.still) .stage .title-text {
+    min-height: 0;
+    padding: 16px var(--edge) 18px;
+    gap: 12px;
+  }
+}
+/* The shortest phones, such as an iPhone SE: the level needs 190px or its labels collide. */
+@media (max-width: 719px) and (max-height: 639px) {
+  .js:not(.still) .level-text {
+    padding: 4px var(--edge) 10px;
+    font-size: 0.9375rem;
+    line-height: 1.34;
+  }
+  .js:not(.still) .stop {
+    padding-top: 6px;
+    gap: 4px;
+  }
+  .js:not(.still) .what {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .js:not(.still) .line {
+    margin-top: 3px;
+  }
+  .js:not(.still) .hud {
+    row-gap: 4px;
+  }
+}
+
+/* A short, wide window: a small laptop, or a larger one zoomed in. The words tighten
+   for the same reason: the level needs 192px, or what is drawn in it collides. */
+@media (min-width: 720px) and (max-height: 699px) {
+  .js:not(.still) .level-text {
+    padding: 8px var(--edge) 14px;
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+  .js:not(.still) .stop {
+    padding-top: 8px;
+  }
+  .js:not(.still) .stop .chapter {
+    font-size: min(5.8vw, 10svh);
+  }
+  .js:not(.still) .job {
+    padding-top: 0;
+  }
+  .js:not(.still) .what {
+    font-size: 1.0625rem;
+  }
+  .js:not(.still) .line {
+    margin-top: 4px;
+    max-width: none;
+  }
+}
+@media (min-width: 720px) and (max-width: 859px) and (max-height: 699px) {
+  .js:not(.still) .stop .chapter {
+    font-size: 5.8vw;
+    line-height: 1;
+    white-space: nowrap;
+  } /* one line, as on a phone */
+  .js:not(.still) .stop .chapter span {
+    display: inline;
+  }
+}
+
+/* ── Reduced motion: the same words and drawings, no scroll story ────────── */
+.still .run {
+  height: auto;
+}
+.still .run .stage {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  background: none;
+}
+.still .run .stage canvas,
+.still .run .stage .title-text {
+  position: relative;
+  inset: auto;
+}
+.still .run .stage canvas {
+  display: block;
+  height: max(256px, 72vh);
+  height: max(256px, 72svh);
+} /* the whole name fits a phone held sideways */
+.still .run .level-text {
+  position: relative;
+  background: var(--band);
+  padding-block: 56px 80px;
+}
+.still :is(.hud, .aim) {
+  display: none;
+}
+.still .stops {
+  display: grid;
+  gap: 64px;
+}
+.still .run .stage {
+  min-height: 0;
+}
+
+/* While run.js is drawing the falling dot, the heading's own dot waits. */
+.js:not(.still) .word circle {
+  animation: land 0.5s ease-out;
+}
+.word.flying circle {
+  opacity: 0;
+  animation: none !important;
+}
+@keyframes land {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -1.1px;
+  }
+  78% {
+    translate: 0 -0.28px;
+  }
+}
+
+@media (forced-colors: active) {
+  .word path {
+    stroke: CanvasText;
+  }
+  .btn {
+    border-color: ButtonText;
+  }
+}
+
+/* On paper: the same words in order, dark on white, without the drawings or games. */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --sky: #fff;
+    --fg: #000;
+    --fg-quiet: #444;
+    --quiet: #444;
+    --band: #fff;
+    --band-fg: #000;
+    --paper: #000;
+    --ink: #fff;
+    --off: #ccc;
+  }
+  .bar,
+  .skip,
+  .hud,
+  .pounce,
+  [data-start],
+  .round,
+  canvas,
+  .portrait,
+  .acts,
+  .yours,
+  .foot .nap {
+    display: none !important;
+  }
+  .wrap {
+    margin-inline: 0;
+  }
+  .foot {
+    padding-inline: 0;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .ai {
+    padding: 0;
+  }
+  .ai pre {
+    padding: 0;
+    color: #000;
+    background: none;
+  }
+  .js .run,
+  .js .end {
+    height: auto !important;
+  }
+  .js .stage {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+    color: #000;
+  }
+  .js .stage :is(.title-text, .level-text) {
+    position: static !important;
+    min-height: 0 !important;
+    opacity: 1 !important;
+    background: none;
+    padding: 0.5rem 0;
+  }
+  .js .name {
+    position: static !important;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 56px;
+    color: #000;
+    padding: 1rem 0 0;
+  }
+  .js .stops {
+    display: block !important;
+  }
+  .js .stop {
+    display: block;
+    opacity: 1 !important;
+    break-inside: avoid;
+  }
+  .chapter {
+    font-size: 30px !important;
+  }
+  .js .signal {
+    margin-top: 0 !important;
+    background: none !important;
+    padding: 1.5rem 0;
+  }
+  .word svg {
+    width: 300px;
+  }
+  .word circle {
+    opacity: 1 !important;
+  }
+  .more,
+  .people,
+  .score {
+    margin-top: 1.5rem;
+    padding: 0;
+  }
+  figure,
+  .card,
+  .score li {
+    break-inside: avoid;
+  }
+  .aim {
+    display: none !important;
+  }
+  .dot {
+    width: auto;
+    color: inherit;
+  }
+  .dot::after {
+    display: none;
+  }
+  .card {
+    grid-template-columns: 1fr !important;
+  } /* the cat's column is empty here */
+  .card dl {
+    border-left: 0 !important;
+  }
+  .btn {
+    color: #000;
+    background: #fff;
+    border: 1px solid #000;
+  }
+}

@@ -14,7 +14,7 @@ import { SectionHeader, EDITORIAL } from "@/components/home/SectionHeader";
    - Keep quotes ~2-4 sentences for readability
    ────────────────────────────────────────────────────────────────────────── */
 
-const TESTIMONIALS = [
+export const TESTIMONIALS = [
   {
     name: "Rowland Mosbergen",
     title: "Data, AI & Digital Transformation Leader | DEI Innovator",

@@ -41,6 +41,14 @@ const nextConfig = {
       use: [path.resolve(__dirname, "scripts/page-index-loader.js")],
     });
 
+    // The homepage's stylesheet goes into its own markup. See
+    // components/home/v6/styles.data.js.
+    config.module.rules.push({
+      test: /[\\/]home[\\/]v6[\\/]styles\.data\.js$/,
+      enforce: "pre",
+      use: [path.resolve(__dirname, "scripts/inline-css-loader.js")],
+    });
+
     // Drop Next.js's built-in polyfill-module from client bundles.
     // The module is a static pre-compiled file that patches String.trimStart/trimEnd,
     // Array.flat/flatMap/at, Object.fromEntries/hasOwn, Promise.finally, and URL.canParse

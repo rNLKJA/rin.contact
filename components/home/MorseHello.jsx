@@ -7,10 +7,10 @@ import React from "react";
 // HELLO in Morse: H . . . .  E .  L . - . .  L . - . .  O - - -
 const MORSE = ["....", ".", ".-..", ".-..", "---"];
 
-export default function MorseHello() {
+export default function MorseHello({ className = "pb-8" }) {
   return (
     <div
-      className="flex items-center justify-start pb-8 gap-px"
+      className={`flex items-center justify-start gap-px ${className}`}
       aria-hidden="true"
       title="Can you decode this?"
       style={{ opacity: 0.16 }}
