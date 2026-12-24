@@ -9,18 +9,14 @@
  * active slide. Images after the first load lazily.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useI18n } from "@/contexts/I18nContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useRovingFocus } from "@/hooks/useRovingFocus";
 import { fill } from "@/lib/fill";
 
-const ArchiveFrame = dynamic(() => import("./ArchiveFrame"), { ssr: false });
-
 const FOCUS_RING =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF3C3C]";
-const LINK = `min-h-[44px] inline-flex items-center text-[11px] font-mono tracking-widest uppercase text-[#3D3D3D] dark:text-[#CCCCCC] hover:text-black dark:hover:text-white border-b border-[#E0E0E0] dark:border-[#3D3D3D] hover:border-black dark:hover:border-white transition-colors ${FOCUS_RING}`;
 
 function formatDate(iso, locale) {
   const [y, m, d] = iso.split("-").map(Number);
@@ -33,8 +29,6 @@ function formatDate(iso, locale) {
   }).format(date);
 }
 
-const tsToIso = (ts) => `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`;
-
 const CAPTION_KEY = {
   readme: "readme",
   wayback: "wayback",
@@ -42,10 +36,9 @@ const CAPTION_KEY = {
   production: "production",
 };
 
-function Slide({ v, i, total, lang, locale, t, archiveOpen, onToggleArchive, slideRef }) {
+function Slide({ v, i, total, lang, locale, t, slideRef }) {
   const copy = v[lang];
   const img = v.image;
-  const frameId = `archive-${v.id}`;
   const caption = img
     ? fill(t(`infoHistory.captions.${CAPTION_KEY[img.source]}`), {
         date: formatDate(img.capturedAt, locale),
@@ -153,39 +146,6 @@ function Slide({ v, i, total, lang, locale, t, archiveOpen, onToggleArchive, sli
             </dd>
           </div>
         </dl>
-        {v.archive && (
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-            <button
-              type="button"
-              onClick={onToggleArchive}
-              aria-expanded={archiveOpen}
-              aria-controls={archiveOpen ? frameId : undefined}
-              className={LINK}
-            >
-              {fill(t(archiveOpen ? "infoHistory.hideArchived" : "infoHistory.viewArchived"), {
-                date: formatDate(tsToIso(v.archive.ts), locale),
-              })}
-            </button>
-            <a href={v.archive.url} target="_blank" rel="noopener noreferrer" className={LINK}>
-              {t("infoHistory.openNewTab")}
-              <span aria-hidden="true">&nbsp;↗</span>
-            </a>
-          </div>
-        )}
-        {v.archive && archiveOpen && (
-          <ArchiveFrame
-            id={frameId}
-            archive={v.archive}
-            title={fill(t("infoHistory.archiveTitle"), {
-              version: v.version,
-              date: formatDate(tsToIso(v.archive.ts), locale),
-            })}
-            newTabLabel={t("infoHistory.openNewTab")}
-            closeLabel={t("infoHistory.closeArchive")}
-            loadingLabel={t("infoHistory.archiveLoading")}
-            onClose={onToggleArchive}
-          />
-        )}
       </div>
     </div>
   );
@@ -198,7 +158,6 @@ export default function VersionDeck({ versions }) {
   const trackRef = useRef(null);
   const slideRefs = useRef([]);
   const [active, setActive] = useState(0);
-  const [openArchive, setOpenArchive] = useState(null);
   const total = versions.length;
 
   // While Prev/Next or the picker scrolls the track, the slides it passes on
@@ -256,7 +215,7 @@ export default function VersionDeck({ versions }) {
 
   // The track takes the active slide's height, so a short slide does not sit
   // above the blank space of the longest one. Re-measured when a slide resizes
-  // (fonts, images, the archive frame opening).
+  // (fonts, images).
   const [height, setHeight] = useState(null);
   useEffect(() => {
     const slide = slideRefs.current[active];
@@ -337,9 +296,14 @@ export default function VersionDeck({ versions }) {
         </div>
       </div>
 
+      {/* Nothing inside a slide takes focus, so browsers make the strip itself a
+          tab stop. It needs a name, as components/ui/ScrollRegion.jsx gives. */}
       <div
         ref={trackRef}
-        className="relative flex items-start gap-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="group"
+        tabIndex={0}
+        aria-label={fill(t("common.scrollsSideways"), { label: t("infoHistory.deckLabel") })}
+        className={`relative flex items-start gap-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${FOCUS_RING}`}
         style={height ? { height } : undefined}
       >
         {versions.map((v, i) => (
@@ -351,8 +315,6 @@ export default function VersionDeck({ versions }) {
             lang={lang}
             locale={locale}
             t={t}
-            archiveOpen={openArchive === v.id}
-            onToggleArchive={() => setOpenArchive((cur) => (cur === v.id ? null : v.id))}
             slideRef={(el) => {
               slideRefs.current[i] = el;
             }}
