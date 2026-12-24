@@ -87,7 +87,7 @@ class MyDocument extends Document {
           />
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){try{if(sessionStorage.getItem("rin_boot_seen"))return;if(/^\\/(zh-Hans\\/)?(resume|cv|hire-me)(\\/|$)/.test(location.pathname))return;var e=document.documentElement;var d=e.classList.contains("dark");e.style.setProperty("--boot-cover-bg",d?"#0A0A0A":"#FFFFFF");e.classList.add("boot-cover");window.__bootCoverTimer=setTimeout(function(){e.classList.remove("boot-cover");},8000);}catch(_){}})();`,
+              __html: `(function(){try{if(sessionStorage.getItem("rin_boot_seen"))return;if(/^\\/$|^\\/(zh-Hans\\/)?(resume|cv|hire-me)(\\/|$)/.test(location.pathname))return;var e=document.documentElement;var d=e.classList.contains("dark");e.style.setProperty("--boot-cover-bg",d?"#0A0A0A":"#FFFFFF");e.classList.add("boot-cover");window.__bootCoverTimer=setTimeout(function(){e.classList.remove("boot-cover");},8000);}catch(_){}})();`,
             }}
           />
           {/* ── Deferred sections (content-visibility) before the main CSS.

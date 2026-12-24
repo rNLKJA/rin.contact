@@ -13,11 +13,13 @@ import { useState, useEffect, useCallback } from "react";
 import { useI18n } from "@/contexts/I18nContext";
 
 const LS_KEY = "rin_boot_seen";
-// Document pages (resume, CV, hire-me) skip the intro: someone opening a shared
+// The English homepage skips the intro, because its own first screen does that
+// job. The Chinese one keeps it until it gets the same first screen.
+// Document pages (resume, CV, hire-me) skip it too: someone opening a shared
 // resume link should see it at once. The skip also marks the intro as seen for
 // the session, so it never interrupts them later (e.g. on a reload of another
 // page). The path test is mirrored in the _document pre-paint script.
-export const SKIP_BOOT_PATH = /^\/(zh-Hans\/)?(resume|cv|hire-me)(\/|$)/;
+export const SKIP_BOOT_PATH = /^\/$|^\/(zh-Hans\/)?(resume|cv|hire-me)(\/|$)/;
 
 // Timeline (ms). ~1.85s of visible animation + a 0.2s exit fade ≈ 2.05s total —
 // longer and more deliberate than a flash, but safely under the ~2.5s point
