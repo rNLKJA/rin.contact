@@ -26,6 +26,8 @@
  * 8. Searches the same source for internal links to a path next.config.js
  *    redirects. A client-side navigation to a redirected path shows the error
  *    page, so links name where the page lives (/skills/?tab=notes, not /knowledge).
+ * 9. Checks the ClassBro card and page give the dates of the homepage's tutoring
+ *    line (TUTORING in lib/career-data.js), in both languages.
  * Exits non-zero on any problem. Node 22, no dependencies.
  */
 /* eslint-disable no-console -- a CLI reports to the console */
@@ -184,6 +186,32 @@ for (const entry of SCAN) {
   const rj = JSON.parse(readFileSync(join(root, "public/rin.json"), "utf8"));
   const rjn = rj.projects ?? rj.stats?.projects;
   if (rjn !== n) problems.push(`public/rin.json reports ${rjn} projects but PROJECTS has ${n}`);
+}
+
+// The ClassBro card and page must give the dates of the homepage's tutoring line.
+{
+  const { PROJECTS } = await import("../lib/projects-data.js");
+  const { TUTORING } = await import("../lib/career-data.js");
+  const { CLASSBRO_DATA } = await import("../lib/demos/classbro-data.js");
+  const { formatMonth } = await import("../lib/career-format.js");
+  const { id, start, end } = TUTORING;
+  const dates = (locale, now) =>
+    `${formatMonth(start, locale)} – ${end ? formatMonth(end, locale) : now}`;
+  const en = dates("en-AU", "Present");
+  const zh = dates("zh-Hans", "至今");
+  const card = PROJECTS.find((p) => p.id === id);
+  const page = ["label", "status"].flatMap((k) => [
+    [`lib/demos/classbro-data.js ${k}.en`, CLASSBRO_DATA[k].en, en],
+    [`lib/demos/classbro-data.js ${k}.zh`, CLASSBRO_DATA[k].zh, zh],
+  ]);
+  for (const [where, says, want] of [
+    [`lib/projects-data.js ${id}.period`, card.period, en],
+    ...page,
+  ])
+    if (!says.includes(want))
+      problems.push(`${where} says "${says}" but TUTORING in lib/career-data.js says "${want}"`);
+  if (Boolean(card.current) === Boolean(end))
+    problems.push(`lib/projects-data.js ${id}.current disagrees with TUTORING.end`);
 }
 
 if (problems.length) {

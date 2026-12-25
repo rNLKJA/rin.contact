@@ -30,6 +30,9 @@ const SpeedInsights = dynamic(
 
 const BootOverlay = dynamic(() => import("@/components/ui/BootOverlay"), { ssr: false });
 const Footer = dynamic(() => import("@/components/layout/Footer"), { ssr: true });
+const SearchShortcut = dynamic(() => import("@/components/search/SearchShortcut"), {
+  ssr: false,
+});
 // Pawsibly, the optional site guide. Client-only and off until the visitor
 // presses START; the dialogue and quest log load as their own chunks on first open.
 const GuideRoot = dynamic(() => import("@/components/guide/GuideRoot"), { ssr: false });
@@ -232,6 +235,9 @@ function SecretWordTrigger() {
 }
 
 function MyApp({ Component, pageProps }) {
+  // V6, the English homepage, fills the screen and brings its own header, <main>,
+  // footer and skip link. The idle note stays away too: it would cover V6's text.
+  const { ownShell = false, ...props } = pageProps;
   // In-page jumps (/#contact) land exactly even while lower sections are still loading.
   useStableHashScroll();
   // ── Register service worker + capture install prompt ───────────────────────
@@ -340,27 +346,38 @@ function MyApp({ Component, pageProps }) {
         </Head>
         <div className="flex flex-col min-h-screen bg-white dark:bg-[#0A0A0A]">
           {/* Skip-to-content link — WCAG 2.4.1: first focusable element */}
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999]
+          {!ownShell && (
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999]
                        focus:px-4 focus:py-2 focus:bg-white dark:focus:bg-[#1A1A1A]
                        focus:text-black dark:focus:text-white focus:border focus:border-black
                        dark:focus:border-white focus:text-xs focus:tracking-widest focus:uppercase
                        focus:outline-none transition-none"
-          >
-            Skip to content
-          </a>
+            >
+              Skip to content
+            </a>
+          )}
           <BootOverlay />
           <CopyUrlToast />
-          <IdleToast />
+          {!ownShell && <IdleToast />}
           <CopyEmailConfetti />
           <SecretWordTrigger />
-          <Header />
-          <main className="flex-1" id="main-content">
-            <Component {...pageProps} />
-          </main>
-          <Footer />
-          <GuideRoot />
+          {ownShell ? (
+            <>
+              <SearchShortcut />
+              <Component {...props} />
+            </>
+          ) : (
+            <>
+              <Header />
+              <main className="flex-1" id="main-content">
+                <Component {...props} />
+              </main>
+              <Footer />
+            </>
+          )}
+          <GuideRoot launcher={!ownShell} />
           <Analytics debug={false} />
           <SpeedInsights debug={false} />
         </div>

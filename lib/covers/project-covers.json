@@ -65,9 +65,9 @@
   "classbro": {
     "title": "ClassBro",
     "form": "subject-hub",
-    "alt": "Ten subject areas around one tutor, each joined to the centre by a spoke. The tutor at the centre is red because the tutoring is current.",
-    "current": true,
-    "period": "2024 – Present"
+    "alt": "Ten subject areas around one tutor, each joined to the centre by a spoke.",
+    "current": false,
+    "period": "Sep 2024 – Oct 2026"
   },
   "ranking-radar": {
     "title": "Ranking Radar",
@@ -261,7 +261,7 @@
   "portfolio": {
     "title": "rin.contact",
     "form": "version-stack",
-    "alt": "Five versions of the site stacked like layers, back to front. A red marker on the front layer, v5, shows it is the current version.",
+    "alt": "Six versions of the site stacked like layers, back to front. A red marker on the front layer, v6, shows it is the current version.",
     "current": true,
     "period": "2020 – Present"
   },

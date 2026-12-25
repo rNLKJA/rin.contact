@@ -13,7 +13,7 @@ const WEBSITE_SCHEMA = {
   inLanguage: ["en-AU", "zh-Hans"],
   copyrightYear: 2026,
   datePublished: "2024-01-01T00:00:00+10:30",
-  dateModified: "2026-11-03T00:00:00+10:30",
+  dateModified: "2026-12-25T00:00:00+10:30",
   // SearchAction points at the blog's real text search (/blog/?q=…), which filters
   // posts by title, summary, and tags. The template must resolve to a working
   // endpoint — pointing it at a dead URL declares a search box that leads nowhere.
@@ -42,7 +42,7 @@ class MyDocument extends Document {
           {/* Pixel display face: needed by the first-load boot intro and the hero name. */}
           <link
             rel="preload"
-            href="/fonts/BitcountPropDouble-VariableFont.woff2"
+            href="/fonts/bitcount-prop-double-latin.woff2"
             as="font"
             type="font/woff2"
             crossOrigin="anonymous"
@@ -87,7 +87,7 @@ class MyDocument extends Document {
           />
           <script
             dangerouslySetInnerHTML={{
-              __html: `(function(){try{if(sessionStorage.getItem("rin_boot_seen"))return;if(/^\\/(zh-Hans\\/)?(resume|cv|hire-me)(\\/|$)/.test(location.pathname))return;var e=document.documentElement;var d=e.classList.contains("dark");e.style.setProperty("--boot-cover-bg",d?"#0A0A0A":"#FFFFFF");e.classList.add("boot-cover");window.__bootCoverTimer=setTimeout(function(){e.classList.remove("boot-cover");},8000);}catch(_){}})();`,
+              __html: `(function(){try{if(sessionStorage.getItem("rin_boot_seen"))return;if(/^\\/$|^\\/(zh-Hans\\/)?(resume|cv|hire-me)(\\/|$)/.test(location.pathname))return;var e=document.documentElement;var d=e.classList.contains("dark");e.style.setProperty("--boot-cover-bg",d?"#0A0A0A":"#FFFFFF");e.classList.add("boot-cover");window.__bootCoverTimer=setTimeout(function(){e.classList.remove("boot-cover");},8000);}catch(_){}})();`,
             }}
           />
           {/* ── Deferred sections (content-visibility) before the main CSS.

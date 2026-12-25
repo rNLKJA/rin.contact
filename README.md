@@ -21,13 +21,14 @@
 
 ## Overview
 
-`rin.contact` is a continuously evolving personal website — now in its fifth major version — built to serve as both a professional portfolio and a living record of technical growth since 2020. It is designed around a deliberately minimal **Nothing OS × Wisr** visual language: monochromatic palettes, a single red accent (`#FF3C3C`), a recurring dot-matrix motif, and motion that serves rather than distracts.
+`rin.contact` is a continuously evolving personal website — now in its sixth major version — built to serve as both a professional portfolio and a living record of technical growth since 2020. It is designed around a deliberately minimal **Nothing OS × Wisr** visual language: monochromatic palettes, a single red accent (`#FF3C3C`), a recurring dot-matrix motif, and motion that serves rather than distracts.
 
 The goal is simple: to be the canonical, first-result reference for Rin Huang — richer than any social profile, and a product Rin owns end to end.
 
 ## Highlights
 
-- **Distinctive design system** — a Nothing-OS-inspired dot-matrix aesthetic with a custom variable display font (Bitcount Prop Double), a cursor-reactive dot-matrix hero (dots grow, glow, and scatter under the pointer), editorial navigation cards, and a dot-matrix boot sequence on first load.
+- **A homepage you can play** — the English homepage is a small level drawn on a canvas: seven jobs, a question to open at each one, then a round against Signal's number check. Every word is also real text, so it works with a keyboard, with reduced motion, without JavaScript and on paper.
+- **Distinctive design system** — a Nothing-OS-inspired dot-matrix aesthetic with a custom variable display font (Bitcount Prop Double), a cursor-reactive dot-matrix hero on the Chinese homepage (dots grow, glow, and scatter under the pointer), editorial navigation cards, and a dot-matrix boot sequence on first load.
 - **Full dark mode** — every page and component is theme-aware, with a no-flash theme script and synchronized browser-chrome colours.
 - **Internationalisation** — first-class English (`en-AU`) and Simplified Chinese (`zh-Hans`) with locale-aware routing, metadata, and `hreflang`.
 - **SEO-first** — comprehensive JSON-LD structured data (Person, WebSite, ProfilePage, ItemList, credentials), per-page Open Graph + Twitter cards, dynamic OG-image generation, a generated sitemap, and IndexNow integration.
@@ -42,7 +43,7 @@ The goal is simple: to be the canonical, first-result reference for Rin Huang �
 | Framework    | [Next.js 16](https://nextjs.org) (Pages Router)                                            |
 | UI           | [React 19](https://react.dev)                                                              |
 | Styling      | [Tailwind CSS 3](https://tailwindcss.com), custom CSS, styled-jsx                          |
-| Fonts        | `next/font` — Bitcount Prop Double (display), DM Sans (body), Playfair Display (headings)  |
+| Fonts        | Self-hosted: Bitcount Prop Double (display), DM Sans (body), Playfair Display (headings)   |
 | Content      | Markdown (`gray-matter`, `remark`), Mermaid diagrams                                       |
 | Integrations | EmailJS (contact), `@vercel/og` (OG images), `@vercel/analytics`, `@vercel/speed-insights` |
 | Hosting      | [Vercel](https://vercel.com)                                                               |
@@ -67,13 +68,13 @@ npm run build
 npm run start
 ```
 
-Useful scripts: `npm run lint`, `npm run format`, `npm run analyze` (bundle analyzer), `npm run lighthouse`.
+Useful scripts: `npm run lint`, `npm run format`, `npm run check:career` (the site's facts agree with each other), `npm run covers` (redraws the project covers).
 
 ## Project Structure
 
 ```text
 rin.contact/
-├── components/      # UI components — blog/, layout/, sections/, seo/, ui/
+├── components/      # UI components — blog/, home/, layout/, sections/, seo/, ui/
 ├── contexts/        # React context providers (Theme, i18n)
 ├── hooks/           # Custom hooks (useInView, …)
 ├── lib/             # Utilities (posts, fonts, regions, …)
@@ -84,7 +85,22 @@ rin.contact/
 └── scripts/         # Build & utility scripts
 ```
 
-Configuration (`next.config.js`, `tailwind.config.js`, `middleware.js`) lives at the project root. The Pages Router auto-routes any file added under `pages/`.
+Configuration (`next.config.js`, `tailwind.config.js`, `proxy.js`) lives at the project root. The Pages Router auto-routes any file added under `pages/`.
+
+### The homepage
+
+`pages/index.jsx` opens V6 in English. Chinese keeps the previous homepage, `components/home/ClassicHome.jsx`, until V6 is translated. V6 lives in `components/home/v6/`:
+
+| To change                         | Edit                                                                                                            |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Jobs, quotes, facts and links     | `content.js` for titles and stories, `lib/career-data.js` for dates                                             |
+| Counts of projects, skills, posts | nothing: `lib/site-counts.js` counts them when the site is built                                                |
+| Fixed lines and layout            | `V6Home.jsx`, and `v6.css` for the look                                                                         |
+| The tutoring line in the level    | `TUTOR` in `content.js` for the words, `TUTORING` in `lib/career-data.js` for the dates                         |
+| A new stop in the level           | `STOPS` and `DRAWN_AT` in `content.js`, `JUMPS` in `scripts/run.js`, and the line "Seven stops" in `V6Home.jsx` |
+| The level, the games, the sound   | `scripts/`, which own the page once they start, so React holds no state                                         |
+
+`/llms.txt`, `/index.md` and `curl rin.contact` are written from the same `content.js`.
 
 ## Design System
 
@@ -104,7 +120,7 @@ A live, in-product summary is available via the **Design System** link in the si
 
 Deployed on **Vercel**, served from the custom domain [rin.contact](https://rin.contact).
 
-- **Production branch:** `v5`
+- **Production branch:** `v6`
 - **Build:** `next build --webpack`
 - **Config:** see `vercel.json`
 

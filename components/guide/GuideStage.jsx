@@ -339,6 +339,10 @@ function createStage(io) {
   // Bring the target into view with room for the box (above the docked box on
   // phones). Returns true when it started a smooth scroll.
   function reveal(el) {
+    // V6 pins its opening, so scrolling plays the level there and never moves the words. Its
+    // calm layout, for visitors who ask for less motion, pins nothing.
+    const calm = document.documentElement.classList.contains("still");
+    if (el.closest("[data-own-scroll]") && !calm) return false;
     const r = el.getBoundingClientRect();
     const mobile = document.documentElement.clientWidth < DOCK_BELOW;
     const top = safeTopNow() + 16;
