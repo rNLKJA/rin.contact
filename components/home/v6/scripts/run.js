@@ -545,7 +545,8 @@ export default function run() {
       const above = (roof - 15 * q) / 0.62; // and this one fits over its ears
       const atop = Math.min(most, above) > beside;
       const under = roof - q - note * 1.7; // the lowest line on which the caption clears the platform
-      const big = Math.round(Math.min(most, (under - 2 * q) / 0.62, atop ? above : beside));
+      const fits = Math.round(Math.min(most, (under - 2 * q) / 0.62, atop ? above : beside));
+      const big = Math.max(14, fits); // no window is this low, but the canvas ignores a size below 0
       const line = Math.min((wide ? 4 : 3) * q + big * 0.62, under, atop ? roof - 13 * q : under);
       const corner = { x: poster.pad, y: top + line };
       const figure = (i, since) => {

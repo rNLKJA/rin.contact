@@ -4,7 +4,8 @@
  * quotes are checked against the testimonials, and counts come from the pages
  * they link to. The job titles and stories are written here, so a change to a job
  * belongs in both files. The build stops when a job is added, a stop's first month
- * moves or the current title changes; other titles and stories are not compared.
+ * moves, the current title changes or the tutoring gets other dates; other titles
+ * and stories are not compared.
  * Runs only on the server: the homepage builds from it, and so do /llms.txt,
  * /index.md and `curl rin.contact`.
  */
@@ -193,7 +194,8 @@ function fitsTheRecord(stops, roles, profile) {
   const tutored = TUTORING.end
     ? `from ${longMonth(TUTORING.start)} to ${longMonth(TUTORING.end)}`
     : `since ${longMonth(TUTORING.start)}`;
-  if (!TUTOR.beside.includes(tutored)) wrong.push(`TUTOR no longer says "${tutored}"`);
+  if (!TUTOR.beside.includes(tutored))
+    wrong.push(`TUTOR.beside no longer says "${tutored}" (check the tense of TUTOR.line too)`);
   if (wrong.length)
     throw new Error(
       `V6 homepage: components/home/v6/content.js needs an update:\n- ${wrong.join("\n- ")}`
@@ -355,7 +357,7 @@ ${QUOTES.map(
 ## Where to look next
 
 - [Résumé](https://rin.contact/resume/): a short summary you can save as a PDF
-- [Career in full](https://rin.contact/career/): every role, with dates and evidence
+- [Career in full](https://rin.contact/career/): every role except the tutoring, with dates and evidence
 - [Projects](https://rin.contact/projects/): ${counts.projects}, of which ${counts.demos} have a live demo
 - [Skills](https://rin.contact/skills/): ${counts.skills}, each linked to its evidence
 - [Writing](https://rin.contact/blog/): ${counts.writing} essays

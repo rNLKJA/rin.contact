@@ -683,6 +683,13 @@ html:not(.js) .hud {
   color: var(--quiet);
   text-wrap: pretty;
 }
+/* Hidden, it keeps no gap: that would push it below the pinned stage, and a screen
+   reader that reaches it would then scroll the whole level up. */
+@media screen {
+  .js:not(.still) .beside {
+    margin-top: 0;
+  }
+}
 /* 860px, in em, so that very large text keeps one column. */
 @media (min-width: 53.75em) {
   .stop {
