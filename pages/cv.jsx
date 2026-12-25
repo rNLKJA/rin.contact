@@ -3,7 +3,7 @@ import Link from "next/link";
 import SeoHead from "@/components/seo/SeoHead";
 import BackToTop from "@/components/ui/BackToTop";
 import { useI18n } from "@/contexts/I18nContext";
-import { buildExperience, buildEducation } from "@/components/cv/cvData";
+import { buildExperience, buildTutoring, buildEducation } from "@/components/cv/cvData";
 import { CERTS, groupCertsByIssuer, getLanguages, CAREER_AS_OF } from "@/lib/career-data";
 import { assertCareerData } from "@/lib/career-check";
 import ResumeSection from "@/components/resume/ResumeSection";
@@ -18,6 +18,7 @@ export function getStaticProps({ locale = "en-AU" }) {
     props: {
       // The long-form document: every bullet for every role.
       experience: buildExperience(locale, { bulletsPerRole: Infinity }),
+      tutoring: buildTutoring(locale),
       education: buildEducation(locale),
       // Credentials grouped by issuer, largest group first. Names are proper
       // nouns, identical across locales.
@@ -46,7 +47,15 @@ const CONTACT = [
   { key: "location", value: null, href: null },
 ];
 
-export default function CvPage({ experience, education, certGroups, certTotal, languages, asOf }) {
+export default function CvPage({
+  experience,
+  tutoring,
+  education,
+  certGroups,
+  certTotal,
+  languages,
+  asOf,
+}) {
   const { t, locale = "en-AU" } = useI18n();
 
   // "Save as PDF" uses the browser's own print: selectable, searchable text and
@@ -156,8 +165,13 @@ export default function CvPage({ experience, education, certGroups, certTotal, l
           {/* Experience */}
           <ResumeSection id="experience" title={t("cvPage.sections.experience")}>
             <div className="space-y-7">
-              {experience.map((x, i) => (
-                <article key={i} className="break-inside-avoid">
+              {[...experience, tutoring].map((x) => (
+                <article key={x.id} className="break-inside-avoid">
+                  {x.id === tutoring.id && (
+                    <p className="mb-3 text-[11px] uppercase tracking-widest text-[#6B6B6B] dark:text-[#9A9A9A]">
+                      {t("resumePage.partTime")}
+                    </p>
+                  )}
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
                     <h3 className="text-sm font-semibold text-black dark:text-white">{x.role}</h3>
                     <span className="text-[11px] tabular-nums text-[#6B6B6B] dark:text-[#9A9A9A]">

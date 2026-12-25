@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Link from "next/link";
+import { useI18n } from "@/contexts/I18nContext";
 
 // Numbers in a bullet (1,500+ / 24+ / ~$500) are set in medium weight so the
 // impact reads on a skim.
@@ -41,6 +42,7 @@ function Bullet({ id, text }) {
 const CHIP = "inline-block border px-2 py-0.5 text-[10px] tracking-widest uppercase leading-normal";
 
 export default function RoleEntry({ role, t }) {
+  const { locale } = useI18n();
   const [open, setOpen] = useState(false);
   const moreId = `more-${role.id}`;
   const showTeam = role.team && !role.org.includes(role.team);
@@ -92,11 +94,13 @@ export default function RoleEntry({ role, t }) {
           </p>
         )}
 
-        <ul className="mt-3 space-y-1">
-          {role.shown.map((b, i) => (
-            <Bullet key={i} id={`b-${role.id}-${i}`} text={b} />
-          ))}
-        </ul>
+        {role.shown.length > 0 && (
+          <ul className="mt-3 space-y-1">
+            {role.shown.map((b, i) => (
+              <Bullet key={i} id={`b-${role.id}-${i}`} text={b} />
+            ))}
+          </ul>
+        )}
 
         {role.more.length > 0 && (
           <>
@@ -156,9 +160,10 @@ export default function RoleEntry({ role, t }) {
             )
           )}
           {/* A plain link (full page load): /career lazy-loads its timeline, so a
-              client-side jump would land before the target exists. */}
+              client-side jump would land before the target exists. It therefore adds
+              the language itself. */}
           <a
-            href={`/career/#role-${role.id}`}
+            href={`${locale === "zh-Hans" ? "/zh-Hans" : ""}/career/#role-${role.id}`}
             className="print:hidden text-[#3D3D3D] dark:text-[#CCCCCC] underline decoration-[#E0E0E0] dark:decoration-[#3D3D3D] underline-offset-4 hover:decoration-current transition-colors duration-200"
           >
             {t("resumePage.role.onTimeline")} <span aria-hidden="true">→</span>

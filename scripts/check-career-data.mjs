@@ -44,7 +44,7 @@ import {
   historyImagePaths,
 } from "../lib/history-check.js";
 import { knowledgeNoteProblems } from "../lib/knowledge-notes-check.js";
-import { pageIndexProblems } from "./page-index.mjs";
+import { buildPageIndex, pageIndexProblems } from "./page-index.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const SCAN = ["components", "pages", "lib", "locales", "posts", "public/rin.json"];
@@ -183,9 +183,22 @@ for (const entry of SCAN) {
     problems.push(
       `components/MiniTerminal.jsx PROJECT_COUNT is ${term?.[1]} but PROJECTS has ${n}`
     );
+  for (const locale of ["en-AU", "zh-Hans"]) {
+    const dict = JSON.parse(readFileSync(join(root, `locales/${locale}.json`), "utf8"));
+    const shown = dict.ds.modelCard.performance[0].value;
+    if (Number(shown) !== n)
+      problems.push(
+        `locales/${locale}.json model card says ${shown} projects but PROJECTS has ${n}`
+      );
+  }
   const rj = JSON.parse(readFileSync(join(root, "public/rin.json"), "utf8"));
   const rjn = rj.projects ?? rj.stats?.projects;
   if (rjn !== n) problems.push(`public/rin.json reports ${rjn} projects but PROJECTS has ${n}`);
+  const listed = new Set(rj.entries.map((entry) => entry.href));
+  const missing = buildPageIndex(root)
+    .entries.map((entry) => entry.href)
+    .filter((href) => !listed.has(href));
+  if (missing.length) problems.push(`public/rin.json leaves out ${missing.join(", ")}`);
 }
 
 // The ClassBro card and page must give the dates of the homepage's tutoring line.
@@ -212,6 +225,23 @@ for (const entry of SCAN) {
       problems.push(`${where} says "${says}" but TUTORING in lib/career-data.js says "${want}"`);
   if (Boolean(card.current) === Boolean(end))
     problems.push(`lib/projects-data.js ${id}.current disagrees with TUTORING.end`);
+
+  // The page's introduction writes the months out in full, and the Chinese has spaces in it.
+  const long = (iso) =>
+    new Date(`${iso}-01T00:00:00Z`).toLocaleDateString("en-AU", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  const [intro] = CLASSBRO_DATA.intro.body;
+  const longEn = end ? `from ${long(start)} to ${long(end)}` : `since ${long(start)}`;
+  const longZh = end
+    ? `${formatMonth(start, "zh-Hans")}至${formatMonth(end, "zh-Hans")}`
+    : `从${formatMonth(start, "zh-Hans")}`;
+  if (!intro.en.includes(longEn))
+    problems.push(`lib/demos/classbro-data.js intro.en does not say "${longEn}"`);
+  if (!intro.zh.replace(/\s/g, "").includes(longZh))
+    problems.push(`lib/demos/classbro-data.js intro.zh does not say "${longZh}"`);
 }
 
 if (problems.length) {

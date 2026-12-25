@@ -53,7 +53,7 @@
     "form": "triage",
     "alt": "Unsorted mail on the left funnelled into ten labelled lanes on the right. The lane lengths are illustrative.",
     "current": false,
-    "period": "May 2024"
+    "period": "May 2026 – Jun 2026"
   },
   "signal": {
     "title": "Signal",
@@ -86,9 +86,9 @@
   "order-system": {
     "title": "Meal-Prep Studio Order System",
     "form": "punch-card",
-    "alt": "A prepaid meal card drawn as a punch card: used meals filled, today's order red because the system is in use now, the rest still open. The counts are illustrative.",
-    "current": true,
-    "period": "Apr 2026 – Present"
+    "alt": "A prepaid meal card drawn as a punch card: used meals filled, the rest still open. The counts are illustrative.",
+    "current": false,
+    "period": "Apr 2026 – Oct 2026"
   },
   "ethical-standing": {
     "title": "Ethical Standing in Police Environment",
@@ -153,7 +153,7 @@
     "current": false,
     "period": "Oct 2024"
   },
-  "moodq": {
+  "moodist": {
     "title": "Moodist",
     "form": "two-screens",
     "alt": "A patient phone app beside a clinician dashboard, drawn as outlines with placeholder blocks only.",
@@ -212,7 +212,7 @@
   "climate": {
     "title": "ENSO Climate Risk",
     "form": "oscillation",
-    "alt": "An El Niño style oscillation above eight commodities that all sit on the line of no gain: none forecast better with the climate input.",
+    "alt": "An El Niño style oscillation above eight commodities that all sit on the line of no gain: none forecast significantly better with the climate input.",
     "current": false,
     "period": "Feb 2023 – Nov 2023"
   },
@@ -263,12 +263,12 @@
     "form": "version-stack",
     "alt": "Six versions of the site stacked like layers, back to front. A red marker on the front layer, v6, shows it is the current version.",
     "current": true,
-    "period": "2020 – Present"
+    "period": "Oct 2021 – Present"
   },
   "virtual-internships": {
     "title": "Virtual internships (Forage)",
     "form": "twelve-tiles",
-    "alt": "Twelve job simulations as twelve identical tiles, each with a tick for a completed simulation.",
+    "alt": "Twelve job simulations as twelve identical tiles, each with a tick.",
     "current": false,
     "period": "Oct 2022 – Aug 2023"
   }

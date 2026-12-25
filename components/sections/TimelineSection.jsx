@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { useInView } from "@/hooks/useInView";
 import { useI18n } from "@/contexts/I18nContext";
-import { getRoles, getEducation, getVolunteer } from "@/lib/career-data";
+import { getRoles, getTutoring, getEducation, getVolunteer } from "@/lib/career-data";
 
 // Career, education and volunteering data live in lib/career-data.js, shared with
 // /resume, /cv and the resume terminal. Each entry carries en-AU and zh-Hans copy.
@@ -213,7 +213,14 @@ export default function TimelineSection() {
 
   // Localised data; a role is current when it has no end date. Career items get
   // an anchor (#role-<id>) so /resume can link straight to them.
-  const CAREER = getRoles(locale).map((r) => ({ ...r, anchor: `role-${r.id}` }));
+  // The part-time work sits among them by its start date.
+  const roles = getRoles(locale);
+  const tutoring = getTutoring(locale);
+  const at = roles.findIndex((r) => r.start < tutoring.start);
+  const CAREER = [...roles.slice(0, at), tutoring, ...roles.slice(at)].map((r) => ({
+    ...r,
+    anchor: `role-${r.id}`,
+  }));
   const EDUCATION = getEducation(locale);
   const VOLUNTEER = getVolunteer(locale);
 

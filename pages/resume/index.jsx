@@ -444,6 +444,15 @@ export default function ResumePage({ data, jsonLd }) {
                 {roles.map((r) => (
                   <RoleEntry key={r.id} role={r} t={t} />
                 ))}
+                {/* Under its own label, because it ran alongside the roles and is not one of them */}
+                <div className="print-avoid pt-6 print:pt-3 border-t border-[#F0F0F0] dark:border-[#1E1E1E]">
+                  <p className="mb-4 print:mb-1 text-[11px] uppercase tracking-widest text-[#6B6B6B] dark:text-[#9A9A9A]">
+                    {t("resumePage.partTime")}
+                  </p>
+                  <div className="print:[&_article]:pb-0 print:[&_a]:hidden">
+                    <RoleEntry role={data.tutoring} t={t} />
+                  </div>
+                </div>
               </ResumeSection>
 
               {/* 05 Skills */}

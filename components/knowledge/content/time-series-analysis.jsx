@@ -75,9 +75,9 @@ function EnBody() {
         temporal dependence is both the challenge and the signal, and it needs its own discipline.
       </p>
       <p>
-        I worked with time series at CSIRO, modelling how the El Niño–Southern Oscillation links to
-        commodity volatility and risk. This page is the practical core: how to decompose a series,
-        make it analysable, model it, and — the part people get wrong most —{" "}
+        I worked with time series at CSIRO, testing how much the El Niño–Southern Oscillation
+        affects commodity price volatility. This page is the practical core: how to decompose a
+        series, make it analysable, model it, and — the part people get wrong most —{" "}
         <em>forecast and evaluate it honestly</em>.
       </p>
 
@@ -254,11 +254,11 @@ function EnBody() {
       <KSection id="applied" eyebrow="09" title="Where it shows up in my work">
         <Callout type="applied" label="From climate signals to operational forecasts">
           <p>
-            I worked with time series at <strong>CSIRO</strong>, building autoregressive models that
-            linked the El Niño–Southern Oscillation to commodity volatility and conflict risk —
-            exactly this discipline: decompose the signal, handle the seasonality and
-            non-stationarity, model the temporal structure, and be honest about how far ahead the
-            forecast can reach. The lesson that stuck is the one most people skip —{" "}
+            I worked with time series at <strong>CSIRO</strong>, building autoregressive models with
+            my capstone team to test how much the El Niño–Southern Oscillation affects commodity
+            price volatility — exactly this discipline: decompose the signal, handle the seasonality
+            and non-stationarity, model the temporal structure, and be honest about how far ahead
+            the forecast can reach. The lesson that stuck is the one most people skip —{" "}
             <strong>evaluate in time, never on a shuffled split</strong>, and quote the uncertainty.
           </p>
           <p>
@@ -322,8 +322,7 @@ function ZhBody() {
         关于今天告诉你很多。那种时间依赖既是挑战，也是信号，它需要它自己的一门学科。
       </p>
       <p>
-        我在 CSIRO
-        与时间序列打过交道，建模厄尔尼诺—南方涛动如何与大宗商品的波动性和风险相关联。这一页
+        我在 CSIRO 与时间序列打过交道，检验厄尔尼诺—南方涛动对大宗商品价格波动的影响。这一页
         是实用的内核：如何分解一个序列、让它可被分析、给它建模，以及——人们最常弄错的那部分——
         <em>诚实地预测并评估它</em>。
       </p>
@@ -489,8 +488,7 @@ function ZhBody() {
         <Callout type="applied" label="从气候信号到运营预测">
           <p>
             我在 <strong>CSIRO</strong>{" "}
-            与时间序列打过交道，构建自回归模型，把厄尔尼诺—南方涛动与大宗
-            商品的波动性和冲突风险联系起来——正是这门学科：分解信号、处理季节性与非平稳性、对时间结构
+            与时间序列打过交道，和毕业项目小组一起构建自回归模型，检验厄尔尼诺—南方涛动对大宗商品价格波动的影响——正是这门学科：分解信号、处理季节性与非平稳性、对时间结构
             建模，并对预测能伸到多远保持诚实。那个让我记住的教训，正是大多数人会跳过的——
             <strong>按 时间评估，绝不在打乱的拆分上评估</strong>，并报出不确定性。
           </p>

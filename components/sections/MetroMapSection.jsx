@@ -77,7 +77,7 @@ const STATIONS = [
     current: false,
   },
   {
-    id: "moodq",
+    id: "moodist",
     line: "research",
     x: toX(2025.3),
     y: 162,
@@ -138,7 +138,7 @@ const STATIONS = [
     period: "Mar 2026 – present",
     role: "ASO7 Senior Data Analyst",
     detail:
-      "Intelligence & Probity Unit, Ethical and Professional Standards Branch, South Australia Police. Quarterly Use of Force and Vehicle Pursuit reports, a review of the complaint administration workflow, an expiation notices analysis and API tooling for the complaint-management system.",
+      "Intelligence & Probity Unit, Ethical and Professional Standards Branch, South Australia Police. Quarterly Use of Force and annual Vehicle Pursuit reports, a review of the complaint administration workflow, an expiation notices analysis and API tooling for the complaint-management system.",
     current: true,
   },
 ];

@@ -7,7 +7,7 @@ description: "Most data work stops at describing the past. The harder and more v
 
 A lot of data roles are scored on one thing: is the analysis correct. Correct is necessary, but it is not the job. The job is to help a specific person make a better call than they would have made without you. Those are not the same task, and the gap between them is where most of the real value sits.
 
-I learned this most clearly in government work, first building an intelligence capability inside a compliance team, then translating policing data into decision-ready reporting. The technical part mattered. It was rarely the part that decided whether the work was useful.
+I learned this most clearly in government work, first adding data analysis to a compliance team, then translating policing data into decision-ready reporting. The technical part mattered. It was rarely the part that decided whether the work was useful.
 
 ## Two questions that look alike and are not
 

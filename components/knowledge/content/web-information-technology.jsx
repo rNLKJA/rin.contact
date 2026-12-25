@@ -440,12 +440,12 @@ function EnBody() {
         <Callout type="applied" label="From data to something people can use">
           <p>
             Web technology is how analysis becomes something people actually touch. I{" "}
-            <strong>built this site</strong> and its tooling end to end, and the same skills turn a
-            model or a dataset into a <strong>dashboard</strong> a stakeholder can explore rather
-            than a static chart in a slide. Knowing the <strong>request-response</strong> cycle and{" "}
-            <strong>REST APIs</strong> is also what lets me pull <strong>data from the web</strong>{" "}
-            reliably — the scrapers and API integrations behind several of my projects are just this
-            page applied in reverse.
+            <strong>built this site</strong> with Claude and made the decisions myself. The same
+            skills turn a model or a dataset into a <strong>dashboard</strong> a stakeholder can
+            explore rather than a static chart in a slide. Knowing the{" "}
+            <strong>request-response</strong> cycle and <strong>REST APIs</strong> is also what lets
+            me pull <strong>data from the web</strong> reliably — the scrapers and API integrations
+            behind several of my projects are just this page applied in reverse.
           </p>
           <p>
             And it's the natural bridge from the{" "}
@@ -713,8 +713,9 @@ function ZhBody() {
       <KSection id="applied" eyebrow="09" title="它在我工作中的体现">
         <Callout type="applied" label="从数据到人们用得上的东西">
           <p>
-            Web 技术是分析变成人们真正能触碰之物的途径。我<strong>端到端地构建了这个网站</strong>
-            及其工具，同样的技能把一个模型或一个数据集变成利益相关方能探索的
+            Web 技术是分析变成人们真正能触碰之物的途径。我和 Claude{" "}
+            <strong>一起构建了这个网站</strong>
+            ，决定由我来做。同样的技能把一个模型或一个数据集变成利益相关方能探索的
             <strong>仪表板</strong>，而不是幻灯片里一张静态图表。懂得<strong>请求-响应</strong>
             循环与 <strong>REST API</strong>，也正是让我能可靠地<strong>从 Web 拉取 数据</strong>
             的本事——我好几个项目背后的爬虫与 API 集成，不过是这一页反过来应用。
@@ -772,7 +773,7 @@ const META = {
     courseCode: "Bachelor of Science · Data Science core",
     level: "Undergraduate",
     learned: "UniMelb, 2019–2022",
-    applied: "Built rin.contact · dashboards",
+    applied: "Built rin.contact with Claude · dashboards",
     readingTime: "~15 min read",
     sections: [
       { id: "requestresponse", label: "The web is request and response" },
@@ -799,7 +800,7 @@ const META = {
     courseCode: "理学学士 · 数据科学核心",
     level: "本科",
     learned: "墨尔本大学，2019–2022",
-    applied: "构建 rin.contact · 仪表板",
+    applied: "和 Claude 一起构建 rin.contact · 仪表板",
     readingTime: "约 15 分钟阅读",
     sections: [
       { id: "requestresponse", label: "Web 就是请求与响应" },

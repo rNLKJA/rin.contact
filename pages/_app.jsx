@@ -298,7 +298,7 @@ function MyApp({ Component, pageProps }) {
           "%c  ↑↑↓↓←→←→BA  →  try it on the homepage\n" +
           "%c  Type 'data' or 'iddqd'  →  anywhere (not in inputs)\n\n" +
           "%cAPIs:\n" +
-          "%c  GET /api/rin.json   →  structured profile\n" +
+          "%c  GET /api/rin.json   →  list of pages\n" +
           "%c  GET /api/fortune    →  random wisdom\n\n" +
           "%cWant to hire Rin?  →  rin.contact/hire-me\n",
         s("#7A7A7A"),

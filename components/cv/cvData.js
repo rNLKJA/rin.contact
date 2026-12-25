@@ -1,4 +1,4 @@
-import { getRoles, getEducation } from "@/lib/career-data";
+import { getRoles, getTutoring, getEducation } from "@/lib/career-data";
 
 /**
  * Per-locale CV content for /cv, read from lib/career-data.js: the same entries
@@ -18,6 +18,12 @@ export function buildExperience(locale, { bulletsPerRole = 3 } = {}) {
     summary: r.summary || "",
     bullets: (r.bullets || []).slice(0, bulletsPerRole),
   }));
+}
+
+/** The part-time work: one entry after the roles, under its own label. */
+export function buildTutoring(locale) {
+  const { id, role, org, period, location, summary } = getTutoring(locale);
+  return { id, role, org, period, location, summary, bullets: [] };
 }
 
 export function buildEducation(locale) {

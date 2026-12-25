@@ -7,6 +7,7 @@ import {
   ROLES,
   CERTS,
   getRoles,
+  getTutoring,
   getEducation,
   getSkillGroups,
   getLanguages,
@@ -67,7 +68,7 @@ export function whoamiLines() {
     "",
     `  Role      ${primary.role} @ ${primary.org}`,
     ...also.map((r) => `  Also      ${r.role} @ ${r.org}`),
-    "  Location  Adelaide, SA, Australia  ·  UTC+9:30",
+    "  Location  Adelaide, SA, Australia  ·  UTC+9:30 (UTC+10:30 in daylight saving)",
     `  Languages ${getLanguages("en-AU")
       .map((l) => l.name)
       .join("  ·  ")}`,
@@ -97,7 +98,7 @@ export function lsLines() {
 }
 
 export function experienceLines() {
-  const roles = getRoles("en-AU");
+  const roles = [...getRoles("en-AU"), getTutoring("en-AU")];
   const lines = ["", "  ["];
   roles.forEach((r, i) => {
     const last = i === roles.length - 1;

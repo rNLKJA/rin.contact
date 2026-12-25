@@ -93,9 +93,9 @@ function EnBody() {
       </p>
       <p>
         It's also the part of the job I do most now: turning complex operational data into something
-        an executive or a minister can act on. The good news is that clear communication isn't a
-        gift — it's a craft with rules, and this page is those rules, sharpened by what the
-        industry's best communicators actually do.
+        an executive can act on. The good news is that clear communication isn't a gift — it's a
+        craft with rules, and this page is those rules, sharpened by what the industry's best
+        communicators actually do.
       </p>
 
       <KSection id="why" eyebrow="01" title="The last mile">
@@ -262,11 +262,10 @@ function EnBody() {
           <p>
             This is the closest of all these pages to what I actually do now. As a senior analyst in
             government, the work isn't finished when the analysis is — it's finished when it's{" "}
-            <strong>turned into something an executive or a minister's office can act on</strong>.
-            That means leading with the recommendation, cutting to the three findings that bear on
-            the decision, and answering "so what" for every one of them. The technical rigour from
-            the rest of this section is the <em>foundation</em>; this page is how it reaches a
-            decision.
+            <strong>turned into something an executive can act on</strong>. That means leading with
+            the recommendation, cutting to the three findings that bear on the decision, and
+            answering "so what" for every one of them. The technical rigour from the rest of this
+            section is the <em>foundation</em>; this page is how it reaches a decision.
           </p>
           <p>
             It's also the throughline of my whole career — the reason "translates complex analysis
@@ -327,7 +326,7 @@ function ZhBody() {
         决策的技能，也是这里其余一切的收官之作。
       </p>
       <p>
-        它也是我如今做得最多的那部分工作：把复杂的运营数据变成一位高管或一位部长能据以行动的
+        它也是我如今做得最多的那部分工作：把复杂的运营数据变成一位高管能据以行动的
         东西。好消息是，清晰的传播不是天赋——它是一门有规则的手艺，而这一页就是那些规则，并以
         业界最好的传播者实际所为加以打磨。
       </p>
@@ -468,7 +467,7 @@ function ZhBody() {
         <Callout type="applied" label="大多数日子里的工作本身">
           <p>
             在所有这些页面里，这一页最接近我如今实际所做的。作为政府里的一名高级分析师，工作并不
-            在分析完成时结束——而在它被变成一位高管或一个部长办公室能据以行动的东西时才结束。这
+            在分析完成时结束——而在它被变成一位高管能据以行动的东西时才结束。这
             意味着以建议开场、删减到关乎决策的那三个发现，并为它们中的每一个回答「那又如何」。本
             板块其余部分的技术严谨是<em>地基</em>；这一页是它如何抵达一个决策。
           </p>

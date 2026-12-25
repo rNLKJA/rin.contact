@@ -56,7 +56,7 @@ const COPY = {
     months: (m) => `${m} 个月`,
     ongoing: "进行中",
     compactNote: "自 2023 年起每月一格，按轨道排列。",
-    open: "查看完整职业经历",
+    open: "打开职业经历页",
     roleCount: (n) => `${n} 个角色`,
   },
 };

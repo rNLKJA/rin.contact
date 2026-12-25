@@ -69,8 +69,8 @@ function useAdelaideWeather() {
 }
 
 // Dot rule: a filled red dot means live or current; a hollow grey ring means
-// anything else. Mapiva's development wrapped in October 2026 (alpha built,
-// the team is evaluating the market), so it takes a ring.
+// anything else. Mapiva's development paused in October 2026 (alpha built),
+// so it takes a ring.
 const STATUS_KEYS = [
   { live: true, labelKey: "statusBadge.sapol", subKey: "statusBadge.live" },
   { live: false, labelKey: "statusBadge.mapiva", subKey: "statusBadge.mapivaStage" },

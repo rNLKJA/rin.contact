@@ -9,7 +9,7 @@ As the clock struck midnight and 2023 dawned, I found myself standing on the thr
 
 ## The fog of uncertainty
 
-Confusion often clouded my path as I grappled with these existential questions. Despite not achieving monumental feats, I maintained a tenacious grip on my ambitions, keeping the flame of determination alive throughout the year. The real inflection point arrived with my first internship at HEX, a vibrant startup. This experience was an eye-opener, revealing a world where countless souls, brimming with infinite ideas, strive to weave these notions into the very fabric of their lives, creating tangible value in novel ventures.
+Confusion often clouded my path as I grappled with these existential questions. Despite not achieving monumental feats, I maintained a tenacious grip on my ambitions, keeping the flame of determination alive throughout the year. The real inflection point arrived with my internship at HEX, a vibrant startup. This experience was an eye-opener, revealing a world where countless souls, brimming with infinite ideas, strive to weave these notions into the very fabric of their lives, creating tangible value in novel ventures.
 
 ## The real challenge
 

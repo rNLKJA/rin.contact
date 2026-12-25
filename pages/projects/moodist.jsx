@@ -83,7 +83,12 @@ export default function MoodistPage() {
         path={PATH}
         ogType="article"
         ogTitle={`Moodist · Rin Huang`}
-        ogImage={{ title: OG_TITLE, subtitle: OG_SUBTITLE, section: "projects", project: "moodq" }}
+        ogImage={{
+          title: OG_TITLE,
+          subtitle: OG_SUBTITLE,
+          section: "projects",
+          project: "moodist",
+        }}
         locale={locale}
       />
       <Head>
@@ -123,7 +128,10 @@ export default function MoodistPage() {
                 {L(COPY.status)}
               </p>
             </div>
-            <ArchFrame id="moodq" className="mt-10 md:mt-0 w-full max-w-[300px] mx-auto md:mx-0" />
+            <ArchFrame
+              id="moodist"
+              className="mt-10 md:mt-0 w-full max-w-[300px] mx-auto md:mx-0"
+            />
           </div>
 
           <Notice className="mt-8">{L(COPY.notice)}</Notice>

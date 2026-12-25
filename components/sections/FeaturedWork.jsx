@@ -28,8 +28,8 @@ const LIVE = SIGNAL.demo || "https://rnlkja--signal-api-api.modal.run";
 const REPO = SIGNAL.link || "https://github.com/rNLKJA/signal";
 
 const STATS = [
-  { k: "status", v: "Live · v1.14" },
-  { k: "tests", v: "128 green" },
+  { k: "status", v: "Live · v1.22" },
+  { k: "tests", v: "310 green" },
   { k: "jurisdictions", v: "SA + NYC" },
   { k: "governance", v: "DTA + EU AI Act" },
 ];

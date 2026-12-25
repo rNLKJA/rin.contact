@@ -13,13 +13,12 @@ const LINE = "─".repeat(64);
 const INFO_ROWS = [
   { col: "name", dtype: "object", value: `'Sunchuangyu Huang'  # Rin · 黄孙创宇` },
   { col: "location", dtype: "object", value: `'Adelaide, SA, Australia'` },
-  { col: "age", dtype: "int64", value: `26` },
   { col: "languages", dtype: "object", value: `['Mandarin', 'English']   # NAATI credentialled` },
   { col: "education", dtype: "object", value: `'MDS + BSc (Data Science), Uni Melbourne'` },
   {
     col: "sectors_worked",
     dtype: "int64",
-    value: `5  # gov · research · climate · health-tech · startup`,
+    value: `6  # policing · regulation · mental health · medical · climate · startups`,
   },
   {
     col: "certifications",
@@ -29,7 +28,11 @@ const INFO_ROWS = [
   { col: "current_role", dtype: "object", value: `'ASO7 Senior Data Analyst, SAPOL'` },
   { col: "is_founder", dtype: "bool", value: `True   # co-founded Mapiva, Aug 2025` },
   { col: "open_to_collab", dtype: "bool", value: `True` },
-  { col: "outlier", dtype: "bool", value: `True   # confirmed ≥ 3σ · see Signal vs Noise below` },
+  {
+    col: "outlier",
+    dtype: "bool",
+    value: `True   # by my own scoring · see Signal vs Noise below`,
+  },
 ];
 
 // Years since the first professional role (Feb 2023), to one decimal. Worked out
@@ -43,11 +46,11 @@ function yearsExperience(now = new Date()) {
 
 const describeRows = () => [
   { metric: "years_experience", val: yearsExperience(), note: "since Feb 2023 · no null years" },
-  { metric: "career_growth_idx", val: "5.37×", note: "vs 2020 baseline (CAGR 32.7%)" },
+  { metric: "career_growth_idx", val: "5.37×", note: "self-scored, 2020 = 1" },
   { metric: "domain_breadth", val: "7", note: "distinct technical skill domains" },
   { metric: "sectors", val: "6", note: "unique industry contexts" },
   { metric: "null_values", val: "0", note: "no unexplained gaps in the record" },
-  { metric: "outlier_flag", val: "True", note: "seniority ≥ 3 grades ahead of cohort median" },
+  { metric: "outlier_flag", val: "True", note: "ahead of my own estimate of a steady path" },
   { metric: "growth_trajectory", val: "∞", note: "strategic thinking has no upper bound" },
 ];
 
@@ -259,7 +262,7 @@ export default function DatasetCard() {
                 <p className="text-[#6B6B6B] dark:text-[#9A9A9A] dark:text-[#333]">
                   distribution:{" "}
                   <span className="text-[#777] dark:text-[#9A9A9A]">right-skewed · </span>
-                  outliers: <span className="text-[#777] dark:text-[#9A9A9A]">1 confirmed · </span>
+                  outliers: <span className="text-[#777] dark:text-[#9A9A9A]">1 · </span>
                   missing_values: <span className="text-[#777] dark:text-[#9A9A9A]">0</span>
                 </p>
               </>

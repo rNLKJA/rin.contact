@@ -87,7 +87,7 @@ export default function ErrorPage() {
           </div>
 
           <p className="mt-8 text-[9px] text-[#1A1A1A]">
-            status: operational · uptime: 26 years · incident: intentional
+            status: operational · uptime: 27 years · incident: intentional
           </p>
         </div>
       </div>

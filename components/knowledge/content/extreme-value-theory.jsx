@@ -133,9 +133,9 @@ function EnBody() {
       </p>
       <p>
         It's a topic next door to my{" "}
-        <Link href="/knowledge/time-series-analysis">CSIRO climate-risk</Link> work, where I built
-        autoregressive models of how the El Niño–Southern Oscillation amplifies commodity price
-        volatility and conflict risk, and where the outcomes that matter most sit in the tails. This
+        <Link href="/knowledge/time-series-analysis">CSIRO climate-risk</Link> work, where my team
+        and I built autoregressive models to test how much the El Niño–Southern Oscillation affects
+        commodity price volatility, and where the outcomes that matter most sit in the tails. This
         page is why the tails need their own theory, the two frameworks for modelling them (GEV and
         the Generalised Pareto), how the famous "1-in-N-year" event is computed, and the serious
         caveat that climate change has thrown at the whole enterprise. It builds on the{" "}
@@ -303,13 +303,14 @@ function EnBody() {
       <KSection id="applied" eyebrow="08" title="Where it shows up in my work">
         <Callout type="applied" label="The probability of the rare">
           <p>
-            At <strong>CSIRO</strong> I built autoregressive time-series models of how the El
-            Niño–Southern Oscillation amplifies commodity price volatility and the conflict risk
-            that follows food insecurity. That work wasn't EVT, but it showed me why the tails
-            deserve their own tools: the sharp price spikes and conflict flare-ups people worry
-            about most are exactly the <em>extremes</em> a model of the average handles worst. The
-            key discipline EVT instils is to <strong>model the tail directly</strong> (GEV or POT)
-            rather than fit a distribution to the bulk and underestimate the catastrophe.
+            For my Master's capstone with <strong>CSIRO</strong>, my team and I built autoregressive
+            time-series models to test how much the El Niño–Southern Oscillation affects commodity
+            price volatility. We found that current data does not support a large effect on food
+            prices. That work wasn't EVT, but it showed me why the tails deserve their own tools:
+            the sharp price spikes and conflict flare-ups people worry about most are exactly the{" "}
+            <em>extremes</em> a model of the average handles worst. The key discipline EVT instils
+            is to <strong>model the tail directly</strong> (GEV or POT) rather than fit a
+            distribution to the bulk and underestimate the catastrophe.
           </p>
           <p>
             Two cautions travel with it everywhere: the{" "}
@@ -383,7 +384,7 @@ function ZhBody() {
       </p>
       <p>
         这个话题和我在 <Link href="/knowledge/time-series-analysis">CSIRO 气候风险</Link>
-        方面的工作离得很近。当时我用自回归模型研究厄尔尼诺—南方涛动怎样放大大宗商品价格波动和冲突风险，最要紧的结果都落在分布的尾部。这一页讲为什么尾部需要它自己的理论、为它们建模的两个框架（GEV
+        方面的工作离得很近。当时我和小组一起用自回归模型检验厄尔尼诺—南方涛动对大宗商品价格波动的影响，而这类问题里最要紧的情况，往往落在分布的尾部。这一页讲为什么尾部需要它自己的理论、为它们建模的两个框架（GEV
         与广义 帕累托）、那个著名的「N
         年一遇」事件如何计算，以及气候变化抛给整个事业的那个严肃的告诫。它建立 在
         <Link href="/knowledge/probability">概率</Link>页之上。
@@ -534,8 +535,8 @@ function ZhBody() {
       <KSection id="applied" eyebrow="08" title="它在我工作中的体现">
         <Callout type="applied" label="罕见之事的概率">
           <p>
-            我在 <strong>CSIRO</strong>{" "}
-            用自回归时间序列模型研究厄尔尼诺—南方涛动怎样放大大宗商品价格波动，以及粮食安全引发的冲突风险。那份工作没有用到
+            在与 <strong>CSIRO</strong>{" "}
+            合作的硕士毕业项目中，我和小组一起用自回归时间序列模型检验厄尔尼诺—南方涛动对大宗商品价格波动的影响。我们发现，现有数据不足以说明它会大幅影响食品价格。那份工作没有用到
             EVT，却让我看清尾部为什么值得单独对待。价格暴涨、冲突升级这类最让人担心的结果，恰恰是围绕平均值建的模型最难描述的
             <em>极端</em>。EVT 灌输的关键纪律，是<strong>直接给尾部建模</strong>（GEV 或
             POT），而非给主体拟合一个分布、从而 低估那场灾难。

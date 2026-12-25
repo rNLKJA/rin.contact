@@ -38,7 +38,6 @@ const SECTIONS = [
     rows: [
       { name: "PyTorch", href: "https://pytorch.org" },
       { name: "scikit-learn", href: "https://scikit-learn.org" },
-      { name: "dbt", href: "https://getdbt.com" },
       { name: "Jupyter", href: "https://jupyter.org" },
       { name: "Tableau" },
     ],

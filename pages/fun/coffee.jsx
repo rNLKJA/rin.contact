@@ -62,7 +62,7 @@ export default function CoffeePage() {
             </Link>
           </div>
 
-          <p className="text-[10px] text-[#333] mt-10">rin.contact · Adelaide, SA · UTC+9:30</p>
+          <p className="text-[10px] text-[#333] mt-10">rin.contact · Adelaide, SA · ACST/ACDT</p>
         </div>
       </div>
     </>

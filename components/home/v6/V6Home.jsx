@@ -459,7 +459,7 @@ function Hire({ email }) {
             <p className="role">What&apos;s your question?</p>
             <p className="does">
               I&apos;m open to senior data science and analytics roles, and to work in AI and data
-              governance. I&apos;m in Adelaide, and open to roles across Australia or remote.
+              governance. I&apos;m in Adelaide, and open to roles here or remote in Australia.
             </p>
           </div>
           <div className="go">

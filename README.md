@@ -4,7 +4,7 @@
 
 # rin.contact
 
-**The personal portfolio of Sunchuangyu (Rin) Huang** — Senior Data Analyst, Research Software Engineer, and Full-Stack Developer based in Adelaide, Australia.
+**The personal portfolio of Sunchuangyu (Rin) Huang** — Senior Data Analyst and Full-Stack Developer based in Adelaide, Australia.
 
 [![Live](https://img.shields.io/badge/live-rin.contact-FF3C3C)](https://rin.contact)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js)](https://nextjs.org)
@@ -137,4 +137,4 @@ Released under the [MIT License](LICENSE). © Sunchuangyu Huang. If you reuse an
 - **GitHub:** [@rNLKJA](https://github.com/rNLKJA)
 - **LinkedIn:** [sunchuangyuhuang](https://www.linkedin.com/in/sunchuangyuhuang/)
 
-<div align="center"><sub>Designed &amp; built by Rin Huang · Nothing OS × Wisr</sub></div>
+<div align="center"><sub>Designed &amp; built by Rin Huang, with Claude · Nothing OS × Wisr</sub></div>

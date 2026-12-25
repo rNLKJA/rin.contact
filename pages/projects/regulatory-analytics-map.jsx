@@ -27,7 +27,7 @@ const PATH = "/projects/regulatory-analytics-map";
 // The OG image renderer (pages/api/og.jsx) only loads Latin fonts, so the share
 // card stays in English in every locale rather than rendering CJK as blank boxes.
 const OG_TITLE = "CBS Intelligence";
-const OG_SUBTITLE = "Regulatory analytics from the ground up";
+const OG_SUBTITLE = "Data analysis for a compliance team";
 
 const META = "text-[10px] tracking-widest uppercase text-[#6B6B6B] dark:text-[#9A9A9A]";
 const BODY = "text-[15px] text-[#3D3D3D] dark:text-[#6B6B6B] dark:text-[#9A9A9A] leading-relaxed";

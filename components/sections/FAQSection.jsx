@@ -14,7 +14,7 @@ export const CATEGORIES = [
     items: [
       {
         q: "What does a Senior Data Analyst do at South Australia Police?",
-        a: "As an ASO7 Senior Data Analyst in the Intelligence & Probity Unit of SAPOL's Ethical and Professional Standards Branch (EPSB), I turn complaint, investigation and workforce data into reports and advice that executives and oversight bodies can act on. That includes the quarterly Use of Force and Vehicle Pursuit statistical reports, a review of the branch's complaint administration workflow, an analysis of expiation notices, and tooling such as a Python client and web console for the complaint-management system APIs, covering more than 1,100 endpoints.",
+        a: "As an ASO7 Senior Data Analyst in the Intelligence & Probity Unit of SAPOL's Ethical and Professional Standards Branch (EPSB), I turn complaint, investigation and workforce data into reports and advice that executives and oversight bodies can act on. That includes the quarterly Use of Force report and the annual Vehicle Pursuit report, a review of the branch's complaint administration workflow, an analysis of expiation notices, and tooling such as a Python client and web console for the complaint-management system APIs, covering more than 1,100 endpoints.",
       },
       {
         q: "What is strategic intelligence analytics and how does it differ from standard data analysis?",
@@ -22,7 +22,7 @@ export const CATEGORIES = [
       },
       {
         q: "Are you available for consulting, contract, or advisory work?",
-        a: "Yes — I am open to strategic data consulting, government analytics advisory, and research data engineering engagements alongside my current role. If you have a data challenge, a research collaboration, or a project that needs strategic framing, the best starting point is a conversation. You can reach me at huang@rin.contact or through the contact form on this page.",
+        a: "Yes — I am open to strategic data consulting, government analytics advisory, and research data engineering engagements alongside my current role. If you have a data challenge, a research collaboration, or a project that needs strategic framing, the best starting point is a conversation. You can reach me at huang@rin.contact.",
       },
     ],
   },
@@ -64,11 +64,11 @@ export const CATEGORIES = [
       },
       {
         q: "What's the biggest difference between working in government, research, and a startup?",
-        a: "Each environment has a different relationship with impact and risk. In government, the outcomes are visible almost immediately — a dashboard I built went to the Minister's desk within weeks, and you see the decisions it shaped. Research takes a longer view; the work you do today might influence a generation of scientists or clinicians who build on it years later. Startups are a different kind of reality altogether — you get your hands dirty across every layer, from product decisions to infrastructure, and ambiguity is the default rather than the exception. Having worked in all three has given me a much richer model of what 'good work' actually looks like.",
+        a: "Each environment has a different relationship with impact and risk. In government, the work is often needed almost immediately. At Consumer and Business Services I answered more than 24 urgent ministerial and Cabinet requests, each within 24 to 72 hours. Research takes a longer view; the work you do today might influence a generation of scientists or clinicians who build on it years later. Startups are a different kind of reality altogether — you get your hands dirty across every layer, from product decisions to infrastructure, and ambiguity is the default rather than the exception. Having worked in all three has given me a much richer model of what 'good work' actually looks like.",
       },
       {
         q: "What's the most challenging project you've worked on?",
-        a: "The most challenging work I have done was building analytical capabilities from scratch — where there was no existing infrastructure, no clear brief, limited resources, and a complex stakeholder environment with competing priorities. The CBS Intelligence capability at the Attorney-General's Department was that kind of challenge. I had to design the framework, source and validate the data, build the governance, and manage stakeholder expectations simultaneously, without a playbook, because nothing like it had existed in that team before. What I learned is that in a truly ambiguous environment, the single most important thing is to generate something workable quickly — even if imperfect — so that people have something concrete to react to and refine. Momentum matters more than perfection when clarity is low.",
+        a: "The most challenging work I have done was adding data analysis to a compliance team at Consumer and Business Services, in the Attorney-General's Department. The brief was not clear, resources were limited, and the stakeholders had competing priorities. I had to design the framework, source and validate the data, build the governance, and manage stakeholder expectations simultaneously. What I learned is that in a truly ambiguous environment, the single most important thing is to generate something workable quickly — even if imperfect — so that people have something concrete to react to and refine. Momentum matters more than perfection when clarity is low.",
       },
     ],
   },

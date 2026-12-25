@@ -170,10 +170,9 @@ function EnBody() {
         <Link href="/knowledge/statistics">statistics</Link> quietly relies on.
       </p>
       <p>
-        It's also a core part of my government work — SA's social and operational data is deeply
-        spatial. This page is the practical foundation: the data types, the few concepts that
-        matter, and — importantly — the specific ways spatial analysis can mislead you if you're not
-        careful.
+        It's also part of my government work — SA's social and operational data is deeply spatial.
+        This page is the practical foundation: the data types, the few concepts that matter, and —
+        importantly — the specific ways spatial analysis can mislead you if you're not careful.
       </p>
 
       <KSection id="why" eyebrow="01" title="Why location is different">
@@ -425,7 +424,7 @@ function ZhBody() {
         其余部分悄悄依赖的一些假设。
       </p>
       <p>
-        它也是我政府工作的核心部分——南澳的社会与运营数据深具空间性。这一页是实用的基础：数据
+        它也是我政府工作的一部分——南澳的社会与运营数据深具空间性。这一页是实用的基础：数据
         类型、少数几个要紧的概念，以及——重要的是——空间分析在你不小心时具体会怎样误导你。
       </p>
 

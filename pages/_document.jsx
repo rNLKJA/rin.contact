@@ -7,12 +7,11 @@ const WEBSITE_SCHEMA = {
   url: "https://rin.contact",
   name: "Rin Huang — Official Portfolio",
   description:
-    "Official personal portfolio of Sunchuangyu (Rin) Huang — Senior Data Analyst, Research Software Engineer, and Full-Stack Developer based in Adelaide, Australia.",
+    "Official personal portfolio of Sunchuangyu (Rin) Huang — Senior Data Analyst and Full-Stack Developer based in Adelaide, Australia.",
   author: { "@id": "https://rin.contact/#person" },
   publisher: { "@id": "https://rin.contact/#person" },
   inLanguage: ["en-AU", "zh-Hans"],
   copyrightYear: 2026,
-  datePublished: "2024-01-01T00:00:00+10:30",
   dateModified: "2026-12-25T00:00:00+10:30",
   // SearchAction points at the blog's real text search (/blog/?q=…), which filters
   // posts by title, summary, and tags. The template must resolve to a working

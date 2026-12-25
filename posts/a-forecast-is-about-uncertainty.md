@@ -15,7 +15,7 @@ Ask for a forecast and you will be handed a line: theft will be down four per ce
 
 It matters least because it is almost certainly wrong in its exact value, and everyone knows it, and pretending otherwise helps no one. What matters is the range around it. A forecast that says "down four per cent, and I would not be surprised by anything between down twelve and up four" is telling you something honest and usable. A forecast that says "down four per cent" full stop is telling you a story.
 
-I learned this most concretely working on climate and commodity forecasting at CSIRO, where the whole question was how a climate pattern might amplify price volatility and food-security risk years out. Nobody sane wanted a single number for something that uncertain. They wanted to know how wide the cone of possibilities was, and whether it was widening.
+I learned this most concretely working on climate and commodity forecasting at CSIRO, where the whole question was how much a climate pattern affects commodity prices. Nobody sane wanted a single number for something that uncertain. They wanted to know how wide the cone of possibilities was, and whether it was widening.
 
 ## Honest forecasting is mostly about the interval
 

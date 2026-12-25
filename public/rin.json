@@ -85,7 +85,7 @@
       "href": "/projects/regulatory-analytics-map",
       "group": "caseStudies",
       "title": "CBS Intelligence",
-      "note": "Regulatory Analytics from the Ground Up",
+      "note": "Data Analysis for a Compliance Team",
       "keywords": "Analytics case study 案例"
     },
     {
@@ -119,7 +119,7 @@
       "href": "/projects/hex-micro-course",
       "group": "caseStudies",
       "title": "HEX",
-      "note": "Digital Content Library Builder",
+      "note": "Intern, Digital Content Library",
       "keywords": "EdTech case study 案例"
     },
     {
@@ -633,6 +633,16 @@
       "note": { "en": "Relational model, SQL, indexing", "zh": "关系模型、SQL 与索引" }
     },
     {
+      "href": "/knowledge/notes/functional-dependencies",
+      "group": "knowledge",
+      "title": { "en": "Functional Dependencies", "zh": "函数依赖" },
+      "note": {
+        "en": "Concept note · Database Systems. What X → Y promises, how closures find keys, and why a table that breaks BCNF repeats facts it should…",
+        "zh": "概念笔记 · 数据库系统。X → Y 承诺了什么，闭包怎样找出键，以及违反 BCNF 的表为什么会重复存本该只存一次的事实。"
+      },
+      "keywords": "concept note 概念笔记 functional dependency normalisation BCNF 3NF closure key Armstrong 函数依赖 规范化 范式 闭包"
+    },
+    {
       "href": "/knowledge/artificial-intelligence",
       "group": "knowledge",
       "title": { "en": "Artificial Intelligence", "zh": "人工智能" },
@@ -657,6 +667,16 @@
         "zh": "概念笔记 · 人工智能。第二价格密封拍卖为什么让诚实出价成为主导战略，以及这对激励有什么启示。"
       },
       "keywords": "concept note 概念笔记 auction Vickrey mechanism design incentive"
+    },
+    {
+      "href": "/knowledge/notes/csp-map-colouring",
+      "group": "knowledge",
+      "title": { "en": "CSPs and Map Colouring", "zh": "约束满足与地图着色" },
+      "note": {
+        "en": "Concept note · Artificial Intelligence. How backtracking colours a map so no neighbours match, and why MRV and forward checking cut the…",
+        "zh": "概念笔记 · 人工智能。回溯搜索怎样给地图着色、让相邻区域颜色不同，以及 MRV 和前向检查为什么能大幅缩小搜索。"
+      },
+      "keywords": "concept note 概念笔记 constraint satisfaction CSP map colouring backtracking MRV forward checking AC-3 约束满足 回溯 前向检查"
     },
     {
       "href": "/knowledge/web-information-technology",
@@ -811,6 +831,16 @@
         "en": "Covariance, eigenvectors, variance explained",
         "zh": "协方差、特征向量与解释方差"
       }
+    },
+    {
+      "href": "/knowledge/notes/autoencoders-vs-pca",
+      "group": "knowledge",
+      "title": { "en": "Autoencoders vs PCA", "zh": "自编码器与 PCA" },
+      "note": {
+        "en": "Concept note · PCA & Dimensionality Reduction. Why a linear autoencoder lands exactly on PCA, and when a non-linear one earns its extra…",
+        "zh": "概念笔记 · 主成分分析与降维。线性自编码器为什么正好落在 PCA 上，非线性的自编码器什么时候值得多花的代价，附带一个在浏览器里训练的小网络。"
+      },
+      "keywords": "concept note 概念笔记 autoencoder PCA bottleneck reconstruction error non-linear 自编码器 主成分 重建误差"
     },
     {
       "href": "/knowledge/clustering",
@@ -1210,6 +1240,16 @@
       }
     },
     {
+      "href": "/knowledge/notes/synthetic-data",
+      "group": "knowledge",
+      "title": { "en": "Synthetic Data", "zh": "合成数据" },
+      "note": {
+        "en": "Concept note · Data Governance, Privacy & Ethics. Rows drawn from a model instead of copied from the data, and how to check one table is…",
+        "zh": "概念笔记 · 数据治理、隐私与伦理。从模型里抽出而不是从数据里抄来的行，以及怎样检查一张表够近、能用，又够远、安全。"
+      },
+      "keywords": "concept note 概念笔记 synthetic data generator fidelity disclosure privacy test data seed 合成数据 生成器 保真度 隐私"
+    },
+    {
       "href": "/knowledge/anomaly-detection",
       "group": "knowledge",
       "title": { "en": "Anomaly Detection", "zh": "异常检测" },
@@ -1253,6 +1293,16 @@
         "en": "SHAP, LIME, glass-box models, defensible calls",
         "zh": "SHAP、LIME、玻璃箱模型与可辩护决策"
       }
+    },
+    {
+      "href": "/knowledge/notes/marrs-levels",
+      "group": "knowledge",
+      "title": { "en": "Marr's Three Levels", "zh": "Marr 的三个层次" },
+      "note": {
+        "en": "Concept note · Explainable AI & Interpretability. What a system computes, how it computes it and what it runs on, read off one median…",
+        "zh": "概念笔记 · 可解释 AI 与可解释性。系统算什么、怎么算、用什么算，用四种方法求同一个中位数来说明。"
+      },
+      "keywords": "concept note 概念笔记 Marr levels of analysis computational algorithmic implementation explanation 计算层次 算法层次 实现层次"
     },
     {
       "href": "/knowledge/fairness-bias",
@@ -1453,6 +1503,13 @@
       "note": { "en": "known debt, estimated payoff", "zh": "已知的债，估算的回报" }
     },
     {
+      "href": "/blog/fix-the-data-before-the-model",
+      "group": "posts",
+      "title": "Fix the Data Before You Touch the Model",
+      "note": "How I organise data analysis around governance, from workflow mapping to reproducible reports, so the dataset can be trusted before anyone acts on it.",
+      "keywords": "data-science government decision-making data-governance"
+    },
+    {
       "href": "/blog/a-lookup-table-beat-my-regression",
       "group": "posts",
       "title": "I Audited My Own Coursework. A Lookup Table Won.",
@@ -1505,7 +1562,7 @@
       "href": "/blog/no-playbook",
       "group": "posts",
       "title": "Building Something Workable When There Is No Playbook",
-      "note": "The hardest projects are not the technically hard ones. They are the ones with no infrastructure, no brief, and no precedent. What I…",
+      "note": "The hardest projects are not the technically hard ones. They are the ones where the brief is unclear and the priorities compete. What I…",
       "keywords": "career data-science government continuous-improvement"
     },
     {
