@@ -76,7 +76,7 @@ const RIN_BUBBLES = [
     domain: "Pre-career",
     period: "Feb–Jul 2024",
     detail:
-      "Research Software Engineer · GMM sample-sheet tooling · R Shiny, built to run on Milton HPC",
+      "Software Engineer Intern, then open-source contributor · GMM sample-sheet tooling · R Shiny, built to run on Milton HPC",
     why: "Junior and pre-career, not counted as workforce. GMM sample-sheet tooling and a merged contribution to celseq-sample-sheet-generator.",
   },
   {
