@@ -77,7 +77,7 @@ const STATIONS = [
     current: false,
   },
   {
-    id: "moodq",
+    id: "moodist",
     line: "research",
     x: toX(2025.3),
     y: 162,

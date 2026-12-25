@@ -80,7 +80,7 @@ const RIN_BUBBLES = [
     why: "Junior and pre-career, not counted as workforce. GMM sample-sheet tooling and a merged contribution to celseq-sample-sheet-generator.",
   },
   {
-    id: "moodq",
+    id: "moodist",
     label: "UniMelb RA",
     // Centred, this label runs into the CBS/AGD bubble up and to the right, so
     // it ends at its own bubble's centre and extends left instead.
@@ -188,7 +188,7 @@ const BENCHMARKS = [
     r: 24,
     color: "#1A1A1A",
     borderColor: "#3D3D3D",
-    detail: "Year 4: ASO7/EL1 equivalent. Minimum 4 years from entry to this level (APSC).",
+    detail: "Year 4: ASO7/EL1 equivalent. My own estimate, not a published figure.",
   },
 ];
 
@@ -802,7 +802,7 @@ function BubblePanel() {
         </button>
         <span className="text-xs text-[#373737] dark:text-[#B4B4B4] font-mono">
           {step === 0 &&
-            "5 selected roles (3 pre-career + 2 government; Mapiva, Psyckitchen and tutoring not plotted) · 5 benchmark cohorts · click to reveal the pattern"}
+            "5 selected roles (3 pre-career + 2 government; Mapiva, Psyckitchen and tutoring not plotted) · 5 benchmark points (my own estimate) · click to reveal the pattern"}
           {step === 1 && "Plotting true positions…"}
           {step === 2 && "Hover any bubble for context"}
         </span>

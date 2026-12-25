@@ -5,7 +5,7 @@ export default function handler(req, res) {
 
   res.status(200).json({
     meta: {
-      updated: "2026-12-25",
+      updated: "2026-11-03",
       timezone: "ACST (UTC+9:30)",
       location: "Adelaide, SA, Australia",
       note: "Manually curated. Inspired by nownownow.com",
