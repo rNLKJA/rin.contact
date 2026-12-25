@@ -17,7 +17,7 @@ const TRACK_COLOUR = {
 export default function CareerStrip({ rows, asOf, t }) {
   const jump = useJumpTo();
   const min = Math.floor(yearFraction(rows[rows.length - 1].start));
-  const max = Math.ceil(yearFraction(asOf) + 0.05);
+  const max = Math.ceil(yearFraction(asOf));
   const span = max - min;
   const pct = (iso) => ((yearFraction(iso) - min) / span) * 100;
   const years = Array.from({ length: span + 1 }, (_, i) => min + i);

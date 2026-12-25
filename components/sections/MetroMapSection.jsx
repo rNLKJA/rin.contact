@@ -60,7 +60,7 @@ const STATIONS = [
     period: "Feb – Nov 2023",
     role: "Data Science Industrial Consultant",
     detail:
-      "Climate and food-security risk modelling with Dr Vassili Kitsios. Autoregressive time series with rolling-window forecasts of how ENSO amplifies commodity price volatility. Australia's national science agency.",
+      "My Master's industry capstone, with CSIRO's Dr Vassili Kitsios. I led a five-person University of Melbourne team. We built autoregressive time-series models and found that current data does not support a large El Niño effect on food prices. CSIRO is Australia's national science agency.",
     current: false,
   },
   {
@@ -71,9 +71,9 @@ const STATIONS = [
     label: "WEHI",
     labelAbove: true,
     period: "Feb – Jul 2024",
-    role: "Research Software Engineer",
+    role: "Software Engineer Intern, then open-source contributor",
     detail:
-      "Bioinformatics at Walter & Eliza Hall Institute. Worked on GMM, an R Shiny tool built to run on WEHI's Milton HPC that builds CEL-Seq2 sample sheets and merges FACS index-sort metadata with plate layouts. Contributed to celseq-sample-sheet-generator.",
+      "Research Computing Platform at the Walter and Eliza Hall Institute. I led a three-person student team on GMM, an R Shiny tool that builds CEL-Seq2 sample sheets and merges FACS index-sort metadata with plate layouts. It later ran on WEHI's server. I also contributed to celseq-sample-sheet-generator.",
     current: false,
   },
   {
@@ -86,7 +86,7 @@ const STATIONS = [
     period: "Aug 2024 – Feb 2026",
     role: "Research Assistant · UniMelb Psychiatry",
     detail:
-      "Sole developer of a clinical mood-tracking app for the Department of Psychiatry. Rebuilt it from Uniapp to Expo React Native, built the clinician dashboard on a Flask backend, and kept hosting under $500/mo by running each service in its own Docker container on AWS LightSail. Data handling was privacy-first, and the app went to a professional team for production.",
+      "Sole developer of a clinical mood-tracking app for the Department of Psychiatry, over three fixed-term contracts. Rebuilt it from Uniapp to Expo React Native, built the clinician dashboard on a Flask backend, and kept hosting under $500/mo by running each service in its own Docker container on AWS LightSail. Data handling was privacy-first. I then handed the app to a professional software team.",
     current: false,
   },
   {
@@ -112,7 +112,7 @@ const STATIONS = [
     period: "Jan 2025 – Mar 2026",
     role: "ASO4 Intelligence & Coordination Officer",
     detail:
-      "Built the Prevention Team's analytics capability at Consumer and Business Services. Inspection scheduling for 1,500+ licensed sites, Power BI and GIS dashboards, ministerial reporting, data-sharing MOUs. Attorney-General's Department SA.",
+      "Added data analysis to the Prevention Team's work at Consumer and Business Services, part of the Attorney-General's Department SA. Designed the inspection schedule for 1,500+ licensed sites, built Power BI dashboards and ArcGIS maps, answered ministerial and Cabinet requests, and set up data-sharing MOUs.",
     current: false,
   },
   {
@@ -125,7 +125,7 @@ const STATIONS = [
     period: "Aug 2025 – Oct 2026",
     role: "Co-founder · Dev Lead",
     detail:
-      "Melbourne startup behind a map-first social discovery app. As Dev Lead: architecture, the Expo React Native client, a Django, Rust and PostgreSQL backend, GitHub Actions CI/CD. Development wrapped in October 2026 with a working alpha test build, and the team is evaluating the market.",
+      "Melbourne startup behind a map-first social discovery app. As Dev Lead I set the architecture and led a small part-time team. The app is an Expo React Native client on a Django, Rust and PostgreSQL backend, with GitHub Actions for CI/CD. We paused development in October 2026, with a working alpha test build.",
     current: false,
   },
   {
