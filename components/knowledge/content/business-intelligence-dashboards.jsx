@@ -110,8 +110,8 @@ function EnBody() {
       <p>
         It looks easy and is deceptively hard: anyone can drag a few charts onto a canvas, but a
         dashboard people <em>trust and use</em> takes a sound data model underneath and real design
-        discipline on top. This is the page I draw on most days — here's what separates a dashboard
-        that drives decisions from one that gets ignored.
+        discipline on top. Here's what separates a dashboard that drives decisions from one that
+        gets ignored.
       </p>
 
       <KSection id="what" eyebrow="01" title="What BI actually is">
@@ -260,22 +260,21 @@ function EnBody() {
       </KSection>
 
       <KSection id="applied" eyebrow="09" title="Where it shows up in my work">
-        <Callout type="applied" label="A daily tool, not a side skill">
+        <Callout type="applied" label="A working tool, not a side skill">
           <p>
-            This is hands-on, current work for me. I've{" "}
-            <strong>built intelligence and reporting dashboards in Power BI</strong> in government —
-            integrating multiple data sources into a single trusted view, and putting it in front of
-            executives and a minister's office. The lessons on this page are the ones that actually
-            decide whether those dashboards get used: a clean <strong>star-schema</strong> model so
-            the numbers are fast and consistent, <strong>one question per page</strong>, KPIs in the
-            top-left, and a hard edit down to what the audience actually needs.
+            I <strong>built intelligence and reporting dashboards in Power BI</strong> at Consumer
+            and Business Services, integrating multiple data sources into a single trusted view for
+            senior management and the Minister's Office. I still use Power BI for analysis in my
+            current job. The lessons on this page are the ones that actually decide whether a
+            dashboard gets used: a clean <strong>star-schema</strong> model so the numbers are fast
+            and consistent, <strong>one question per page</strong>, KPIs in the top-left, and a hard
+            edit down to what the audience actually needs.
           </p>
           <p>
             It sits right at the join of the rest of this section —{" "}
             <Link href="/knowledge/database-systems">databases</Link> underneath,{" "}
             <Link href="/knowledge/science-communication">communication</Link> on top — and it's a
-            large part of how analysis becomes a decision in my day job rather than a file nobody
-            opens.
+            large part of how analysis becomes a decision rather than a file nobody opens.
           </p>
         </Callout>
       </KSection>
@@ -332,8 +331,7 @@ function ZhBody() {
       </p>
       <p>
         它看起来容易，实则难得出人意料：谁都能把几张图表拖到画布上，但一个让人们<em>信任并使用</em>
-        的仪表板，底下需要一个稳健的数据模型，上面需要真正的设计纪律。这是我几乎每天都要
-        倚靠的一页——下面就是「推动决策的仪表板」与「被无视的仪表板」之间的分野。
+        的仪表板，底下需要一个稳健的数据模型，上面需要真正的设计纪律。下面就是「推动决策的仪表板」与「被无视的仪表板」之间的分野。
       </p>
 
       <KSection id="what" eyebrow="01" title="BI 究竟是什么">
@@ -461,18 +459,18 @@ function ZhBody() {
       </KSection>
 
       <KSection id="applied" eyebrow="09" title="它在我工作中的体现">
-        <Callout type="applied" label="一件日常工具，而非旁支技能">
+        <Callout type="applied" label="一件常用工具，而非旁支技能">
           <p>
-            这对我是亲力亲为、正在进行的工作。我在政府里
-            <strong>用 Power BI 构建过情报与报告 仪表板</strong>
-            ——把多个数据源整合进一个可信赖的单一视图，并把它摆到高管与一个部长办公室面前。这一页上的教训，正是真正决定那些仪表板会不会被用起来的：一个干净的
+            我在消费者与商业服务局（CBS）<strong>用 Power BI 构建过情报与报告仪表板</strong>
+            ，把多个数据源整合成一个可信赖的单一视图，面向高级管理层和部长办公室。现在的工作里，我仍然用
+            Power BI 做分析。这一页上的教训，正是真正决定一个仪表板会不会被用起来的：一个干净的
             <strong>星型架构</strong>模型，让数字又快又一致；<strong>一页一问</strong>；KPI 放在
             左上角；以及狠狠地删减到受众真正需要的程度。
           </p>
           <p>
             它恰好坐在本板块其余部分的接合处——<Link href="/knowledge/database-systems">数据库</Link>
-            在下、<Link href="/knowledge/science-communication">沟通</Link>在上——而它很大
-            程度上正是在我的日常工作里，分析如何成为一个决策、而非一个没人打开的文件的方式。
+            在下、<Link href="/knowledge/science-communication">沟通</Link>
+            在上——分析最后能变成一个决策，而不是一个没人打开的文件，很大程度上靠的就是它。
           </p>
         </Callout>
       </KSection>
@@ -521,11 +519,11 @@ const META = {
     subtitle:
       "Turning a database into a decision tool people actually use. The craft of dashboards — Power BI in particular — where a good data model and a disciplined design quietly do more than any single chart.",
     description:
-      "A thorough, practical explainer of business intelligence and dashboard design — what BI is, the star-schema data model, measures, one-question-per-page, visual hierarchy, performance limits, designing for the audience, and mobile/accessibility. With Power BI best practices. In-Practice tier, anchored to Rin Huang's daily government-analyst work.",
+      "A thorough, practical explainer of business intelligence and dashboard design — what BI is, the star-schema data model, measures, one-question-per-page, visual hierarchy, performance limits, designing for the audience, and mobile/accessibility. With Power BI best practices. In-Practice tier, anchored to Rin Huang's work as a government analyst.",
     course: "Business Intelligence & Dashboards",
     courseCode: "In practice · Power BI",
     level: "Professional",
-    learned: "CBS · SAPOL · ongoing",
+    learned: "CBS · SAPOL",
     applied: "Ministerial & ops dashboards",
     readingTime: "~15 min read",
     sections: [
@@ -548,11 +546,11 @@ const META = {
     subtitle:
       "把数据库变成人们真正会用的决策工具。仪表板的手艺——尤其是 Power BI——在这里，一个良好的数据模型与一份有纪律的设计，悄悄地胜过任何单张图表。",
     description:
-      "对商业智能与仪表板设计的详尽、实用讲解——BI 是什么、星型架构数据模型、度量、一页一问、视觉层级、性能上限、面向受众设计，以及移动端/无障碍。含 Power BI 最佳实践。实务层，锚定 Rin Huang 日常的政府分析师工作。",
+      "对商业智能与仪表板设计的详尽、实用讲解——BI 是什么、星型架构数据模型、度量、一页一问、视觉层级、性能上限、面向受众设计，以及移动端/无障碍。含 Power BI 最佳实践。实务层，锚定 Rin Huang 的政府分析师工作。",
     course: "商业智能与仪表板",
     courseCode: "实务 · Power BI",
     level: "职业",
-    learned: "CBS · SAPOL · 持续进行",
+    learned: "CBS · SAPOL",
     applied: "部长级与运营仪表板",
     readingTime: "约 15 分钟阅读",
     sections: [

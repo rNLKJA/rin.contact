@@ -43,9 +43,9 @@ const toY = (seniority) => Math.round(280 - (seniority / 10) * 260);
 // PANEL A — Bubble chart data
 // X  = years since joining government (0 = CBS). Pre-career roles at -1.5 to -0.5.
 // Y  = career seniority level (0–10; Entry≈2, Junior≈3–4, Mid≈5–6, Senior≈7, Principal≈9)
-// Key: CBS (yr 0) → SAPOL (yr ~1.2) = level 4 to 7 in 14 months. Typical: 4 years minimum.
+// Key: CBS (yr 0) → SAPOL (yr ~1.2) = level 4 to 7 in 14 months.
 // Plots 5 selected roles; Mapiva, Psyckitchen and the tutoring are left out.
-// Sources: APS Career Pathfinder (APSC 2024), IAPA Skills & Salary Survey 2023
+// The benchmark is Rin's own estimate, not a published figure.
 // ═══════════════════════════════════════════════════════════════════════════════
 const RIN_BUBBLES = [
   {
@@ -61,7 +61,7 @@ const RIN_BUBBLES = [
     domain: "Pre-career",
     period: "Feb–Nov 2023",
     detail: "Data Science Industrial Consultant · ENSO & commodity volatility · AR time series",
-    why: "Junior. Not officially workforce — capstone/consulting. Dr Vassili Kitsios, CSIRO.",
+    why: "Junior. A student capstone, before the government roles. Dr Vassili Kitsios, CSIRO.",
   },
   {
     id: "wehi",
@@ -77,7 +77,7 @@ const RIN_BUBBLES = [
     period: "Feb–Jul 2024",
     detail:
       "Software Engineer Intern, then open-source contributor · GMM sample-sheet tooling · R Shiny, built to run on Milton HPC",
-    why: "Junior and pre-career, not counted as workforce. GMM sample-sheet tooling and a merged contribution to celseq-sample-sheet-generator.",
+    why: "Junior and pre-career, before the government roles. GMM sample-sheet tooling and a merged contribution to celseq-sample-sheet-generator.",
   },
   {
     id: "moodist",
@@ -128,12 +128,11 @@ const RIN_BUBBLES = [
     period: "Mar 2026–present",
     detail:
       "ASO7 Senior Data Analyst · EPSB · UoF & Vehicle Pursuit reporting · complaints API tooling",
-    why: "Senior (level 7). 14 months from CBS to SAPOL. Typical pathway: 4 years minimum (APSC).",
+    why: "Senior (level 7). 14 months from CBS to SAPOL.",
   },
 ];
 
-// Benchmark — typical progression from ASO4-equivalent (level 4) to ASO7-equivalent (level 7)
-// APSC Career Pathfinder: 4 years minimum for APS5 → ASO7 pathway.
+// Benchmark: Rin's own estimate of a steady path from ASO4-equivalent (level 4) to ASO7-equivalent (level 7).
 const BENCHMARKS = [
   {
     id: "yr0",
@@ -205,7 +204,7 @@ const BENCHMARKS = [
 //
 // Index values derived from cumulative skill depth ratio vs 2020 baseline,
 // calibrated against role deliverables and cross-domain breadth.
-// Benchmark modelled on IAPA 2023 Skills & Salary Survey progression data.
+// The benchmark is a straight line assumed for comparison, not survey data.
 // ═══════════════════════════════════════════════════════════════════════════════
 
 // Rin's compound growth index (1.0 = 2020 baseline, unbounded)
@@ -267,7 +266,7 @@ const FP_TREE = {
         {
           label: "Stakeholder alignment",
           proof:
-            "Cross-agency MOUs with SAPOL, ITEC, and federal partners (CBS) · 24+ urgent ministerial and Cabinet requests answered · Quarterly Use of Force and Vehicle Pursuit reports for SAPOL executives.",
+            "Cross-agency MOUs with SAPOL, ITEC, and federal partners (CBS) · 24+ urgent ministerial and Cabinet requests answered · Quarterly Use of Force and annual Vehicle Pursuit reports for SAPOL executives.",
         },
         {
           label: "Risk-based prioritisation",
@@ -328,16 +327,16 @@ const FP_TREE = {
         {
           label: "Cross-sector career design",
           proof:
-            "5 distinct sectors since 2023: climate research (CSIRO), bioinformatics (WEHI), mental-health tech (UniMelb Psychiatry), government intelligence (CBS), law-enforcement analytics (SAPOL). Each role was chosen for what it would teach. Professionals today are on pace to hold twice as many jobs as workers from 15 years ago (LinkedIn Work Change Report, 2024).",
+            "6 distinct sectors since 2023: climate science (CSIRO), medical research (WEHI), mental-health research (UniMelb Psychiatry), consumer regulation (CBS), policing (SAPOL) and startups (Psyckitchen, Mapiva). Each role was chosen for what it would teach. Professionals today are on pace to hold twice as many jobs as workers from 15 years ago (LinkedIn Work Change Report, 2024).",
         },
         {
           label: "Lifelong learning & reskilling",
-          proof: `${CERTS.length} certifications, including VETASSESS Statistician, Azure Fundamentals (AZ-900), Neo4j and NAATI CCL (Mandarin). 75% of Gen Z use AI to upskill — the highest of any generation (Randstad Gen Z Workplace Blueprint, 2025). Rin is actively among them.`,
+          proof: `${CERTS.length} certifications, including a VETASSESS skills assessment as a Statistician, Azure Fundamentals (AZ-900), Neo4j and NAATI CCL (Mandarin). 75% of Gen Z use AI to upskill — the highest of any generation (Randstad Gen Z Workplace Blueprint, 2025). Rin is actively among them.`,
         },
         {
           label: "Mentorship & knowledge transfer",
           proof:
-            "UniMelb STEM Industry Mentor (Jul–Dec 2025) · UniMelb P2P Data Science Mentor (Aug–Sep 2024, Melbourne Plus People Leadership credential) · ANU CBE Analytics Mentor via Practera (Jul 2024, excellent student feedback). Teaching forces clarity of thought.",
+            "UniMelb STEM Industry Mentor (Jul–Dec 2025) · UniMelb P2P Data Science Mentor (Aug–Sep 2024, Melbourne Plus People Leadership credential) · ANU CBE Analytics Mentor via Practera (Jul 2024). Teaching forces clarity of thought.",
         },
         {
           label: "Adaptability over sunk-cost thinking",
@@ -467,10 +466,9 @@ function BubblePanel() {
     <div>
       {/* Framing context */}
       <p className="text-[11px] text-[#373737] dark:text-[#B4B4B4] font-mono mb-4 leading-relaxed">
-        Plotted against the typical career trajectory for analytics professionals at each year of
-        experience. Bubble size = cross-domain breadth (number of distinct technical domains
-        actively used). Source: APS Career Pathfinder (APSC 2024) · LinkedIn Work Change Report
-        (2024) · IAPA Skills &amp; Salary Survey (2023).
+        Plotted against my own estimate of a steady analytics career at each year of experience, not
+        a published benchmark. Bubble size = cross-domain breadth (number of distinct technical
+        domains actively used).
       </p>
 
       {/* Tooltip sits beside the scroller so the edge fade never hides it. */}
@@ -711,7 +709,7 @@ function BubblePanel() {
             );
           })}
 
-          {/* Gap annotation at Year 1 — Rin at 7 vs benchmark at 4.5; 14 months vs 4 yr to reach 7 */}
+          {/* Gap annotation at Year 1 — Rin at 7 vs the estimated benchmark at 4.5 */}
           {step >= 2 && (
             <g style={{ animation: "fadeUp 200ms ease-out 75ms both" }}>
               <line
@@ -759,7 +757,7 @@ function BubblePanel() {
                 className="fill-[#999] dark:fill-[#686868]"
                 fontFamily="monospace"
               >
-                14 mo vs 4 yr
+                vs benchmark
               </text>
             </g>
           )}
@@ -784,7 +782,7 @@ function BubblePanel() {
         ))}
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-2.5 h-2.5 rounded-full border border-dashed border-[#CCC] dark:border-[#444] bg-[#E8E8E8] dark:bg-[#1A1A1A] flex-shrink-0" />
-          Benchmark cohort
+          Benchmark
         </span>
       </div>
 
@@ -818,13 +816,6 @@ function BubblePanel() {
             <p className="text-sm text-[#666] dark:text-[#373737] dark:text-[#B4B4B4] leading-relaxed font-light">
               The government roles start at CBS/AGD (level 4). From there, Rin reached SAPOL ASO7
               (level 7) in <span className="text-black dark:text-white font-normal">14 months</span>
-              . The typical analyst pathway requires{" "}
-              <span className="text-black dark:text-white font-normal">4 years minimum</span> to
-              reach ASO7-equivalent
-              <span className="text-[#373737] dark:text-[#B4B4B4]">
-                {" "}
-                (APSC Career Pathfinder, 2024)
-              </span>
               . CSIRO, WEHI and UniMelb RA are plotted before Year 0: a capstone, pre-career
               research software and a junior RA1 role. At Year 1, Rin sits +2.5 seniority grades
               above the benchmark. Rin reached ASO7 at 26.
@@ -836,11 +827,10 @@ function BubblePanel() {
             </p>
             <p className="text-sm text-[#373737] dark:text-[#B4B4B4] leading-relaxed font-light">
               The largest bubbles (SAPOL, CBS, UniMelb RA) each operated across 6–7 distinct
-              technical domains simultaneously. The benchmark cohort at Year 4 is plotted with
-              breadth ≈ 3.5 domains, consistent with IAPA 2023 findings that fewer than 15% of
-              analysts under 28 have meaningful cross-sector experience. Bigger bubbles compounded
-              more, and broader context produced faster seniority growth. UniMelb RA has high
-              breadth and lower seniority, because it was a junior research role.
+              technical domains simultaneously. The benchmark at Year 4 is plotted with breadth ≈
+              3.5 domains, which is also an estimate. Bigger bubbles compounded more, and broader
+              context produced faster seniority growth. UniMelb RA has high breadth and lower
+              seniority, because it was a junior research role.
             </p>
           </div>
           <div className="border-l-2 border-[#DDD] dark:border-[#1A1A1A] pl-4">
@@ -886,15 +876,13 @@ function BubblePanel() {
           </div>
           <p className="text-[10px] text-[#AAA] dark:text-[#333] font-mono pt-1">
             n = 5 selected roles (3 pre-career + 2 government; Mapiva, Psyckitchen and tutoring not
-            plotted) · benchmarks: APS Career Pathfinder (APSC 2024) · LinkedIn Work Change Report
-            (2024) · IAPA Skills &amp; Salary Survey (2023) · Randstad Gen Z Workplace Blueprint
-            (2025)
+            plotted) · benchmark: my own estimate
           </p>
           <AiDeclaration />
         </div>
       )}
 
-      {/* Confetti when "14 mo vs 4 yr" gap annotation appears */}
+      {/* Confetti when the gap annotation appears */}
       <ConfettiBurst trigger={confettiTrigger} />
     </div>
   );
@@ -928,10 +916,10 @@ function GrowthPanel() {
   return (
     <div>
       <p className="text-[11px] text-[#373737] dark:text-[#B4B4B4] font-mono mb-5 leading-relaxed">
-        Compound growth index — not a capped score, but a ratio against the 2020 baseline. Strategic
-        thinking and continuous improvement have no ceiling; every new context reactivates and
-        deepens all prior knowledge. Benchmark: linear learner — single-sector, no cross-domain
-        compounding (IAPA 2023).
+        Compound growth index — my own scoring, not a measurement. Each year is set against a 2020
+        baseline of 1. Strategic thinking and continuous improvement have no ceiling; every new
+        context reactivates and deepens all prior knowledge. Benchmark: linear learner —
+        single-sector, no cross-domain compounding. It is my own assumption, not survey data.
       </p>
 
       <ScrollRegion
@@ -1322,7 +1310,7 @@ function GrowthPanel() {
             <p className="text-sm text-[#666] dark:text-[#373737] dark:text-[#B4B4B4] leading-relaxed font-light">
               A linear learner adds knowledge sequentially. A compound learner puts each new context
               to work <em>on top of</em> everything before it. Strategic thinking deepened at CSIRO
-              made the CBS intelligence framework sharper. Bioinformatics at WEHI informed how data
+              made the CBS inspection framework sharper. Bioinformatics at WEHI informed how data
               pipelines were designed at SAPOL. 2024 was the inflection point: two back-to-back
               high-depth roles (WEHI, then the UniMelb psychiatry role) compressed what would
               normally take three years into one, which shows as the steepest segment of the curve.
@@ -1337,14 +1325,14 @@ function GrowthPanel() {
               one person needs. Strategic thinking and continuous improvement do not. They grow
               every time a new problem is encountered, every time a mentee asks a question that
               forces clarity, every time a framework is rebuilt from first principles. The projected
-              curve (dotted, marked ∞) is not speculation — it is the consequence of a learning
-              habit already compounding across five sectors and six years.
+              curve (dotted, marked ∞) is a guess. It assumes that a learning habit already
+              compounding across six sectors and six years keeps going.
             </p>
           </div>
           <p className="text-[10px] text-[#AAA] dark:text-[#333] font-mono">
-            CAGR = Compound Annual Growth Rate. Index calibrated against role deliverables and
-            cross-domain breadth. Benchmark: linear progression modelled on IAPA Skills & Salary
-            Survey (2023) median analyst trajectory.
+            CAGR = Compound Annual Growth Rate. I scored each year by hand, looking at what each
+            role delivered and how many fields it covered. Benchmark: a straight line I assumed for
+            comparison, not survey data.
           </p>
           <AiDeclaration />
         </div>
@@ -1561,12 +1549,10 @@ export default function IntelligenceSection() {
             For reference only.
           </span>{" "}
           Career seniority scores and domain depth values are self-assessed approximations
-          calibrated against real role deliverables. Industry benchmarks are derived from publicly
-          available sources: IAPA Skills &amp; Salary Survey (2023), LinkedIn Work Change Report
-          (2024), APSC Career Pathfinder and APS Workforce Data (2021–2024), and Randstad Gen Z
-          Workplace Blueprint (2025). Individual trajectories vary significantly — this analysis
-          reflects a particular career path, not a universal measure of performance. Generated with
-          the assistance of an AI tool (Claude · Anthropic).
+          calibrated against real role deliverables. The benchmark lines are my own estimates too,
+          not published figures. Individual trajectories vary significantly — this analysis reflects
+          a particular career path, not a universal measure of performance. Generated with the
+          assistance of an AI tool (Claude · Anthropic).
         </p>
       </div>
 

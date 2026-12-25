@@ -167,7 +167,7 @@ const Footer = () => {
           <div className="flex flex-wrap items-center gap-4">
             <DesignPhilosophyModal />
             <p className="text-[11px] text-[#B4B4B4] tracking-wide">
-              © 2020–{year}{" "}
+              © 2021–{year}{" "}
               <Link
                 href="/"
                 className="text-white underline underline-offset-2 decoration-[#555555] hover:text-[#FF3C3C] dark:hover:text-[#FF6B6B] hover:decoration-[#FF3C3C] transition-colors duration-200"

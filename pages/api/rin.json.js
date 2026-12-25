@@ -1,5 +1,5 @@
 /**
- * GET /api/rin.json — structured profile (machine-readable).
+ * GET /api/rin.json: the list of pages (machine-readable).
  *
  * This path is advertised in the console easter egg, /info/api, /info/colophon,
  * and /api/fortune, but the file lived only at public/rin.json (so /api/rin.json

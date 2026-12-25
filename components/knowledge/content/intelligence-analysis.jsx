@@ -88,7 +88,7 @@ function EnBody() {
         uncertainty.
       </p>
       <p>
-        It's the heart of my current work in government, and it has its own tradecraft — a body of
+        It is one part of my current work in government, and it has its own tradecraft — a body of
         method built precisely because the hardest adversary an analyst faces isn't the subject of
         the analysis, but the predictable ways their own mind gets things wrong. This page is that
         tradecraft, made plain.
@@ -269,12 +269,12 @@ function EnBody() {
       </KSection>
 
       <KSection id="applied" eyebrow="09" title="Where it shows up in my work">
-        <Callout type="applied" label="The core of the current role">
+        <Callout type="applied" label="One part of the current role">
           <p>
-            This is the centre of what I do now. As a senior analyst in a government
-            professional-standards setting, the work is exactly this: turn incomplete information
-            into a defensible assessment for a decision-maker, under real constraints. The
-            discipline on this page is the daily practice —{" "}
+            Most of my job is reporting, data quality and recommending better ways of working. As a
+            senior analyst in a government professional-standards setting, I also have to turn
+            incomplete information into a defensible assessment for a decision-maker, under real
+            constraints. The discipline on this page is how I do that:{" "}
             <strong>guarding against my own bias</strong> with structured techniques like{" "}
             <strong>ACH</strong>, <strong>grading sources</strong> rather than trusting them,
             keeping <strong>reporting separate from interpretation</strong>, and being{" "}
@@ -343,7 +343,7 @@ function ZhBody() {
         不确定性下的判断。
       </p>
       <p>
-        它是我当前政府工作的核心，且有它自己的<em>专业技艺</em>（tradecraft）——一套方法体系，其
+        它是我当前政府工作的一部分，且有它自己的<em>专业技艺</em>（tradecraft）——一套方法体系，其
         建立恰恰是因为一位分析师面对的最难的对手，不是分析的对象，而是他们自己的头脑可预测地把
         事情弄错的那些方式。这一页就是那门技艺，讲明白了。
       </p>
@@ -501,10 +501,9 @@ function ZhBody() {
       </KSection>
 
       <KSection id="applied" eyebrow="09" title="它在我工作中的体现">
-        <Callout type="applied" label="当前角色的核心">
+        <Callout type="applied" label="当前角色的一部分">
           <p>
-            这是我如今所做之事的中心。作为政府职业操守领域的一名高级分析师，工作正是这个：在真实的
-            约束下，把不完整的信息变成一份可辩护、给决策者的评估。这一页上的纪律就是日常的实践——用
+            我的大部分工作是做报告、把关数据质量，以及提出改进工作方式的建议。作为政府职业标准领域的一名高级分析师，我也要在真实的约束下，把不完整的信息变成一份可辩护、给决策者的评估。这一页上的纪律就是我的做法——用
             <strong>ACH</strong> 这样的结构化技术<strong>防范我自己的偏差</strong>、
             <strong>为来源 分级</strong>而非信任它们、把<strong>报告与解释分开</strong>
             ，并对我究竟能下什么结论
@@ -569,7 +568,7 @@ const META = {
     courseCode: "In practice · gov intelligence",
     level: "Professional",
     learned: "CBS · SAPOL · OSINT cert",
-    applied: "Professional-standards intel",
+    applied: "Professional-standards analysis",
     readingTime: "~15 min read",
     sections: [
       { id: "what", label: "Data with a decision attached" },
@@ -596,7 +595,7 @@ const META = {
     courseCode: "实务 · 政府情报",
     level: "职业",
     learned: "CBS · SAPOL · OSINT 认证",
-    applied: "职业操守情报",
+    applied: "职业标准分析",
     readingTime: "约 15 分钟阅读",
     sections: [
       { id: "what", label: "附着着一个决策的数据" },

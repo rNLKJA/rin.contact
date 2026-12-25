@@ -44,7 +44,7 @@ export default function handler(req, res) {
     services: {
       email: "EmailJS",
       qr_codes: "api.qrserver.com",
-      analytics: "none — privacy first",
+      analytics: "Vercel Analytics and Speed Insights",
     },
     libraries: {
       icons: "react-icons/fi (Feather)",

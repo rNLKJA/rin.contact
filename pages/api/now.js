@@ -6,14 +6,14 @@ export default function handler(req, res) {
   res.status(200).json({
     meta: {
       updated: "2026-11-03",
-      timezone: "ACST (UTC+9:30)",
+      timezone: "Australia/Adelaide (UTC+9:30, or UTC+10:30 in daylight saving)",
       location: "Adelaide, SA, Australia",
       note: "Manually curated. Inspired by nownownow.com",
       source: "https://rin.contact/info/now",
     },
     status: "open_to_opportunities",
     building: [
-      "Quarterly Use of Force and Vehicle Pursuit reports and complaint-management API tooling for SAPOL's Ethical and Professional Standards Branch",
+      "Quarterly Use of Force and annual Vehicle Pursuit reports, and complaint-management API tooling for SAPOL's Ethical and Professional Standards Branch",
       "This website, apparently — new easter eggs every sprint",
     ],
     paused: [

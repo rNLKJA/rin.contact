@@ -10,14 +10,12 @@
   <ShortName>Rin Huang</ShortName>
   <LongName>Rin Huang — Senior Data Analyst</LongName>
   <Description>
-    Search Rin Huang's portfolio. Explore career history, projects, skills,
-    certifications and contact details for Sunchuangyu (Rin) Huang 黄孙创宇,
-    ASO7 Senior Data Analyst at South Australia Police, based in Adelaide,
-    Australia, who co-founded Mapiva.
+    Search the blog of Sunchuangyu (Rin) Huang 黄孙创宇, ASO7 Senior Data Analyst
+    at South Australia Police, based in Adelaide, Australia, who co-founded Mapiva.
   </Description>
 
   <!-- ── Search endpoint ───────────────────────────────────────────────────── -->
-  <Url type="text/html" template="https://rin.contact/?s={searchTerms}" />
+  <Url type="text/html" template="https://rin.contact/blog/?q={searchTerms}" />
 
   <!-- ── Icons ─────────────────────────────────────────────────────────────── -->
   <Image height="16"  width="16"  type="image/x-icon">https://rin.contact/favicon.ico</Image>
@@ -26,18 +24,10 @@
   <Image height="512" width="512" type="image/png">https://rin.contact/android-chrome-512x512.png</Image>
 
   <!-- ── Example queries ───────────────────────────────────────────────────── -->
-  <Query role="example" searchTerms="Rin Huang" />
-  <Query role="example" searchTerms="Sunchuangyu Huang" />
-  <Query role="example" searchTerms="Huang Sunchuangyu" />
-  <Query role="example" searchTerms="黄孙创宇" />
-  <Query role="example" searchTerms="黄孙 Rin" />
-  <Query role="example" searchTerms="HUANGSUNCHUANGYU" />
-  <Query role="example" searchTerms="HUANG SUNCHUANGYU" />
-  <Query role="example" searchTerms="data analyst Adelaide" />
-  <Query role="example" searchTerms="SAPOL data analyst" />
-  <Query role="example" searchTerms="WEHI data science" />
-  <Query role="example" searchTerms="Mapiva co-founder" />
-  <Query role="example" searchTerms="CSIRO data science" />
+  <Query role="example" searchTerms="government" />
+  <Query role="example" searchTerms="governance" />
+  <Query role="example" searchTerms="career" />
+  <Query role="example" searchTerms="forecast" />
 
   <!-- ── Encoding ───────────────────────────────────────────────────────────── -->
   <InputEncoding>UTF-8</InputEncoding>
@@ -58,7 +48,7 @@
     HUANGSUNCHUANGYU HUANG SUNCHUANGYU HUANG SUN CHUANG YU
     data science analytics machine learning
     software engineering government intelligence SAPOL Mapiva WEHI CSIRO
-    Adelaide Melbourne Australia Python React Next.js
+    Adelaide South Australia Python React Next.js
   </Tags>
 
 </OpenSearchDescription>

@@ -33,8 +33,8 @@ export default function TimezonePage() {
             Adelaide, South Australia. We&apos;re not even on a full hour. Neither are we.
           </p>
           <p className="text-sm text-[#1A1A1A] leading-relaxed mb-8">
-            ACST. Half an hour ahead of Perth, half behind Brisbane. The only Australian state that
-            refuses to round. I like it that way.
+            ACST. An hour and a half ahead of Perth, half an hour behind Brisbane. The only
+            Australian state that refuses to round. I like it that way.
           </p>
           <div className="pt-10 border-t border-[#F0F0F0] flex flex-wrap gap-4">
             <Link

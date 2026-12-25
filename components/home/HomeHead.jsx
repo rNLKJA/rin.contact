@@ -16,7 +16,6 @@ export const PROFILE_PAGE_SCHEMA = {
   "@id": "https://rin.contact/#profilepage",
   url: "https://rin.contact",
   name: "Rin Huang (黄孙创宇) — Official Portfolio",
-  datePublished: "2024-01-01T00:00:00+10:30",
   dateModified: "2026-12-25T00:00:00+10:30",
   // mainEntity carries the whole Person, name included. It used to be a bare
   // { "@id": ".../#person" } with no Person node on this page, which Search
@@ -178,8 +177,8 @@ export default function HomeHead({ locale }) {
           name="description"
           content={
             isZh
-              ? "Rin Huang（黄孙创宇）的官方网站。现任南澳大利亚警察局（SAPOL）ASO7 高级数据分析师，曾联合创办 Mapiva，并曾任职于南澳总检察长部消费者与商业服务局（CBS）和墨尔本大学，也参与过 WEHI 和 CSIRO 的研究项目。完整的职业经历、项目成果和联系方式。"
-              : "Official website of Rin Huang, ASO7 Senior Data Analyst at South Australia Police. He co-founded Mapiva and previously worked at Consumer and Business Services (Attorney-General's Department SA) and the University of Melbourne, with research projects at WEHI and CSIRO. Full career history, projects and contact. Also known as 黄孙创宇 (Huang Sunchuangyu)."
+              ? "Rin Huang（黄孙创宇）的官方网站。现任南澳大利亚警察局（SAPOL）ASO7 高级数据分析师，曾联合创办 Mapiva，并曾任职于南澳总检察长部消费者与商业服务局（CBS）和墨尔本大学，也参与过 WEHI 和 CSIRO 的研究项目。职业经历、项目成果和联系方式。"
+              : "Official website of Rin Huang, ASO7 Senior Data Analyst at South Australia Police. He co-founded Mapiva and previously worked at Consumer and Business Services (Attorney-General's Department SA) and the University of Melbourne, with research projects at WEHI and CSIRO. Career history, projects and contact. Also known as 黄孙创宇 (Huang Sunchuangyu)."
           }
         />
         <meta
@@ -221,7 +220,7 @@ export default function HomeHead({ locale }) {
         description={
           isZh
             ? `Rin Huang（黄孙创宇）的官方网站。南澳大利亚警察局（SAPOL）ASO7 高级数据分析师，曾联合创办 Mapiva。职业经历、项目成果、${CERTS.length} 项专业认证。亦被称为 Huang Sunchuangyu、HUANGSUNCHUANGYU。`
-            : "Official website of Rin Huang, ASO7 Senior Data Analyst at South Australia Police. He co-founded Mapiva and previously worked at Consumer and Business Services (Attorney-General's Department SA) and the University of Melbourne, with research projects at WEHI and CSIRO. Full career history, projects and contact. Also known as 黄孙创宇 (Huang Sunchuangyu)."
+            : "Official website of Rin Huang, ASO7 Senior Data Analyst at South Australia Police. He co-founded Mapiva and previously worked at Consumer and Business Services (Attorney-General's Department SA) and the University of Melbourne, with research projects at WEHI and CSIRO. Career history, projects and contact. Also known as 黄孙创宇 (Huang Sunchuangyu)."
         }
         path="/"
         ogImage={{

@@ -44,7 +44,7 @@ import {
   historyImagePaths,
 } from "../lib/history-check.js";
 import { knowledgeNoteProblems } from "../lib/knowledge-notes-check.js";
-import { pageIndexProblems } from "./page-index.mjs";
+import { buildPageIndex, pageIndexProblems } from "./page-index.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const SCAN = ["components", "pages", "lib", "locales", "posts", "public/rin.json"];
@@ -183,9 +183,22 @@ for (const entry of SCAN) {
     problems.push(
       `components/MiniTerminal.jsx PROJECT_COUNT is ${term?.[1]} but PROJECTS has ${n}`
     );
+  for (const locale of ["en-AU", "zh-Hans"]) {
+    const dict = JSON.parse(readFileSync(join(root, `locales/${locale}.json`), "utf8"));
+    const shown = dict.ds.modelCard.performance[0].value;
+    if (Number(shown) !== n)
+      problems.push(
+        `locales/${locale}.json model card says ${shown} projects but PROJECTS has ${n}`
+      );
+  }
   const rj = JSON.parse(readFileSync(join(root, "public/rin.json"), "utf8"));
   const rjn = rj.projects ?? rj.stats?.projects;
   if (rjn !== n) problems.push(`public/rin.json reports ${rjn} projects but PROJECTS has ${n}`);
+  const listed = new Set(rj.entries.map((entry) => entry.href));
+  const missing = buildPageIndex(root)
+    .entries.map((entry) => entry.href)
+    .filter((href) => !listed.has(href));
+  if (missing.length) problems.push(`public/rin.json leaves out ${missing.join(", ")}`);
 }
 
 // The ClassBro card and page must give the dates of the homepage's tutoring line.

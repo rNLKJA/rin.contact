@@ -7,15 +7,15 @@ export default function SilencePage() {
     <>
       <Head>
         <title>Silence — rin.contact</title>
-        <meta name="description" content="No analytics. No tracking." />
+        <meta name="description" content="Just you and this page." />
         <meta name="robots" content="noindex" />
       </Head>
 
       <SeoHead
         title="Silence — rin.contact"
-        description="No analytics. No tracking."
+        description="Just you and this page."
         path="/fun/silence"
-        ogImage={{ title: "Silence", subtitle: "No analytics. No tracking.", section: "fun" }}
+        ogImage={{ title: "Silence", subtitle: "Just you and this page.", section: "fun" }}
         noindex={true}
       />
 
@@ -23,9 +23,7 @@ export default function SilencePage() {
         <p className="text-[10px] tracking-widest uppercase text-[#555] mb-6">
           You have reached the silence.
         </p>
-        <p className="text-sm text-[#7A7A7A] mb-4">
-          No analytics. No tracking. Just you and this page.
-        </p>
+        <p className="text-sm text-[#7A7A7A] mb-4">Just you and this page.</p>
         <Link href="/fun" className="text-[10px] text-[#555] hover:text-[#888] transition-colors">
           ← /fun
         </Link>

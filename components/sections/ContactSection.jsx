@@ -281,33 +281,13 @@ export default function ContactSection() {
               <div className="flex items-center gap-3">
                 <FiMapPin size={16} className="text-[#6B6B6B]" aria-hidden="true" />
                 {/* Visible display text */}
-                <span className="text-sm text-[#9A9A9A]">Adelaide &amp; Melbourne, Australia</span>
-                {/* Hidden microdata — all locations associated with Rin Huang */}
+                <span className="text-sm text-[#9A9A9A]">Adelaide, South Australia</span>
+                {/* Hidden microdata: the same place, for search engines */}
                 <span className="sr-only">
                   <span itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
                     <span itemProp="addressLocality">Adelaide</span>,{" "}
                     <span itemProp="addressRegion">South Australia</span>,{" "}
                     <span itemProp="addressCountry">Australia</span>
-                  </span>
-                  <span itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                    <span itemProp="addressLocality">Melbourne</span>,{" "}
-                    <span itemProp="addressRegion">Victoria</span>,{" "}
-                    <span itemProp="addressCountry">Australia</span>
-                  </span>
-                  <span itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                    <span itemProp="addressLocality">Sydney</span>,{" "}
-                    <span itemProp="addressRegion">New South Wales</span>,{" "}
-                    <span itemProp="addressCountry">Australia</span>
-                  </span>
-                  <span itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                    <span itemProp="addressLocality">Anshun</span>,{" "}
-                    <span itemProp="addressRegion" lang="zh-Hans">
-                      贵州 (Guizhou)
-                    </span>
-                    , <span itemProp="addressCountry">China</span>
-                  </span>
-                  <span itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                    <span itemProp="addressCountry">China</span>
                   </span>
                 </span>
               </div>

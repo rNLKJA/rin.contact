@@ -190,7 +190,10 @@ function fitsTheRecord(stops, roles, profile) {
   const current = roles.filter((r) => !r.end);
   if (current.length !== 1 || current[0].id !== CURRENT.id || current[0].role !== CURRENT.role)
     wrong.push(`the current job is no longer only "${CURRENT.role}"`);
-  if (profile.openTo.length !== 3) wrong.push("openTo no longer has the three parts the facts use");
+  if (profile.openTo.length !== 3 || profile.openTo[2] !== "Adelaide or remote in Australia")
+    wrong.push(
+      "openTo changed: update the facts here and the last screen in V6Home.jsx, which name the place"
+    );
   const tutored = TUTORING.end
     ? `from ${longMonth(TUTORING.start)} to ${longMonth(TUTORING.end)}`
     : `since ${longMonth(TUTORING.start)}`;
@@ -277,7 +280,7 @@ export function buildV6(counts, now = new Date()) {
   const facts = [
     { what: "Now", value: `${CURRENT.title}, South Australia Police, since ${since}` },
     { what: "Open to", value: `${profile.openTo[0]}, and work in ${profile.openTo[1]}` },
-    { what: "Where", value: `Adelaide, and open to roles across ${profile.openTo[2]}` },
+    { what: "Where", value: "Adelaide, and open to roles here or remote in Australia" },
     { what: "Degrees", value: `${DEGREES.join(" and ")}, University of Melbourne` },
     { what: "Tools", value: TOOLS.replace("Power BI", "Power\u00a0BI") },
     { what: "Languages", value: LANGUAGES },
@@ -357,7 +360,7 @@ ${QUOTES.map(
 ## Where to look next
 
 - [Résumé](https://rin.contact/resume/): a short summary you can save as a PDF
-- [Career in full](https://rin.contact/career/): the main roles and the tutoring, with dates and evidence
+- [Career](https://rin.contact/career/): the main roles and the tutoring, with dates and evidence
 - [Projects](https://rin.contact/projects/): ${counts.projects}, of which ${counts.demos} have a live demo
 - [Skills](https://rin.contact/skills/): ${counts.skills}, each linked to its evidence
 - [Writing](https://rin.contact/blog/): ${counts.writing} essays

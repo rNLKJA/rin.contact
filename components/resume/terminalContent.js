@@ -68,7 +68,7 @@ export function whoamiLines() {
     "",
     `  Role      ${primary.role} @ ${primary.org}`,
     ...also.map((r) => `  Also      ${r.role} @ ${r.org}`),
-    "  Location  Adelaide, SA, Australia  ·  UTC+9:30",
+    "  Location  Adelaide, SA, Australia  ·  UTC+9:30 (UTC+10:30 in daylight saving)",
     `  Languages ${getLanguages("en-AU")
       .map((l) => l.name)
       .join("  ·  ")}`,

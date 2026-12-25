@@ -137,4 +137,4 @@ Released under the [MIT License](LICENSE). © Sunchuangyu Huang. If you reuse an
 - **GitHub:** [@rNLKJA](https://github.com/rNLKJA)
 - **LinkedIn:** [sunchuangyuhuang](https://www.linkedin.com/in/sunchuangyuhuang/)
 
-<div align="center"><sub>Designed &amp; built by Rin Huang · Nothing OS × Wisr</sub></div>
+<div align="center"><sub>Designed &amp; built by Rin Huang, with Claude · Nothing OS × Wisr</sub></div>

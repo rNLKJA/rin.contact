@@ -45,7 +45,7 @@ const ITEMS = [
   { href: "/fun/dice", label: "dice", note: "roll d20" },
   { href: "/fun/blank", label: "blank", note: "sometimes nothing is best" },
   { href: "/fun/eta", label: "eta", note: "ETA: ∞" },
-  { href: "/fun/silence", label: "silence", note: "no analytics, no tracking" },
+  { href: "/fun/silence", label: "silence", note: "just you and this page" },
   { href: "/fun/rejections", label: "rejections", note: "every no is training data" },
   { href: "/fun/mood", label: "mood", note: "how is Rin today?" },
   { href: "/fun/typing", label: "typing", note: "typing speed test" },

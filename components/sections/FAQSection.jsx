@@ -14,7 +14,7 @@ export const CATEGORIES = [
     items: [
       {
         q: "What does a Senior Data Analyst do at South Australia Police?",
-        a: "As an ASO7 Senior Data Analyst in the Intelligence & Probity Unit of SAPOL's Ethical and Professional Standards Branch (EPSB), I turn complaint, investigation and workforce data into reports and advice that executives and oversight bodies can act on. That includes the quarterly Use of Force and Vehicle Pursuit statistical reports, a review of the branch's complaint administration workflow, an analysis of expiation notices, and tooling such as a Python client and web console for the complaint-management system APIs, covering more than 1,100 endpoints.",
+        a: "As an ASO7 Senior Data Analyst in the Intelligence & Probity Unit of SAPOL's Ethical and Professional Standards Branch (EPSB), I turn complaint, investigation and workforce data into reports and advice that executives and oversight bodies can act on. That includes the quarterly Use of Force report and the annual Vehicle Pursuit report, a review of the branch's complaint administration workflow, an analysis of expiation notices, and tooling such as a Python client and web console for the complaint-management system APIs, covering more than 1,100 endpoints.",
       },
       {
         q: "What is strategic intelligence analytics and how does it differ from standard data analysis?",
@@ -22,7 +22,7 @@ export const CATEGORIES = [
       },
       {
         q: "Are you available for consulting, contract, or advisory work?",
-        a: "Yes — I am open to strategic data consulting, government analytics advisory, and research data engineering engagements alongside my current role. If you have a data challenge, a research collaboration, or a project that needs strategic framing, the best starting point is a conversation. You can reach me at huang@rin.contact or through the contact form on this page.",
+        a: "Yes — I am open to strategic data consulting, government analytics advisory, and research data engineering engagements alongside my current role. If you have a data challenge, a research collaboration, or a project that needs strategic framing, the best starting point is a conversation. You can reach me at huang@rin.contact.",
       },
     ],
   },

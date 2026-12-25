@@ -72,7 +72,7 @@ const HELP = [
 
 const WHOAMI = [
   W("Rin Huang  ·  黄孙创宇  ·  Sunchuangyu Huang"),
-  D("Senior Data Analyst  ·  Adelaide & Melbourne, AU  ·  he/him"),
+  D("Senior Data Analyst  ·  Adelaide, AU  ·  he/him"),
   BR(),
   N("From climate risk models at CSIRO to ministerial briefings for the"),
   N("SA Government, from genomics software at WEHI to a mental health"),
@@ -171,7 +171,7 @@ const CURL_OUTPUT = [
   D("· · · · · · · · · · · · · · · · · · · · · · · · · · · · ·"),
   BR(),
   W("  Rin Huang  ·  黄孙创宇  ·  Sunchuangyu Huang"),
-  D("  Senior Data Analyst  ·  Adelaide & Melbourne, AU"),
+  D("  Senior Data Analyst  ·  Adelaide, AU"),
   BR(),
   D('  "I work where data, strategy, and engineering meet.'),
   D('   Generalist by nature, specialist by discipline."'),
@@ -221,7 +221,7 @@ const NEOFETCH = [
   D("  Role       Senior Data Analyst"),
   D("  Org        South Australia Police"),
   D("  Location   Adelaide, SA, Australia"),
-  D("  Uptime     2020 → present  (6+ years)"),
+  D("  Uptime     Oct 2021 → present  (5+ years)"),
   D("  CPU        Generalist × Specialist"),
   D(`  Memory     ${CERTS.length} certs · 2 degrees · ${PROJECT_COUNT} projects`),
   BR(),
