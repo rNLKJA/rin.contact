@@ -163,7 +163,7 @@ function Bar() {
   );
 }
 
-function Career({ stops }) {
+function Career({ stops, beside }) {
   return (
     <section id="career" className="run">
       <div className="stage" data-scene="title">
@@ -242,6 +242,9 @@ function Career({ stops }) {
               </li>
             ))}
           </ol>
+          <p className="beside">
+            <Rich text={beside} />
+          </p>
         </div>
       </div>
     </section>
@@ -478,7 +481,8 @@ function Hire({ email }) {
 }
 
 function V6Home(props) {
-  const { signal, stops, facts, quotes, score, markdown, email, linkedin, github, level } = props;
+  const { signal, stops, beside, facts, quotes, score, markdown, email, linkedin, github, level } =
+    props;
   useV6(level);
   return (
     <div data-own-scroll="">
@@ -502,7 +506,7 @@ function V6Home(props) {
       <main id="main-content">
         {/* Where the site guide's first stop scrolls to. The opening itself is pinned. */}
         <div id="hero" />
-        <Career stops={stops} />
+        <Career stops={stops} beside={beside} />
         <Signal word={level.glyphs.Signal} links={signal} />
         <People quotes={quotes} />
         <Score facts={facts} score={score} />

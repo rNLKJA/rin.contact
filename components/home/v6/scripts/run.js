@@ -47,7 +47,9 @@ export default function run() {
   // In lane gaps above the ground. The lowest lane sits close to it, which
   // leaves room above every other lane for the cat, its jump and a block.
   const LEVEL = { research: 0.55, engineering: 1.55, government: 2.55 };
-  const lit = Object.fromEntries(LANES.map((k) => [k, new Set(D.lanes[k])]));
+  // Under all three, just off the ground, runs "side": part-time work, which the cat never visits.
+  const ROWS = [...LANES, "side"];
+  const lit = Object.fromEntries(ROWS.map((k) => [k, new Set(D.lanes[k])]));
   const START = -2.2; // month position of the cat on the opening screen
   const LAST = D.months - 0.55; // the cat stops in the current month
   const LEDGE = D.months + 1.5; // the dot goes on, to a month that is not built yet
@@ -274,9 +276,14 @@ export default function run() {
     const perch = (groundTitle - poster.cat.foot) / zoom0; // the cat starts on top of the letters
     const thick = 3 * q; // a platform
     const small = Math.max(15, Math.round(2.4 * q)); // the words under the cat's feet
+    const words = thick + small * 1.05; // from the top of a platform down to their baseline
     const lowest = Math.round(LEVEL.research * gap) * q;
-    const raise = Math.max(0, Math.ceil(thick + small * 1.35 + 5 - lowest)); // they fit under every lane
-    const height = (lane) => (lane ? Math.round(LEVEL[lane] * gap) * q + raise : 0);
+    const side = q + thick; // the part-time line, just off the ground: once lit, both are black
+    // Even the lowest lane is high enough for the words to fit between it and that line.
+    const below = words + small * 0.24 + Math.max(3, q * 0.6);
+    const raise = Math.max(0, Math.ceil(below + side - lowest));
+    const height = (lane) =>
+      lane === "side" ? side : lane ? Math.round(LEVEL[lane] * gap) * q + raise : 0;
     const legs = [
       { at: -99, y: perch },
       { at: -1.3, y: 0 },
@@ -407,7 +414,7 @@ export default function run() {
     if (zoomed > 0.3) {
       ctx.font = `700 ${Math.round(q * 2.2 + 1)}px "DM Sans Variable", sans-serif`;
       ctx.textBaseline = "middle";
-      for (const lane of LANES) {
+      for (const lane of ROWS) {
         for (const m of lit[lane]) {
           const x = X(m * bw);
           if (x > w || x + bw * zoom < 0) continue;
@@ -443,6 +450,18 @@ export default function run() {
         }
         ctx.fillStyle = under ? V6.COL.ink : done ? P.sky : P.fg;
         ctx.fillText(s.short, x + q * 1.4, Y(height(s.track)) + thick / 2 + 1);
+      }
+      // No stop tells the story of the part-time line, so its name stays in view: it
+      // waits at the edge of the screen until the end of the line takes it along.
+      const long = Math.ceil(ctx.measureText(D.side.name).width + q * 2.8);
+      const sideEnd = X((D.side.to + 1) * bw) - q;
+      const sideX = Math.min(Math.max(X(D.side.from * bw), poster.pad), sideEnd - long);
+      if (sideX < w && sideEnd > 0) {
+        const done = D.side.from + 0.35 < mC;
+        ctx.fillStyle = done ? P.fg : P.off;
+        ctx.fillRect(Math.round(sideX), Math.round(Y(side)), long, Math.round(thick * zoom));
+        ctx.fillStyle = done ? P.sky : P.fg;
+        ctx.fillText(D.side.name, sideX + q * 1.4, Y(side) + thick / 2 + 1);
       }
 
       // One small dot for each month still ahead. Running through them picks
@@ -508,13 +527,27 @@ export default function run() {
         }
       }
 
-      // It flies to the top corner and stays there, clear of every platform,
-      // until the next one pushes it off the screen.
+      // It flies to the top corner and stays there until the next one pushes it off
+      // the screen. The cat on the top platform comes closest to it: under a low sky
+      // it first moves up and then shrinks, so that neither it nor its caption touches.
       let k = -1;
       hits.forEach((j, i) => mC > j.at - 0.1 && (k = i));
-      const big = Math.round(Math.min((wide ? 15 : 11) * q, w * 0.12)); // any wider and it meets the next block
-      const note = Math.max(14, Math.round(big * 0.2));
-      const corner = { x: poster.pad, y: top + (wide ? 4 : 3) * q + big * 0.62 };
+      const most = Math.min((wide ? 15 : 11) * q, w * 0.12); // any wider and it meets the next block
+      const note = Math.max(14, Math.round(most * 0.2));
+      const roof = sky - height("government"); // the room above the top platform
+      ctx.font = `500 ${most}px Bitcount, monospace`;
+      const long = Math.max(
+        ...hits
+          .filter((j) => j.lane === "government")
+          .map((j) => ctx.measureText(D.stops[j.stop].figure).width)
+      );
+      const beside = (most * (anchor - 7 * q - poster.pad)) / long; // this size ends before the cat
+      const above = (roof - 15 * q) / 0.62; // and this one fits over its ears
+      const atop = Math.min(most, above) > beside;
+      const under = roof - q - note * 1.7; // the lowest line on which the caption clears the platform
+      const big = Math.round(Math.min(most, (under - 2 * q) / 0.62, atop ? above : beside));
+      const line = Math.min((wide ? 4 : 3) * q + big * 0.62, under, atop ? roof - 13 * q : under);
+      const corner = { x: poster.pad, y: top + line };
       const figure = (i, since) => {
         const e = smooth(clamp(since / 0.9));
         const from = { x: X((hits[i].at - 0.1) * bw) - size / 2, y: boxY(hits[i]) + size * 0.4 };
@@ -656,7 +689,7 @@ export default function run() {
         ctx.fillText(
           say,
           Math.max(poster.pad, Math.min(X(feet.x) - long / 2, free)),
-          Y(here.y) + thick + small * 1.35
+          Y(here.y) + words
         );
     }
 
@@ -683,8 +716,8 @@ export default function run() {
       const s = stage.getBoundingClientRect();
       const m0 = mapEl.getBoundingClientRect();
       const cw = m0.width / D.months;
-      const ch = m0.height / 3;
-      ["government", "engineering", "research"].forEach((lane, row) => {
+      const ch = m0.height / ROWS.length;
+      ["government", "engineering", "research", "side"].forEach((lane, row) => {
         for (let m = 0; m < D.months; m++) {
           const has = lit[lane].has(m);
           const on = has && m + 0.35 < mC;
@@ -694,7 +727,7 @@ export default function run() {
             m0.left - s.left + m * cw,
             m0.top - s.top + row * ch,
             Math.max(1, cw - 1.5),
-            Math.max(1, ch - 2)
+            Math.max(1, ch - (ch < 4 ? 1 : 2))
           );
         }
       });

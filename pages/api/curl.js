@@ -55,18 +55,17 @@ function tEntry({ year, current, title, org, period }, isLast) {
   return rows.join("\n");
 }
 
-/** The stops, newest first. Each year shows once, beside its newest job. */
-function timeline(stops) {
-  const newest = [...stops].reverse();
-  const yearOf = (stop) => stop.period.match(/\d{4}/)[0];
-  return newest.map((stop, i) =>
+/** The jobs, newest first. Each year shows once, beside its newest job. */
+function timeline(jobs) {
+  const yearOf = (job) => job.period.match(/\d{4}/)[0];
+  return jobs.map((job, i) =>
     tEntry(
       {
-        ...stop,
-        current: stop.period.endsWith("now"),
-        year: i === 0 || yearOf(stop) !== yearOf(newest[i - 1]) ? yearOf(stop) : null,
+        ...job,
+        current: job.period.endsWith("now"),
+        year: i === 0 || yearOf(job) !== yearOf(jobs[i - 1]) ? yearOf(job) : null,
       },
-      i === newest.length - 1
+      i === jobs.length - 1
     )
   );
 }
@@ -88,7 +87,7 @@ function statBar({ n, what, more }, max) {
 }
 
 // ── Content ───────────────────────────────────────────────────────────────────
-const lines = ({ stops, score, signal, email, linkedin, github }) => [
+const lines = ({ jobs, score, signal, email, linkedin, github }) => [
   "",
 
   // System header bar
@@ -110,7 +109,7 @@ const lines = ({ stops, score, signal, email, linkedin, github }) => [
   // Career
   H("CAREER TIMELINE"),
   "",
-  ...timeline(stops),
+  ...timeline(jobs),
   "",
   RULE,
   "",

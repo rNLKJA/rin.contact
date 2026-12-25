@@ -156,7 +156,8 @@ ul {
   outline-offset: 3px;
 }
 .sr,
-.js .name {
+.js .name,
+.js:not(.still) .beside {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -671,8 +672,16 @@ html:not(.js) .hud {
   color: var(--quiet);
   text-wrap: pretty;
 }
-.line b {
+:is(.line, .beside) b {
   color: var(--band-fg);
+}
+/* The part-time work, after the last stop. The level draws it as a line with its name
+   on it, so there these words are for screen readers only. */
+.beside {
+  margin-top: 28px;
+  max-width: 34em;
+  color: var(--quiet);
+  text-wrap: pretty;
 }
 /* 860px, in em, so that very large text keeps one column. */
 @media (min-width: 53.75em) {
@@ -1408,7 +1417,7 @@ html:not(.js) .hud {
   .map {
     order: 3;
     flex: 1 1 60%;
-    height: 18px;
+    height: 20px;
   }
   .count {
     order: 4;
@@ -1728,6 +1737,9 @@ html:not(.js) .hud {
   display: grid;
   gap: 64px;
 }
+.still .beside {
+  margin-top: 64px;
+}
 .still .run .stage {
   min-height: 0;
 }
@@ -1838,6 +1850,13 @@ html:not(.js) .hud {
   }
   .js .stops {
     display: block !important;
+  }
+  .js .beside {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    clip-path: none !important;
+    white-space: normal !important;
   }
   .js .stop {
     display: block;

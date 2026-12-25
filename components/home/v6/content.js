@@ -8,7 +8,7 @@
  * Runs only on the server: the homepage builds from it, and so do /llms.txt,
  * /index.md and `curl rin.contact`.
  */
-import { getKeyCredentials, getProfile, getRoles } from "@/lib/career-data";
+import { getKeyCredentials, getProfile, getRoles, TUTORING } from "@/lib/career-data";
 import { linePixels, lineWidth } from "@/lib/dotmatrix/font";
 import { TESTIMONIALS } from "@/components/sections/TestimonialsSection";
 
@@ -35,6 +35,7 @@ const monthOf = (iso) => {
 const longMonth = (iso) => `${MONTH_NAMES[Number(iso.split("-")[1]) - 1]} ${iso.slice(0, 4)}`;
 const shortMonth = (iso) =>
   `${MONTH_NAMES[Number(iso.split("-")[1]) - 1].slice(0, 3)} ${iso.slice(0, 4)}`;
+const periodOf = (start, end) => `${shortMonth(start)} to ${end ? shortMonth(end) : "now"}`;
 
 /**
  * The stops, oldest first. Each is headed by the question that job had to
@@ -122,6 +123,19 @@ const SIGNAL = {
   code: "https://github.com/rNLKJA/signal",
 };
 const DEGREES = ["Master of Data Science", "Bachelor of Science (Data Science)"];
+/**
+ * Part-time work beside the jobs. It has no stop and no question: the level draws it
+ * as a line under the others with `name` on it, and `beside` says it in words for
+ * the calm layout, print and screen readers. Its dates are TUTORING in lib/career-data.js.
+ */
+const TUTOR = {
+  name: "ClassBro tutoring",
+  org: "ClassBro",
+  title: "Tutor, part-time",
+  line: "I tutored university students one on one in programming, databases, statistics and machine learning.",
+  beside:
+    "Alongside these jobs, I **tutored university students one on one** through ClassBro from September 2024 to October 2026, in programming, databases, statistics and machine learning.",
+};
 const LANGUAGES = "English (full professional) and Mandarin (native)";
 const TOOLS = "Python, SQL and Power BI";
 
@@ -176,6 +190,10 @@ function fitsTheRecord(stops, roles, profile) {
   if (current.length !== 1 || current[0].id !== CURRENT.id || current[0].role !== CURRENT.role)
     wrong.push(`the current job is no longer only "${CURRENT.role}"`);
   if (profile.openTo.length !== 3) wrong.push("openTo no longer has the three parts the facts use");
+  const tutored = TUTORING.end
+    ? `from ${longMonth(TUTORING.start)} to ${longMonth(TUTORING.end)}`
+    : `since ${longMonth(TUTORING.start)}`;
+  if (!TUTOR.beside.includes(tutored)) wrong.push(`TUTOR no longer says "${tutored}"`);
   if (wrong.length)
     throw new Error(
       `V6 homepage: components/home/v6/content.js needs an update:\n- ${wrong.join("\n- ")}`
@@ -196,9 +214,14 @@ export function buildV6(counts, now = new Date()) {
   };
   const months = (now.getFullYear() - ORIGIN) * 12 + now.getMonth() + 1;
 
-  // One lit block per month in each lane.
-  const lit = { research: new Set(), engineering: new Set(), government: new Set() };
-  for (const r of roles)
+  // One lit block per month in each lane. "side" is the part-time line under them.
+  const lit = {
+    research: new Set(),
+    engineering: new Set(),
+    government: new Set(),
+    side: new Set(),
+  };
+  for (const r of [...roles, { ...TUTORING, track: "side" }])
     for (let m = monthOf(r.start); m <= Math.min(r.end ? monthOf(r.end) : months, months - 1); m++)
       lit[r.track].add(m);
   const lanes = Object.fromEntries(
@@ -219,13 +242,22 @@ export function buildV6(counts, now = new Date()) {
       fullOrg: s.fullOrg ?? s.org,
       track: held[0].track,
       from: monthOf(start),
-      period: `${shortMonth(start)} to ${end ? shortMonth(end) : "now"}`,
+      period: periodOf(start, end),
       // The two read out as one: "One sheet from three lab files", but "Alpha, a working build".
       said: `${s.figure}${/^(from|that) /.test(s.unit) || /\d/.test(s.figure) ? "" : ","} ${s.unit}`,
     };
   });
 
   fitsTheRecord(stops, roles, profile);
+
+  // The stops and the part-time work in one list, newest first, for the plain text versions.
+  const tutor = {
+    ...TUTOR,
+    fullOrg: TUTOR.org,
+    from: monthOf(TUTORING.start),
+    period: periodOf(TUTORING.start, TUTORING.end),
+  };
+  const jobs = [...stops, tutor].sort((a, b) => b.from - a.from);
 
   // The letters and years the level draws, from the site's Bitcount glyph table.
   const years = Array.from({ length: Math.ceil(months / 12) }, (_, i) => String(ORIGIN + i));
@@ -301,8 +333,7 @@ export function buildV6(counts, now = new Date()) {
 
 ## Career, newest first, in Rin's words
 
-${[...stops]
-  .reverse()
+${jobs
   .map((s) => `- ${s.period}: ${s.title}, ${s.fullOrg}. ${s.line.replaceAll("**", "")}`)
   .join("\n")}
 
@@ -339,6 +370,8 @@ ${QUOTES.map(
       period,
       line,
     })),
+    beside: TUTOR.beside,
+    jobs: jobs.map(({ title, org, period }) => ({ title, org, period })),
     facts,
     quotes: QUOTES.map((q) => ({ ...q, lead: q.lead ?? null })),
     score,
@@ -359,6 +392,7 @@ ${QUOTES.map(
         unit,
         said,
       })),
+      side: { name: TUTOR.name, from: tutor.from, to: lanes.side.at(-1) },
       glyphs,
     },
   };

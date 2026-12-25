@@ -96,6 +96,7 @@ Configuration (`next.config.js`, `tailwind.config.js`, `proxy.js`) lives at the 
 | Jobs, quotes, facts and links     | `content.js` for titles and stories, `lib/career-data.js` for dates                                             |
 | Counts of projects, skills, posts | nothing: `lib/site-counts.js` counts them when the site is built                                                |
 | Fixed lines and layout            | `V6Home.jsx`, and `v6.css` for the look                                                                         |
+| The tutoring line in the level    | `TUTOR` in `content.js` for the words, `TUTORING` in `lib/career-data.js` for the dates                         |
 | A new stop in the level           | `STOPS` and `DRAWN_AT` in `content.js`, `JUMPS` in `scripts/run.js`, and the line "Seven stops" in `V6Home.jsx` |
 | The level, the games, the sound   | `scripts/`, which own the page once they start, so React holds no state                                         |
 
