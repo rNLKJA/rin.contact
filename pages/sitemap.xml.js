@@ -13,7 +13,7 @@ const IMAGES = [
   {
     loc: `${BASE_URL}/images/meta-image.png`,
     title: "Rin Huang — Portfolio",
-    caption: "Senior Data Analyst & Research Software Engineer, Adelaide, Australia",
+    caption: "Senior Data Analyst, Adelaide, Australia",
     license: BASE_URL,
   },
   // Blog post cover images

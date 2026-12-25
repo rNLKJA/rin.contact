@@ -35,16 +35,16 @@ function tone(color, isDark) {
 
 // ─── SVG helpers ──────────────────────────────────────────────────────────────
 // Panel A viewBox "0 0 520 310", plot area x∈[70,470] y∈[20,280] (400×260)
-// X-axis: Years in formal workforce. 0 = CBS start (Jan 2025). Pre-career at -1.5 to -0.5.
+// X-axis: Years since joining government. 0 = CBS start (Jan 2025). Pre-career at -1.5 to -0.5.
 const toX = (years) => Math.round(70 + ((years + 2) / 7) * 400); // -2..5 → 70..470
 const toY = (seniority) => Math.round(280 - (seniority / 10) * 260);
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // PANEL A — Bubble chart data
-// X  = years in formal workforce (0 = CBS). Pre-career roles at -1.5 to -0.5 (not officially workforce).
+// X  = years since joining government (0 = CBS). Pre-career roles at -1.5 to -0.5.
 // Y  = career seniority level (0–10; Entry≈2, Junior≈3–4, Mid≈5–6, Senior≈7, Principal≈9)
 // Key: CBS (yr 0) → SAPOL (yr ~1.2) = level 4 to 7 in 14 months. Typical: 4 years minimum.
-// Plots the 5 employed roles; Mapiva (co-founded, Aug 2025 to Oct 2026) is left out.
+// Plots 5 selected roles; Mapiva, Psyckitchen and the tutoring are left out.
 // Sources: APS Career Pathfinder (APSC 2024), IAPA Skills & Salary Survey 2023
 // ═══════════════════════════════════════════════════════════════════════════════
 const RIN_BUBBLES = [
@@ -95,8 +95,8 @@ const RIN_BUBBLES = [
     domain: "Pre-career",
     period: "Aug 2024–Feb 2026",
     detail:
-      "RA1 Research Assistant (casual) · UniMelb Psychiatry · Sole developer of a clinical mood-tracking app",
-    why: "Junior and casual (RA1), so not counted as workforce. Sole developer of a clinical mood-tracking mobile app.",
+      "RA1 Research Assistant (fixed-term) · UniMelb Psychiatry · Sole developer of a clinical mood-tracking app",
+    why: "Junior research role (RA1) that started before CBS. Sole developer of a clinical mood-tracking mobile app.",
   },
   {
     id: "cbs",
@@ -111,8 +111,8 @@ const RIN_BUBBLES = [
     domain: "Government",
     period: "Jan 2025–Mar 2026",
     detail:
-      "ASO4 Intelligence & Coordination Officer · Power BI & GIS · Ministerial reporting · Cross-agency MOUs",
-    why: "First full-time role. Mid-junior (level 4). Built the Prevention Team's analytics from scratch.",
+      "ASO4 Intelligence & Coordination Officer · Power BI & GIS · Ministerial briefings · Cross-agency MOUs",
+    why: "Mid-junior (level 4). Added data analysis to the Prevention Team's intelligence and compliance work.",
   },
   {
     id: "sapol",
@@ -128,7 +128,7 @@ const RIN_BUBBLES = [
     period: "Mar 2026–present",
     detail:
       "ASO7 Senior Data Analyst · EPSB · UoF & Vehicle Pursuit reporting · complaints API tooling",
-    why: "Mid-management (level 7). 14 months from CBS to SAPOL. Typical pathway: 4 years minimum (APSC).",
+    why: "Senior (level 7). 14 months from CBS to SAPOL. Typical pathway: 4 years minimum (APSC).",
   },
 ];
 
@@ -188,7 +188,7 @@ const BENCHMARKS = [
     r: 24,
     color: "#1A1A1A",
     borderColor: "#3D3D3D",
-    detail: "Year 4: ASO7/EL1 equivalent. Minimum 4 years from entry to mid-management (APSC).",
+    detail: "Year 4: ASO7/EL1 equivalent. Minimum 4 years from entry to this level (APSC).",
   },
 ];
 
@@ -219,7 +219,7 @@ const RIN_INDEXED = [
   {
     year: 2025,
     idx: 4.72,
-    event: "CBS Prevention Team analytics built from scratch · Mapiva co-founded",
+    event: "Data analysis for the CBS Prevention Team · Mapiva co-founded",
   },
   { year: 2026, idx: 5.37, event: "SAPOL ASO7 · Strategic Leadership operating at its peak" },
 ];
@@ -262,17 +262,17 @@ const FP_TREE = {
         {
           label: "Intelligence frameworks",
           proof:
-            "CBS tobacco compliance schedule for 1,500+ licensed sites (first of its kind in the team) · End-to-end review of EPSB's complaint administration workflow at SAPOL, built from team interviews and the team's own procedure notes.",
+            "CBS tobacco compliance schedule for 1,500+ licensed sites · End-to-end review of EPSB's complaint administration workflow at SAPOL, built from team interviews and the team's own procedure notes.",
         },
         {
           label: "Stakeholder alignment",
           proof:
-            "Cross-agency MOUs with SAPOL, ITEC, and federal partners (CBS) · Ministerial Office reporting pipeline · Quarterly Use of Force and Vehicle Pursuit reports for SAPOL executives.",
+            "Cross-agency MOUs with SAPOL, ITEC, and federal partners (CBS) · 24+ urgent ministerial and Cabinet requests answered · Quarterly Use of Force and Vehicle Pursuit reports for SAPOL executives.",
         },
         {
           label: "Risk-based prioritisation",
           proof:
-            "CBS enforcement calendar derived from regression analysis of non-compliance patterns · CSIRO climate scenario planning: ENSO events → commodity price volatility → food-security risk.",
+            "CBS inspection schedule for 1,500+ licensed sites, balancing legislative, resourcing, strategic and political priorities · CSIRO capstone: tested El Niño's effect on food prices, and found that current data does not support a large one.",
         },
       ],
     },
@@ -284,7 +284,7 @@ const FP_TREE = {
         {
           label: "Statistical modelling",
           proof:
-            "AutoRegressive time series with rolling windows (CSIRO): ENSO → commodity prices → conflict risk · CBS: regression, time-series decomposition, multivariate pattern detection on inspections data.",
+            "Autoregressive time series with rolling-window forecasts, testing El Niño's effect on commodity price volatility (CSIRO) · CBS: regression, time-series decomposition, multivariate pattern detection on inspections data.",
         },
         {
           label: "Machine learning",
@@ -294,7 +294,7 @@ const FP_TREE = {
         {
           label: "Geospatial analysis",
           proof:
-            "Power BI + GIS dashboards for CBS covering SA tobacco & building compliance, used directly by Senior Management and the Minister's Office · SA Address Generator (personal): mock SA addresses for software testing, revived in 2026 with ABS remoteness and SEIFA weighting and a suburb map.",
+            "Power BI dashboards and ArcGIS maps for CBS that supported investigations and enforcement · SA Address Generator (personal): mock SA addresses for software testing, revived in 2026 with ABS remoteness and SEIFA weighting and a suburb map.",
         },
       ],
     },
@@ -306,7 +306,7 @@ const FP_TREE = {
         {
           label: "Mobile & Web",
           proof:
-            "Expo React Native: a clinical mood-tracking app (UniMelb Psychiatry, handed to a production team) and Mapiva (co-founded; development wrapped in October 2026 with a working alpha test build) · Next.js: rin.contact · Uniapp → Expo RN migration of the mood-tracking app as sole developer.",
+            "Expo React Native: a clinical mood-tracking app (UniMelb Psychiatry, handed to a professional software team) and Mapiva (co-founded; development paused in October 2026 with a working alpha test build) · Next.js: rin.contact · Uniapp → Expo RN migration of the mood-tracking app as sole developer.",
         },
         {
           label: "HPC & Cloud",
@@ -342,7 +342,7 @@ const FP_TREE = {
         {
           label: "Adaptability over sunk-cost thinking",
           proof:
-            "Moved a clinical mood-tracking app from Uniapp to Expo React Native once a clearly better architecture emerged, although the Uniapp prototype already worked. Applied the same principle at CBS: replaced ad-hoc Excel tracking with a reproducible, documented analytics framework.",
+            "Moved a clinical mood-tracking app from Uniapp to Expo React Native once a clearly better architecture emerged, although the Uniapp prototype already worked.",
         },
       ],
     },
@@ -586,7 +586,7 @@ function BubblePanel() {
             className="fill-[#999] dark:fill-[#555]"
             fontFamily="monospace"
           >
-            Years in formal workforce (0 = CBS) →
+            Years since joining government (0 = CBS) →
           </text>
           <text
             x={14}
@@ -802,7 +802,7 @@ function BubblePanel() {
         </button>
         <span className="text-xs text-[#373737] dark:text-[#B4B4B4] font-mono">
           {step === 0 &&
-            "5 employed roles (3 pre-career + 2 formal, excluding co-founded Mapiva) · 5 benchmark cohorts · click to reveal the pattern"}
+            "5 selected roles (3 pre-career + 2 government; Mapiva, Psyckitchen and tutoring not plotted) · 5 benchmark cohorts · click to reveal the pattern"}
           {step === 1 && "Plotting true positions…"}
           {step === 2 && "Hover any bubble for context"}
         </span>
@@ -816,18 +816,18 @@ function BubblePanel() {
               Pattern Detected
             </p>
             <p className="text-sm text-[#666] dark:text-[#373737] dark:text-[#B4B4B4] leading-relaxed font-light">
-              Formal career starts at CBS/AGD (level 4). From there, Rin reached SAPOL ASO7 (level
-              7) in <span className="text-black dark:text-white font-normal">14 months</span>. The
-              typical analyst pathway requires{" "}
+              The government roles start at CBS/AGD (level 4). From there, Rin reached SAPOL ASO7
+              (level 7) in <span className="text-black dark:text-white font-normal">14 months</span>
+              . The typical analyst pathway requires{" "}
               <span className="text-black dark:text-white font-normal">4 years minimum</span> to
               reach ASO7-equivalent
               <span className="text-[#373737] dark:text-[#B4B4B4]">
                 {" "}
                 (APSC Career Pathfinder, 2024)
               </span>
-              . CSIRO, WEHI and UniMelb RA are not counted as workforce: capstone, pre-career
-              research software and casual RA1. At Year 1, Rin sits +2.5 seniority grades above the
-              benchmark. Rin reached ASO7 at 26.
+              . CSIRO, WEHI and UniMelb RA are plotted before Year 0: a capstone, pre-career
+              research software and a junior RA1 role. At Year 1, Rin sits +2.5 seniority grades
+              above the benchmark. Rin reached ASO7 at 26.
             </p>
           </div>
           <div className="border-l-2 border-[#CCC] dark:border-[#2A2A2A] pl-4">
@@ -840,7 +840,7 @@ function BubblePanel() {
               breadth ≈ 3.5 domains, consistent with IAPA 2023 findings that fewer than 15% of
               analysts under 28 have meaningful cross-sector experience. Bigger bubbles compounded
               more, and broader context produced faster seniority growth. UniMelb RA has high
-              breadth and lower seniority, because the role was casual.
+              breadth and lower seniority, because it was a junior research role.
             </p>
           </div>
           <div className="border-l-2 border-[#DDD] dark:border-[#1A1A1A] pl-4">
@@ -849,11 +849,10 @@ function BubblePanel() {
             </p>
             <p className="text-sm text-[#373737] dark:text-[#B4B4B4] leading-relaxed font-light">
               Rapid cross-sector mobility carries a real cost: less specialist depth than a domain
-              expert who stayed in one area for four years. UniMelb RA is plotted as a casual role
-              before the official career start, with high breadth and lower seniority. CBS
-              (mid-junior) to SAPOL (mid-management) shows the formal government trajectory. The
-              comparison shows what happens when continuous improvement is treated as a first
-              principle.
+              expert who stayed in one area for four years. UniMelb RA is plotted as a junior role
+              before the government roles, with high breadth and lower seniority. CBS (mid-junior)
+              to SAPOL (senior) shows the government trajectory. The comparison shows what happens
+              when continuous improvement is treated as a first principle.
             </p>
           </div>
           <div className="border-l-2 border-[#CCC] dark:border-[#2A2A2A] pl-4">
@@ -872,7 +871,7 @@ function BubblePanel() {
                 <p className="text-[#373737] dark:text-[#B4B4B4]">NSW · Clerk 5/6</p>
               </div>
               <div className="border border-[#E0E0E0] dark:border-[#1E1E1E] p-3 bg-[#FAFAFA] dark:bg-[#0A0A0A]">
-                <p className="text-accent-ink font-medium mb-2">SAPOL ASO7 (mid-management)</p>
+                <p className="text-accent-ink font-medium mb-2">SAPOL ASO7 (senior)</p>
                 <p className="text-[#373737] dark:text-[#B4B4B4]">SA · ASO7</p>
                 <p className="text-[#373737] dark:text-[#B4B4B4]">APS · EL1</p>
                 <p className="text-[#373737] dark:text-[#B4B4B4]">VPS · VPS6</p>
@@ -886,9 +885,10 @@ function BubblePanel() {
             </p>
           </div>
           <p className="text-[10px] text-[#AAA] dark:text-[#333] font-mono pt-1">
-            n = 5 employed roles (3 pre-career + 2 formal, excluding co-founded Mapiva) ·
-            benchmarks: APS Career Pathfinder (APSC 2024) · LinkedIn Work Change Report (2024) ·
-            IAPA Skills &amp; Salary Survey (2023) · Randstad Gen Z Workplace Blueprint (2025)
+            n = 5 selected roles (3 pre-career + 2 government; Mapiva, Psyckitchen and tutoring not
+            plotted) · benchmarks: APS Career Pathfinder (APSC 2024) · LinkedIn Work Change Report
+            (2024) · IAPA Skills &amp; Salary Survey (2023) · Randstad Gen Z Workplace Blueprint
+            (2025)
           </p>
           <AiDeclaration />
         </div>

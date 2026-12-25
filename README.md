@@ -4,7 +4,7 @@
 
 # rin.contact
 
-**The personal portfolio of Sunchuangyu (Rin) Huang** — Senior Data Analyst, Research Software Engineer, and Full-Stack Developer based in Adelaide, Australia.
+**The personal portfolio of Sunchuangyu (Rin) Huang** — Senior Data Analyst and Full-Stack Developer based in Adelaide, Australia.
 
 [![Live](https://img.shields.io/badge/live-rin.contact-FF3C3C)](https://rin.contact)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=next.js)](https://nextjs.org)

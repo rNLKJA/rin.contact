@@ -85,7 +85,7 @@
       "href": "/projects/regulatory-analytics-map",
       "group": "caseStudies",
       "title": "CBS Intelligence",
-      "note": "Regulatory Analytics from the Ground Up",
+      "note": "Data Analysis for a Compliance Team",
       "keywords": "Analytics case study 案例"
     },
     {
@@ -1505,7 +1505,7 @@
       "href": "/blog/no-playbook",
       "group": "posts",
       "title": "Building Something Workable When There Is No Playbook",
-      "note": "The hardest projects are not the technically hard ones. They are the ones with no infrastructure, no brief, and no precedent. What I…",
+      "note": "The hardest projects are not the technically hard ones. They are the ones where the brief is unclear and the priorities compete. What I…",
       "keywords": "career data-science government continuous-improvement"
     },
     {

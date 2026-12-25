@@ -4,7 +4,7 @@
  * in lib/demos/map-first-discovery-data.js ({ en, zh } per string), and the
  * page serves both locales through the i18n router like the other case studies.
  *
- * Mapiva's code is private and development wrapped in October 2026 with an
+ * Mapiva's code is private and development paused in October 2026 with an
  * alpha test build, so the page repeats only what the card already says in
  * public and links to no repository.
  * The demo (components/demos/map-first-discovery) is a concept illustration

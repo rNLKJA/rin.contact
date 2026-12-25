@@ -92,11 +92,13 @@ export default function RoleEntry({ role, t }) {
           </p>
         )}
 
-        <ul className="mt-3 space-y-1">
-          {role.shown.map((b, i) => (
-            <Bullet key={i} id={`b-${role.id}-${i}`} text={b} />
-          ))}
-        </ul>
+        {role.shown.length > 0 && (
+          <ul className="mt-3 space-y-1">
+            {role.shown.map((b, i) => (
+              <Bullet key={i} id={`b-${role.id}-${i}`} text={b} />
+            ))}
+          </ul>
+        )}
 
         {role.more.length > 0 && (
           <>

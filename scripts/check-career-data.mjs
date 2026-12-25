@@ -212,6 +212,23 @@ for (const entry of SCAN) {
       problems.push(`${where} says "${says}" but TUTORING in lib/career-data.js says "${want}"`);
   if (Boolean(card.current) === Boolean(end))
     problems.push(`lib/projects-data.js ${id}.current disagrees with TUTORING.end`);
+
+  // The page's introduction writes the months out in full, and the Chinese has spaces in it.
+  const long = (iso) =>
+    new Date(`${iso}-01T00:00:00Z`).toLocaleDateString("en-AU", {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  const [intro] = CLASSBRO_DATA.intro.body;
+  const longEn = end ? `from ${long(start)} to ${long(end)}` : `since ${long(start)}`;
+  const longZh = end
+    ? `${formatMonth(start, "zh-Hans")}至${formatMonth(end, "zh-Hans")}`
+    : `从${formatMonth(start, "zh-Hans")}`;
+  if (!intro.en.includes(longEn))
+    problems.push(`lib/demos/classbro-data.js intro.en does not say "${longEn}"`);
+  if (!intro.zh.replace(/\s/g, "").includes(longZh))
+    problems.push(`lib/demos/classbro-data.js intro.zh does not say "${longZh}"`);
 }
 
 if (problems.length) {

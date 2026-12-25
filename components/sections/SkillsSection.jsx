@@ -353,7 +353,7 @@ export default function SkillsSection() {
 
         <p className="text-base font-light text-[#3D3D3D] dark:text-[#373737] dark:text-[#B4B4B4] max-w-2xl leading-relaxed mt-7">
           I have found that the most interesting problems sit at the edges of disciplines. My work
-          has taken me from sample-sheet tooling at WEHI to ministerial dashboards at CBS to mobile
+          has taken me from sample-sheet tooling at WEHI to ministerial briefings at CBS to mobile
           health apps at UniMelb, and each domain has added a new lens to how I approach data,
           systems, and people. The thread connecting it all is a belief that rigorous thinking and
           continuous improvement compound over time.

@@ -7,6 +7,7 @@ import {
   ROLES,
   CERTS,
   getRoles,
+  getTutoring,
   getEducation,
   getSkillGroups,
   getLanguages,
@@ -97,7 +98,7 @@ export function lsLines() {
 }
 
 export function experienceLines() {
-  const roles = getRoles("en-AU");
+  const roles = [...getRoles("en-AU"), getTutoring("en-AU")];
   const lines = ["", "  ["];
   roles.forEach((r, i) => {
     const last = i === roles.length - 1;

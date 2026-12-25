@@ -357,7 +357,7 @@ ${QUOTES.map(
 ## Where to look next
 
 - [Résumé](https://rin.contact/resume/): a short summary you can save as a PDF
-- [Career in full](https://rin.contact/career/): every role except the tutoring, with dates and evidence
+- [Career in full](https://rin.contact/career/): every role and the tutoring, with dates and evidence
 - [Projects](https://rin.contact/projects/): ${counts.projects}, of which ${counts.demos} have a live demo
 - [Skills](https://rin.contact/skills/): ${counts.skills}, each linked to its evidence
 - [Writing](https://rin.contact/blog/): ${counts.writing} essays

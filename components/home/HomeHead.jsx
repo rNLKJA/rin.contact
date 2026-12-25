@@ -40,8 +40,7 @@ export const PROFILE_PAGE_SCHEMA = {
     }),
     width: 1200,
     height: 630,
-    caption:
-      "Rin Huang (黄孙创宇, Sunchuangyu Huang) — Senior Data Analyst & Research Software Engineer",
+    caption: "Rin Huang (黄孙创宇, Sunchuangyu Huang) — Senior Data Analyst",
   },
   // significantLinks tells Google that LinkedIn/GitHub are related pages, not competitors
   significantLinks: ["https://linkedin.com/in/sunchuangyuhuang", "https://github.com/rNLKJA"],
@@ -185,7 +184,7 @@ export default function HomeHead({ locale }) {
         />
         <meta
           name="keywords"
-          content="Rin Huang, Sunchuangyu Huang, Huang Sunchuangyu, 黄孙创宇, 黄孙 Rin, HUANG SUNCHUANGYU, Senior Data Analyst, Data Science, 高级数据分析师, 数据分析, 数据科学, 软件工程师, 澳大利亚, Research Software Engineer, Full-Stack Developer, Adelaide, South Australia Police, SAPOL, WEHI, CSIRO, Python, Machine Learning, Strategic Intelligence"
+          content="Rin Huang, Sunchuangyu Huang, Huang Sunchuangyu, 黄孙创宇, 黄孙 Rin, HUANG SUNCHUANGYU, Senior Data Analyst, Data Science, 高级数据分析师, 数据分析, 数据科学, 软件工程师, 澳大利亚, Full-Stack Developer, Adelaide, South Australia Police, SAPOL, WEHI, CSIRO, Python, Machine Learning, Strategic Intelligence"
         />
 
         {/* ── Geo (local SEO) ── */}
@@ -233,8 +232,8 @@ export default function HomeHead({ locale }) {
         ogType="profile"
         ogTitle={
           isZh
-            ? "Rin Huang (黄孙创宇) — 高级数据分析师 · 研究软件工程师"
-            : "Rin Huang (黄孙创宇 · Huang Sunchuangyu) — Senior Data Analyst · Research Software Engineer"
+            ? "Rin Huang (黄孙创宇) — 高级数据分析师 · 战略情报"
+            : "Rin Huang (黄孙创宇 · Huang Sunchuangyu) — Senior Data Analyst · Strategic Intelligence"
         }
         ogDescription={
           isZh

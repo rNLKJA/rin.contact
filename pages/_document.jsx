@@ -7,7 +7,7 @@ const WEBSITE_SCHEMA = {
   url: "https://rin.contact",
   name: "Rin Huang — Official Portfolio",
   description:
-    "Official personal portfolio of Sunchuangyu (Rin) Huang — Senior Data Analyst, Research Software Engineer, and Full-Stack Developer based in Adelaide, Australia.",
+    "Official personal portfolio of Sunchuangyu (Rin) Huang — Senior Data Analyst and Full-Stack Developer based in Adelaide, Australia.",
   author: { "@id": "https://rin.contact/#person" },
   publisher: { "@id": "https://rin.contact/#person" },
   inLanguage: ["en-AU", "zh-Hans"],

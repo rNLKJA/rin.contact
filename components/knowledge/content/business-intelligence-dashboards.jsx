@@ -265,10 +265,10 @@ function EnBody() {
             This is hands-on, current work for me. I've{" "}
             <strong>built intelligence and reporting dashboards in Power BI</strong> in government —
             integrating multiple data sources into a single trusted view, and putting it in front of
-            executives and a minister's office. The lessons on this page are the ones that actually
-            decide whether those dashboards get used: a clean <strong>star-schema</strong> model so
-            the numbers are fast and consistent, <strong>one question per page</strong>, KPIs in the
-            top-left, and a hard edit down to what the audience actually needs.
+            executives. The lessons on this page are the ones that actually decide whether those
+            dashboards get used: a clean <strong>star-schema</strong> model so the numbers are fast
+            and consistent, <strong>one question per page</strong>, KPIs in the top-left, and a hard
+            edit down to what the audience actually needs.
           </p>
           <p>
             It sits right at the join of the rest of this section —{" "}
@@ -465,8 +465,7 @@ function ZhBody() {
           <p>
             这对我是亲力亲为、正在进行的工作。我在政府里
             <strong>用 Power BI 构建过情报与报告 仪表板</strong>
-            ——把多个数据源整合进一个可信赖的单一视图，并把它摆到高管与一个部长
-            办公室面前。这一页上的教训，正是真正决定那些仪表板会不会被用起来的：一个干净的
+            ——把多个数据源整合进一个可信赖的单一视图，并把它摆到高管面前。这一页上的教训，正是真正决定那些仪表板会不会被用起来的：一个干净的
             <strong>星型架构</strong>模型，让数字又快又一致；<strong>一页一问</strong>；KPI 放在
             左上角；以及狠狠地删减到受众真正需要的程度。
           </p>
@@ -527,7 +526,7 @@ const META = {
     courseCode: "In practice · Power BI",
     level: "Professional",
     learned: "CBS · SAPOL · ongoing",
-    applied: "Ministerial & ops dashboards",
+    applied: "Compliance & ops dashboards",
     readingTime: "~15 min read",
     sections: [
       { id: "what", label: "What BI actually is" },
@@ -554,7 +553,7 @@ const META = {
     courseCode: "实务 · Power BI",
     level: "职业",
     learned: "CBS · SAPOL · 持续进行",
-    applied: "部长级与运营仪表板",
+    applied: "合规与运营仪表板",
     readingTime: "约 15 分钟阅读",
     sections: [
       { id: "what", label: "BI 究竟是什么" },
