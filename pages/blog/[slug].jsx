@@ -12,6 +12,7 @@ import PostCover from "@/components/covers/PostCover";
 import { useI18n } from "@/contexts/I18nContext";
 import { getPostBySlug, getPostSlugs, getAllPosts } from "@/lib/posts";
 import { ogImageUrl, ogPath } from "@/lib/og";
+import { schemaDateTime } from "@/lib/career-format";
 
 const NewsletterSignup = dynamic(() => import("@/components/blog/NewsletterSignup"), {
   ssr: false,
@@ -46,6 +47,12 @@ export default function BlogPost({ post, relatedPosts = [] }) {
         day: "numeric",
       })
     : null;
+
+  // Structured data wants a full date-time with an offset, not the bare
+  // "2026-06-24" a post's front matter holds. A post has one date, so it serves
+  // as both published and modified. schemaDateTime() throws on any other
+  // format, which fails the build instead of shipping a bad date.
+  const publishedAt = post.date ? schemaDateTime(post.date) : undefined;
 
   // Per-post Open Graph card: until now blog posts shared with no image at all,
   // which kills engagement on LinkedIn/X. Build the branded card from the post's
@@ -91,8 +98,8 @@ export default function BlogPost({ post, relatedPosts = [] }) {
               headline: post.title,
               description: post.description || "",
               image: ogImageSrc,
-              datePublished: post.date || undefined,
-              dateModified: post.date || undefined,
+              datePublished: publishedAt,
+              dateModified: publishedAt,
               // The post body is English in every locale.
               inLanguage: "en-AU",
               author: {
