@@ -12,6 +12,7 @@ import PostCover from "@/components/covers/PostCover";
 import { useI18n } from "@/contexts/I18nContext";
 import { getPostBySlug, getPostSlugs, getAllPosts } from "@/lib/posts";
 import { ogImageUrl, ogPath } from "@/lib/og";
+import { schemaDateTime } from "@/lib/career-format";
 
 const NewsletterSignup = dynamic(() => import("@/components/blog/NewsletterSignup"), {
   ssr: false,
@@ -46,6 +47,13 @@ export default function BlogPost({ post, relatedPosts = [] }) {
         day: "numeric",
       })
     : null;
+
+  // The BlogPosting dates as full date-times: the start of the post's day in
+  // Adelaide, with its UTC offset. A bare date ("2026-06-10") leaves the
+  // timezone for the crawler to guess. schemaDateTime() throws on a date that
+  // is not YYYY-MM-DD, and every post page is rendered at build time
+  // (fallback: false), so a malformed front-matter date fails the build.
+  const schemaDate = post.date ? schemaDateTime(post.date) : undefined;
 
   // Per-post Open Graph card: until now blog posts shared with no image at all,
   // which kills engagement on LinkedIn/X. Build the branded card from the post's
@@ -91,8 +99,8 @@ export default function BlogPost({ post, relatedPosts = [] }) {
               headline: post.title,
               description: post.description || "",
               image: ogImageSrc,
-              datePublished: post.date || undefined,
-              dateModified: post.date || undefined,
+              datePublished: schemaDate,
+              dateModified: schemaDate,
               // The post body is English in every locale.
               inLanguage: "en-AU",
               author: {
