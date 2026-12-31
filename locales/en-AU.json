@@ -1915,7 +1915,8 @@
       "problem": {
         "title": "The problem",
         "body": [
-          "From 15 June 2026, AI governance becomes mandatory across the Australian Public Service. The Digital Transformation Agency's Policy for the responsible use of AI in government (Version 2.0) requires every agency to designate accountable officials, keep a register of in-scope AI use cases, publish AI transparency statements, and run AI use-case impact assessments — with the mandatory impact assessments following by 15 December 2026. The EU AI Act adds risk classification and traceability on top, and the Privacy Act 1988 (Cth) reforms add a disclosure duty for automated decisions.",
+          "The Digital Transformation Agency's Policy for the responsible use of AI in government has applied to non-corporate Commonwealth entities, outside defence and the national intelligence community, since September 2024. It requires accountable officials, a register of in-scope AI use cases, a public AI transparency statement and AI use-case impact assessments. Version 2.0 took effect on 15 December 2025 and is now Version 2.1 (minor updates, 21 October 2026): a strategic position on AI was due by June 2026; from 15 December 2026, use-case owners, the internal register and impact assessments for new use cases apply; the register goes to the DTA every six months; and existing use cases must be brought into line by 30 April 2027.",
+          "The EU AI Act adds risk classification and traceability on top. Since 10 December 2026, the Privacy Act 1988 (Cth) has required Commonwealth agencies and other APP entities to say in their privacy policy when a computer program uses personal information to make, or substantially help make, decisions that could significantly affect someone (APP 1.7 to 1.9). On the crime data, Signal's analyst only ever sees aggregates, so it does not trigger that duty. South Australian agencies are not covered by the Privacy Act; their baseline is the Information Privacy Principles Instruction.",
           "The rules are easy to agree with and hard to actually meet. Most teams treat the record as paperwork — something you assemble after the fact, when an auditor asks. That breaks down the moment you look closely, because the facts you need are freshest at the instant the decision is made and they decay quickly. Which model version answered? What was the exact data window? Did anyone actually check the spike before it went out? Reconstruct that a month later and you are guessing."
         ]
       },
@@ -1958,6 +1959,7 @@
         "title": "Why this data",
         "body": [
           "I work as a data analyst at South Australia Police, so I chose data from that same domain on purpose. It keeps the governance question concrete. Crime statistics are exactly the kind of sensitive, public-interest data where “how was this AI-assisted answer reached” is a real question with real consequences, not a hypothetical.",
+          "Signal is a personal project. It uses only public open data, including the crime statistics SA Police publishes, and no information from my work at SA Police. It is not an SA Police or SA Government tool, is not approved for or used in my work, and does not speak for either.",
           "The data also taught me something. SA Police changed their offence classification partway through the period, so “theft and related offences” became simply “theft”. A trend that crossed that change would have fractured into two unrelated series. Handling it meant building a small harmonisation layer that maps both the old and new vocabularies onto one stable scheme, applied the same way to live data and the bundled snapshot. That quiet taxonomy work is most of what real public-sector data engineering actually is."
         ]
       },
@@ -1970,7 +1972,7 @@
       "takeaway": {
         "title": "The takeaway",
         "body": [
-          "Do not bolt governance on at the end and hope people fill in the form. Wire it into the path the work already takes, so the record writes itself, and let the register and the transparency statement fall out of that same record. A compliance trail you have to remember to keep is one you will eventually forget. One the system cannot operate without is one you can actually trust — and one you can show a regulator on the day the rules commence."
+          "Do not bolt governance on at the end and hope people fill in the form. Wire it into the path the work already takes, so the record writes itself, and let the register and the transparency statement fall out of that same record. A compliance trail you have to remember to keep is one you will eventually forget. One the system cannot operate without is one you can actually trust — and one you can show a regulator on the day they ask."
         ]
       }
     },
@@ -1989,7 +1991,7 @@
       },
       {
         "t": "AI use-case impact assessment",
-        "d": "Mandatory by December 2026; Signal generates it now, one per use case. Who is affected, the risks, the safeguards, the fairness considerations, the residual risk — citing the live faithfulness score and human-review rate, not boilerplate."
+        "d": "Required for new in-scope use cases from 15 December 2026 and for existing ones by 30 April 2027; Signal drafts it now, one per use case, for a person to complete. Who is affected, the risks, the safeguards, the fairness considerations, the residual risk — with the safeguards citing the live faithfulness score and human-review rate."
       }
     ]
   },

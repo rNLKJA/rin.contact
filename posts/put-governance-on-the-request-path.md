@@ -50,3 +50,5 @@ AI in public decision-making needs the second kind. Not a folder that proves the
 ---
 
 _The product described here is Signal, an open-source reference implementation that applies this approach to public crime statistics. See the [case study](/projects/signal) for the build, or the [code on GitHub](https://github.com/rNLKJA/signal)._
+
+_Signal is a personal project. It uses only public open data, including the crime statistics SA Police publishes, and no information from my work at SA Police. It is not an SA Police or SA Government tool, is not approved for or used in my work, and does not speak for either._
