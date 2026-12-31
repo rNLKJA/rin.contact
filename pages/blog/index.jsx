@@ -228,7 +228,7 @@ export default function BlogIndex({ posts }) {
   );
 }
 
-export async function getStaticProps() {
-  const posts = await getAllPosts();
+export async function getStaticProps({ locale }) {
+  const posts = await getAllPosts(locale);
   return { props: { posts } };
 }

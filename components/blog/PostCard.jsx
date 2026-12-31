@@ -2,16 +2,28 @@ import React from "react";
 import Link from "next/link";
 import { useI18n } from "@/contexts/I18nContext";
 import PostCover from "@/components/covers/PostCover";
+import { formatAsOf } from "@/lib/career-format";
 
-export default function PostCard({ slug, title, date, tags, description, readingTime, cover }) {
+export default function PostCard({
+  slug,
+  title,
+  date,
+  tags,
+  description,
+  readingTime,
+  cover,
+  lang,
+}) {
   const { t } = useI18n();
-  const formattedDate = date
-    ? new Date(date).toLocaleDateString("en-AU", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null;
+  const formattedDate = !date
+    ? null
+    : lang === "zh-Hans"
+      ? formatAsOf(date, "zh-Hans")
+      : new Date(date).toLocaleDateString("en-AU", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
 
   return (
     <Link

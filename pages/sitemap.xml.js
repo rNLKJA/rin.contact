@@ -319,8 +319,8 @@ async function generateSitemap() {
 
   const imageExtra = IMAGES.map(imageXml).join("\n");
 
-  // Every post is built in both locales: the /zh-Hans/ version is the English
-  // post in the zh-Hans chrome. List both, each carrying the reciprocal alternates.
+  // Every post is built in both locales: the /zh-Hans/ version is the post's own
+  // Chinese version, or the English post in the zh-Hans chrome. List both, each carrying the reciprocal alternates.
   const posts = await getAllPosts();
   const blogPosts = posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.7, freq: "monthly" }));
   const blogPostUrls = blogPosts.map((p) => urlXml(p, today, alternates(p.path)));
