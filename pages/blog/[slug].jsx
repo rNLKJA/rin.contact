@@ -12,20 +12,24 @@ import PostCover from "@/components/covers/PostCover";
 import { useI18n } from "@/contexts/I18nContext";
 import { getPostBySlug, getPostSlugs, getAllPosts } from "@/lib/posts";
 import { ogImageUrl, ogPath } from "@/lib/og";
-import { schemaDateTime } from "@/lib/career-format";
+import { formatAsOf, schemaDateTime } from "@/lib/career-format";
 
 const NewsletterSignup = dynamic(() => import("@/components/blog/NewsletterSignup"), {
   ssr: false,
 });
 
-// Posts are English-only Markdown. The /zh-Hans/ version renders the same English
-// post inside the zh-Hans chrome, so it opens with this note. The note is bilingual
-// on purpose and identical in every locale, so it lives here rather than in locales.
+// Most posts are English only. Without a Chinese version (posts/zh-Hans/), the
+// /zh-Hans/ page renders the same English post inside the zh-Hans chrome, so it opens
+// with this note. The note is bilingual on purpose and identical in every locale, so
+// it lives here rather than in locales.
 const ENGLISH_ONLY_NOTE = { zh: "本文仅有英文版", en: "This post is available in English only" };
 
 export default function BlogPost({ post, relatedPosts = [] }) {
   const { t, locale = "en-AU" } = useI18n();
   const isZh = locale === "zh-Hans";
+  // The post's own language: Chinese only on a zh-Hans page with a Chinese version.
+  const inChinese = post?.lang === "zh-Hans";
+  const englishInZh = isZh && !inChinese;
 
   if (!post) {
     return (
@@ -40,13 +44,17 @@ export default function BlogPost({ post, relatedPosts = [] }) {
     );
   }
 
-  const formattedDate = post.date
-    ? new Date(post.date).toLocaleDateString("en-AU", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null;
+  const postUrl = `https://rin.contact${inChinese ? "/zh-Hans" : ""}/blog/${post.slug}/`;
+
+  const formattedDate = !post.date
+    ? null
+    : inChinese
+      ? formatAsOf(post.date, "zh-Hans")
+      : new Date(post.date).toLocaleDateString("en-AU", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
 
   // Structured data wants a full date-time with an offset, not the bare
   // "2026-06-24" a post's front matter holds. A post has one date, so it serves
@@ -100,8 +108,7 @@ export default function BlogPost({ post, relatedPosts = [] }) {
               image: ogImageSrc,
               datePublished: publishedAt,
               dateModified: publishedAt,
-              // The post body is English in every locale.
-              inLanguage: "en-AU",
+              inLanguage: post.lang,
               author: {
                 "@type": "Person",
                 name: "Rin Huang",
@@ -113,10 +120,10 @@ export default function BlogPost({ post, relatedPosts = [] }) {
                 name: "Rin Huang",
                 url: "https://rin.contact",
               },
-              url: `https://rin.contact/blog/${post.slug}/`,
+              url: postUrl,
               mainEntityOfPage: {
                 "@type": "WebPage",
-                "@id": `https://rin.contact/blog/${post.slug}/`,
+                "@id": postUrl,
               },
               ...(post.tags?.length > 0 && { keywords: post.tags.join(", ") }),
             }),
@@ -129,7 +136,7 @@ export default function BlogPost({ post, relatedPosts = [] }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "BreadcrumbList",
-              "@id": `https://rin.contact/blog/${post.slug}/#breadcrumb`,
+              "@id": `${postUrl}#breadcrumb`,
               itemListElement: [
                 {
                   "@type": "ListItem",
@@ -147,7 +154,7 @@ export default function BlogPost({ post, relatedPosts = [] }) {
                   "@type": "ListItem",
                   position: 3,
                   name: post.title,
-                  item: `https://rin.contact/blog/${post.slug}/`,
+                  item: postUrl,
                 },
               ],
             }),
@@ -167,7 +174,7 @@ export default function BlogPost({ post, relatedPosts = [] }) {
           ← {t("blog.backToBlog")}
         </Link>
 
-        {isZh && (
+        {englishInZh && (
           <p
             role="note"
             className="flex flex-wrap items-center gap-x-2 gap-y-1 border border-[#E0E0E0] dark:border-[#3D3D3D] px-4 py-3 mb-10 text-xs text-[#6B6B6B] dark:text-[#9A9A9A] dark:text-[#9A9A9A]"
@@ -186,7 +193,7 @@ export default function BlogPost({ post, relatedPosts = [] }) {
             {t("blog.sectionLabel")}
           </p>
           <h1
-            lang={isZh ? "en-AU" : undefined}
+            lang={englishInZh ? "en-AU" : undefined}
             className="text-3xl md:text-4xl font-semibold tracking-tight mb-4 text-black dark:text-white"
           >
             {post.title}
@@ -221,18 +228,19 @@ export default function BlogPost({ post, relatedPosts = [] }) {
           </div>
         </header>
 
-        {/* 2C cover: the post's own numbers in dots, or its outline when it has none */}
+        {/* 2C cover: the post's own numbers in dots, a drawn scene, or its outline */}
         <PostCover
           slug={post.slug}
           cover={post.cover}
+          lang={post.lang}
           eager
           className="mb-10 border border-[#E0E0E0] dark:border-[#3D3D3D]"
         />
 
-        {/* Post content — English in every locale, so mark it for screen readers
-            when it sits inside the zh-Hans page */}
+        {/* Post content — an English post inside the zh-Hans page is marked as
+            English for screen readers */}
         <div
-          lang={isZh ? "en-AU" : undefined}
+          lang={englishInZh ? "en-AU" : undefined}
           className="prose prose-base max-w-none
                      prose-headings:text-black dark:prose-headings:text-white
                      prose-a:text-[#FF3C3C] prose-a:no-underline hover:prose-a:underline
@@ -249,7 +257,7 @@ export default function BlogPost({ post, relatedPosts = [] }) {
         />
 
         {/* Share — turn a reader who liked the post into reach for the writing */}
-        <ShareButtons url={`https://rin.contact/blog/${post.slug}/`} title={post.title} />
+        <ShareButtons url={postUrl} title={post.title} />
 
         {/* Author card — a reader who finished the essay is a warm lead; show
             who wrote it and a direct path to work with him */}
@@ -290,17 +298,17 @@ export default function BlogPost({ post, relatedPosts = [] }) {
 
 // Build every post for every locale in the i18n config. Without the locale
 // entries Next only generates the default locale, so /zh-Hans/blog/<slug>/ was a
-// 404 even though /zh-Hans/blog/ links to it. The zh page renders the English post
-// inside the zh-Hans chrome (see ENGLISH_ONLY_NOTE).
+// 404 even though /zh-Hans/blog/ links to it. The zh page renders the Chinese version,
+// or the English post inside the zh-Hans chrome (see ENGLISH_ONLY_NOTE).
 export async function getStaticPaths({ locales = ["en-AU"] }) {
   const slugs = getPostSlugs();
   const paths = locales.flatMap((locale) => slugs.map((slug) => ({ params: { slug }, locale })));
   return { paths, fallback: false };
 }
 
-export async function getStaticProps({ params }) {
-  const post = await getPostBySlug(params.slug);
-  const all = await getAllPosts();
+export async function getStaticProps({ params, locale }) {
+  const post = await getPostBySlug(params.slug, locale);
+  const all = await getAllPosts(locale);
 
   // Surface topically related posts rather than just the chronologically-next
   // one: score every other post by how many tags it shares with this one, then

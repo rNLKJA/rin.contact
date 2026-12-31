@@ -89,6 +89,12 @@
     "title": "Mentoring Made Me a Better Analyst",
     "kind": "outline"
   },
+  "my-2026": {
+    "title": "My 2026",
+    "kind": "scene",
+    "scene": "shore-sunset",
+    "alt": "Five friends on a beach, one of them waving, as the sun goes down into the sea."
+  },
   "new-year-milestone": {
     "title": "2024, New Year, New Milestone",
     "kind": "outline"
@@ -133,5 +139,11 @@
   "when-the-categories-change": {
     "title": "When the Categories Change Underneath You",
     "kind": "outline"
+  },
+  "words-for-myself-before-26": {
+    "title": "Words for Myself Before 26",
+    "kind": "scene",
+    "scene": "long-drive",
+    "alt": "One car on a long, straight country road between gum trees, driving towards the sun."
   }
 }

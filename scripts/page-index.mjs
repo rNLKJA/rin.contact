@@ -133,8 +133,8 @@ export function pageRoutes(root = ROOT) {
 }
 
 /** Blog posts from their front matter, newest first (no dependencies, like check:career). */
-export function postsMeta(root = ROOT) {
-  return readPostsMeta(root)
+export function postsMeta(root = ROOT, folder) {
+  return readPostsMeta(root, folder)
     .map((p) => ({ ...p, date: p.date || "", title: p.title || p.slug }))
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
@@ -297,14 +297,16 @@ export function buildPageIndex(root = ROOT, { unlabelled = [] } = {}) {
     });
   });
 
-  // 6. Blog posts (written in English, so both locales share the title).
+  // 6. Blog posts. The Chinese side uses the post's Chinese version where it has one.
+  const zhPosts = new Map(postsMeta(root, "posts/zh-Hans").map((p) => [p.slug, p]));
   for (const post of postsMeta(root)) {
+    const zhPost = zhPosts.get(post.slug);
     if (post.title === post.slug) unlabelled.push(`/blog/${post.slug}`);
     add({
       href: `/blog/${post.slug}`,
       group: "posts",
-      title: { en: post.title, zh: post.title },
-      note: { en: post.description, zh: post.description },
+      title: { en: post.title, zh: zhPost?.title || post.title },
+      note: { en: post.description, zh: zhPost?.description || post.description },
       keywords: post.tags.join(" ") || undefined,
     });
   }

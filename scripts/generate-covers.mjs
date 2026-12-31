@@ -3,7 +3,8 @@
  *
  *   projects/<id>.svg      the cover for every project (1C), also shown inside
  *                          a case study's arch frame (4A)
- *   posts/<slug>.svg       the blog cover: a post's own numbers, or its outline (2C)
+ *   posts/<slug>.svg       the blog cover: a post's own numbers, its scene, or its outline (2C)
+ *   scenes/<name>.svg      every drawn scene, for use inside a post's body
  *   *.red.svg              the red overlay, only for current projects
  *
  * Covers are deterministic (seeded per project and post), so a re-run with
@@ -64,6 +65,7 @@ const { PROJECT_COVERS, COVER_GRID, coverBox } = await import("../lib/covers/pro
 const { renderProjectCover } = await import("../lib/covers/render.js");
 const { postCoverSpec, renderPostCover, POST_GRID, NUMBER_KINDS } =
   await import("../lib/covers/posts.js");
+const { SCENES, renderScene } = await import("../lib/covers/scenes.js");
 const { renderSVG, hasRed } = await import("../lib/dotmatrix/core.js");
 
 function emit(dir, name, F, grid, title) {
@@ -123,13 +125,22 @@ for (const post of posts) {
   if (hasRed(F)) throw new Error(`Cover for post "${post.slug}": post covers carry no red`);
   emit("posts", post.slug, F, POST_GRID, post.title);
 }
-// The share-image route only needs the number covers; an outline cover is
-// never drawn on a card.
+// Drawn scenes, so a post can place one in its body.
+for (const name of Object.keys(SCENES)) {
+  const F = renderScene(name, POST_GRID);
+  if (hasRed(F)) throw new Error(`Scene "${name}": post pictures carry no red`);
+  emit("scenes", name, F, POST_GRID);
+}
+// The share-image route needs the number and scene covers; an outline cover
+// is never drawn on a card.
 write(
   path.join("lib", "covers", "post-covers.json"),
   `${JSON.stringify(
     Object.fromEntries(
       posts.map(({ slug, title, cover }) => {
+        if (cover.kind === "scene") {
+          return [slug, { title, kind: cover.kind, scene: cover.scene, alt: cover.alt }];
+        }
         if (!NUMBER_KINDS.includes(cover.kind)) return [slug, { title, kind: cover.kind }];
         const { kind, values, labels, emphasis, note, alt } = cover;
         return [slug, { title, kind, values, labels, emphasis, note, alt }];
@@ -140,10 +151,11 @@ write(
   )}\n`
 );
 
-// Drop covers for projects or posts that no longer exist.
+// Drop covers for projects, posts or scenes that no longer exist.
 for (const [dir, keep] of [
   ["projects", PROJECTS.map((p) => p.id)],
   ["posts", posts.map((p) => p.slug)],
+  ["scenes", Object.keys(SCENES)],
 ]) {
   const d = path.join(OUT, dir);
   if (!fs.existsSync(d)) continue;
